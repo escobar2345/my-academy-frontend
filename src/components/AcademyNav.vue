@@ -75,7 +75,7 @@ import {
   LOGIN_URL,
   ACADEMY_URL,
   PARTNERS_URL,
-  TECH_TEAM_URL,
+  SERVICES_URL,
   TOUR_URL,
   TOUR_ROUTE_NAME,
 } from "../constants/academy";
@@ -85,13 +85,12 @@ const router = useRouter();
 
 // The one list both bars render. Keeping it here (rather than as markup in two
 // places) is what stops the desktop row and the mobile bar from drifting apart.
-// "Tech-Team" navigates to the TECH_TEAM_URL coming-soon page instead of
-// scrolling — it used to carry `programs: true`, which rendered it as an <a>
-// that called goToPrograms().
+// "Services" opens the services page (build, security, training). It used to
+// be labeled "Tech-Team" and carry `programs: true`, which scrolled the tour.
 const NAV_ITEMS = [
   { label: "Academy", icon: "🏛", to: ACADEMY_URL },
   { label: "Job Offer", icon: "🖥", to: "/job-offer" },
-  { label: "Tech-Team", icon: "🧑‍💼", to: TECH_TEAM_URL },
+  { label: "Services", icon: "🧑‍💼", to: SERVICES_URL },
   { label: "Partners", icon: "🤝", to: PARTNERS_URL },
 ];
 

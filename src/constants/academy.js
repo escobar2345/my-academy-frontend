@@ -27,9 +27,13 @@ export const PARTNERS_URL = '/school/partner'
 // The tour itself — where the "Programs" anchor lives.
 export const TOUR_URL = '/academy'
 
-// Tech-Team "coming soon" page. The nav's "Tech-Team" item used to scroll to
-// the Programs section on the tour; now it lands here instead.
-export const TECH_TEAM_URL = '/tech-team'
+// Services — build, security, and Lip Academy. The nav item used to be labeled
+// "Tech-Team" and lived at /tech-team; that path still redirects here.
+export const SERVICES_URL = '/services'
+
+// Backwards-compatible alias. Anything still importing TECH_TEAM_URL resolves
+// to the canonical services page instead of the old path.
+export const TECH_TEAM_URL = SERVICES_URL
 
 // Route name of the tour. Checked instead of the path because /academy also
 // answers to /BoiAcademy, /boiacademy and /boi-academy, and a path comparison
