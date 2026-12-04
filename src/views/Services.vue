@@ -18,9 +18,9 @@
 
     <main>
       <!-- Hero -->
-      <section class="relative z-10 pt-28 md:pt-40 pb-12 md:pb-20 px-4 sm:px-6">
+      <section class="hero relative z-10 pt-24 md:pt-40 pb-8 md:pb-20 px-4 sm:px-6">
         <div class="max-w-5xl mx-auto text-center">
-          <div class="reveal inline-flex items-center justify-center gap-2 max-w-full px-4 py-2 rounded-full glass border border-brand-500/20 bg-brand-500/5 text-brand-300 text-xs sm:text-sm font-medium text-center mb-6 md:mb-8">
+          <div class="reveal inline-flex items-center justify-center gap-2 max-w-full px-4 py-2 rounded-full glass border border-brand-500/20 bg-brand-500/5 text-brand-300 text-xs sm:text-sm font-medium text-center mb-5 md:mb-8">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
@@ -28,12 +28,12 @@
             Lip Services
           </div>
 
-          <h1 class="reveal text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 max-w-4xl mx-auto" style="transition-delay: 100ms">
-            We build your project, protect your website, and <span class="text-gradient">train tech talent.</span>
+          <h1 class="reveal text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-4 md:mb-6" style="transition-delay: 100ms">
+            Build. Protect. <span class="text-gradient">Train.</span>
           </h1>
 
-          <p class="reveal text-base sm:text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-6 md:mb-10 leading-relaxed" style="transition-delay: 200ms">
-            Lip (Learning Intelligence Platform) helps companies and students in three ways. We turn business ideas into real websites and products. Through Lip Security, we protect existing websites and digital footprints, only with written authorisation. Through Lip Academy, we train students in tech skills and help place them in rewarded internships.
+          <p class="reveal text-base sm:text-lg md:text-xl text-slate-400 max-w-xl mx-auto mb-6 md:mb-10 leading-snug" style="transition-delay: 200ms">
+            We build your project, secure your website, and train tech talent.
           </p>
 
           <div class="reveal flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-4" style="transition-delay: 300ms">
@@ -65,55 +65,25 @@
       <!-- Three pillars -->
       <section class="relative z-10 py-12 md:py-20 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto">
-          <div class="text-center mb-10 md:mb-16 reveal">
-            <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4">Three ways to work with Lip</h2>
-            <p class="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              Tell us whether you need something new built, an existing site protected, training, or a mix, and we'll guide you to the next step.
+          <div class="text-center mb-8 md:mb-16 reveal">
+            <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-3">Three ways to work with Lip</h2>
+            <p class="text-slate-400 max-w-xl mx-auto leading-snug">
+              Tell us what you need, and we'll guide the next step.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 items-stretch">
             <article
               v-for="(pillar, i) in pillars"
               :key="pillar.title"
-              class="reveal glass-card rounded-3xl p-6 sm:p-8 flex flex-col"
+              class="reveal glass-card rounded-3xl p-5 sm:p-8"
               :style="i ? { transitionDelay: `${i * 100}ms` } : null"
             >
-              <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-5">
+              <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4">
                 <component :is="pillar.icon" class="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug">{{ pillar.title }}</h3>
-              <p class="text-slate-400 leading-relaxed mb-5">{{ pillar.body }}</p>
-              <ul v-if="pillar.points.length" class="space-y-3 mb-5">
-                <li v-for="item in pillar.points" :key="item" class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
-                  <Check class="w-4 h-4 mt-0.5 shrink-0 text-brand-400" aria-hidden="true" />
-                  <span>{{ item }}</span>
-                </li>
-              </ul>
-              <p v-if="pillar.note" class="text-sm text-slate-300 leading-relaxed border-l-2 border-brand-400/70 pl-3 mb-6">
-                {{ pillar.note }}
-              </p>
-              <p v-else-if="pillar.tracks" class="text-sm text-slate-300 leading-relaxed mb-6">
-                {{ pillar.tracks }}
-              </p>
-              <a
-                v-if="pillar.action.href"
-                :href="pillar.action.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cta cta-block mt-auto"
-                :class="pillar.action.primary ? 'cta-primary' : 'cta-ghost'"
-                :aria-label="`${pillar.action.label} on WhatsApp`"
-              >
-                {{ pillar.action.label }}
-              </a>
-              <router-link
-                v-else
-                :to="pillar.action.to"
-                class="cta cta-block cta-ghost mt-auto"
-              >
-                {{ pillar.action.label }}
-              </router-link>
+              <h3 class="text-xl font-bold text-white mb-2">{{ pillar.title }}</h3>
+              <p class="text-slate-400 leading-snug">{{ pillar.line }}</p>
             </article>
           </div>
         </div>
@@ -183,9 +153,9 @@
       <section class="relative z-10 py-20 md:py-32 px-4 sm:px-6 text-center">
         <div class="absolute inset-0 bg-gradient-to-t from-brand-900/20 to-transparent pointer-events-none"></div>
         <div class="max-w-3xl mx-auto reveal">
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">Ready to build, protect, or train?</h2>
-          <p class="text-base sm:text-xl text-slate-400 mb-8 md:mb-10 leading-relaxed">
-            Send a short message about your idea, your website, or the track you want to join, and we'll reply with the next step. No pressure, no jargon.
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">Ready to build, protect, or train?</h2>
+          <p class="text-base sm:text-xl text-slate-400 mb-6 md:mb-10 leading-snug">
+            Send a short message and we'll reply with the next step.
           </p>
           <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
             <template v-for="action in actions" :key="`close-${action.label}`">
@@ -238,12 +208,12 @@ const projectAction = {
   primary: true,
 }
 const securityAction = {
-  label: 'Request a security assessment',
+  label: 'Secure my site',
   href: whatsappLink("Hi, I'd like to request a security assessment from Lip Security."),
   primary: false,
 }
 const academyAction = {
-  label: 'Apply to Lip Academy',
+  label: 'Join the Academy',
   to: APPLY_URL,
   primary: false,
 }
@@ -252,35 +222,18 @@ const actions = [projectAction, securityAction, academyAction]
 const pillars = [
   {
     icon: Code2,
-    title: 'Build. Turn an idea into a real project.',
-    body: "You have a business idea, a product to launch, or a website that doesn't exist yet. We design and build it with you, so the idea becomes something customers can actually use.",
-    points: [
-      'Websites and web applications',
-      'Digital products and tools for your business',
-      'New features on something you already run',
-    ],
-    note: "We build with security in mind from day one, so you're not patching basics after launch.",
-    action: projectAction,
+    title: 'Build',
+    line: 'Turn an idea into a real project customers can use.',
   },
   {
     icon: Shield,
-    title: 'Secure. Protect the website you already have.',
-    body: 'Lip Security helps you find and fix weaknesses in your website and digital footprint.',
-    points: [
-      'Website and web app security assessment, within a scope you approve in writing',
-      'Digital footprint review: what anyone outside can see about your business',
-      'A plain-language report ranked by what to fix first, then a re-test after fixes',
-    ],
-    note: 'We never test anything without your written permission.',
-    action: securityAction,
+    title: 'Secure',
+    line: 'Find and fix weaknesses, only with written permission.',
   },
   {
     icon: GraduationCap,
-    title: 'Train. Learn the skill, then step into real work.',
-    body: 'Lip Academy trains students in in-demand tech skills and connects them with rewarded internships through partner companies. You learn by building projects you can show, then take the next step into real work.',
-    points: [],
-    tracks: 'Tracks: Frontend, Backend, Data, Product Design, AI Engineering, Mobile, Cloud / DevOps, Cybersecurity, and Business & Communication.',
-    action: academyAction,
+    title: 'Train',
+    line: 'Learn the skill, then step into real work.',
   },
 ]
 
@@ -288,61 +241,57 @@ const processes = [
   {
     title: 'Build',
     steps: [
-      'Tell us the idea and what success looks like.',
-      'We agree the scope, timeline and approach in writing.',
-      'We design and build, and you review as we go.',
-      'We refine, then hand over a working project.',
+      'Tell us the idea.',
+      'Agree the scope in writing.',
+      'We design and build with you.',
+      'Hand over a working project.',
     ],
   },
   {
     title: 'Secure',
     steps: [
-      'A conversation about your business and what you want protected.',
-      'Scope and written authorisation. We never test without this.',
-      'Assessment, carried out carefully, without disrupting your business.',
-      'A clear report and a walkthrough of what to fix first.',
-      'Fix support and a re-test to confirm the gaps are closed.',
+      'Tell us what to protect.',
+      'Written authorisation first.',
+      'A careful assessment.',
+      'A plain-language report.',
+      'Fixes, then a re-test.',
     ],
   },
   {
     title: 'Train',
     steps: [
-      'Choose a track, or talk to us if you are unsure.',
-      'Learn by building real projects, not just theory.',
-      'Finish with work you can show an employer.',
-      'Step into a rewarded internship through our partner companies where a match is available.',
+      'Choose a track.',
+      'Learn by building.',
+      'Leave with work you can show.',
+      'Step into a rewarded internship where a match is available.',
     ],
   },
 ]
 
 const reasons = [
-  "One team for build, security and training, so you're not starting from zero with a new vendor for each need.",
-  "Security work that's authorised and ethical: written permission first, always, and reports in plain language.",
-  'Projects built with security in mind from day one.',
-  'Training aimed at real work: skills, a portfolio, and a path toward internships.',
-  'We work with businesses and students across Nigeria, including Lagos, and remote teams.',
+  'One team for build, security and training.',
+  'Written permission before any security test.',
+  'Security in mind from day one.',
+  'Training aimed at real work.',
+  'Nigeria, including Lagos, and remote teams.',
 ]
 
 const faqs = [
   {
-    q: 'What does Lip do?',
-    a: 'Lip is the Learning Intelligence Platform. We build digital projects for businesses, protect existing websites through Lip Security, and train students at Lip Academy for rewarded internships.',
-  },
-  {
     q: 'Do you need my permission before testing my website?',
-    a: 'Yes. Lip Security only tests systems you own or are authorised to test, and only after the scope is agreed in writing.',
+    a: 'Yes. We only test after the scope is agreed in writing.',
   },
   {
     q: 'Can you build a new site and secure one I already have?',
-    a: "Yes. Tell us what you need, a new project, protection for an existing site, or both, and we'll propose the next step.",
+    a: "Yes. Tell us what you need and we'll propose the next step.",
   },
   {
     q: 'Who is Lip Academy for?',
-    a: 'Beginners, graduates and career switchers who want practical tech skills and a path toward real internship experience.',
+    a: 'Beginners, graduates and career switchers who want practical skills and internship experience.',
   },
   {
     q: 'Where is Lip based?',
-    a: 'We work with businesses and students in Nigeria, including Lagos, and we can work with remote teams.',
+    a: 'We work in Nigeria, including Lagos, and with remote teams.',
   },
 ]
 
