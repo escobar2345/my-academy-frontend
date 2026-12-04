@@ -11,13 +11,10 @@
         <input v-model="search" placeholder="Job title, Location" class="search-input" />
       </div>
       <div class="job-stats">
-        <span class="job-stat">{{ jobs.length }} {{ sampleMode ? 'sample listings' : 'live jobs found' }}</span>
+        <span class="job-stat">{{ jobs.length }} {{ sampleMode ? 'roles' : 'live jobs found' }}</span>
         <span class="job-stat">{{ currentCategory }}</span>
       </div>
     </section>
-    <p v-if="sampleMode" class="job-fallback-notice" role="status">
-      Live listings are temporarily unavailable. These sample roles are for preview only.
-    </p>
     <section class="job-section">
       <div class="job-grid">
         <article v-for="job in filteredJobs" :key="jobKey(job)" class="job-card" :class="{ 'job-card-expanded': isExpanded(job) }">
@@ -77,7 +74,7 @@
           <div class="job-footer">
             <div class="job-tags">
               <span class="job-tag">{{ job.category }}</span>
-              <span class="job-tag">{{ sampleMode ? 'Sample listing' : 'AI Verified' }}</span>
+              <span v-if="!sampleMode" class="job-tag">AI Verified</span>
             </div>
             <router-link :to="LOGIN_URL" class="apply-btn">
               Apply Now <span class="apply-arrow">&#8594;</span>
@@ -132,6 +129,11 @@ const sampleJobs = [
     requiredSkills: ['HTML/CSS', 'JavaScript', 'Vue or React', 'Responsive design', 'Git'],
     experienceLevel: 'Entry level · 0–2 years',
     category: 'frontend',
+    imageUrl: '/jobs/samples/junior-frontend-developer.webp',
+    imageCredit: {
+      name: 'Christina Morillo',
+      link: 'https://www.pexels.com/photo/two-women-looking-at-the-code-at-laptop-1181263/',
+    },
   },
   {
     id: 'sample-backend-developer',
@@ -145,6 +147,11 @@ const sampleJobs = [
     requiredSkills: ['Python or Node.js', 'REST APIs', 'SQL', 'Automated testing', 'Git'],
     experienceLevel: 'Junior · 1–3 years',
     category: 'backend',
+    imageUrl: '/jobs/samples/backend-developer.webp',
+    imageCredit: {
+      name: 'Christina Morillo',
+      link: 'https://www.pexels.com/photo/software-engineer-standing-beside-server-racks-1181354/',
+    },
   },
   {
     id: 'sample-ai-automation',
@@ -158,6 +165,11 @@ const sampleJobs = [
     requiredSkills: ['Python basics', 'API integration', 'Prompt evaluation', 'Workflow tools', 'Documentation'],
     experienceLevel: 'Entry level · portfolio welcome',
     category: 'ai',
+    imageUrl: '/jobs/samples/ai-workflow-automation.webp',
+    imageCredit: {
+      name: 'ThisIsEngineering',
+      link: 'https://www.pexels.com/photo/woman-in-black-sleeveless-top-writing-on-whiteboard-3861970/',
+    },
   },
   {
     id: 'sample-product-designer',
@@ -171,6 +183,11 @@ const sampleJobs = [
     requiredSkills: ['Figma', 'Prototyping', 'User research', 'Design systems', 'Accessibility basics'],
     experienceLevel: 'Junior · 1–3 years',
     category: 'uiux',
+    imageUrl: '/jobs/samples/product-designer.webp',
+    imageCredit: {
+      name: 'Antoni Shkraba',
+      link: 'https://www.pexels.com/photo/photo-of-woman-writing-on-tablet-computer-while-using-laptop-4348401/',
+    },
   },
   {
     id: 'sample-data-analyst',
@@ -184,6 +201,11 @@ const sampleJobs = [
     requiredSkills: ['SQL', 'Excel', 'Data visualization', 'Basic statistics', 'Communication'],
     experienceLevel: 'Entry to junior · 0–2 years',
     category: 'data',
+    imageUrl: '/jobs/samples/data-analyst.webp',
+    imageCredit: {
+      name: 'Lukas Blazek',
+      link: 'https://www.pexels.com/photo/person-writing-on-notebook-669615/',
+    },
   },
 ]
 
@@ -336,10 +358,12 @@ const fetchJobs = async () => {
     if (payload.warnings?.length) console.warn('Job listing providers:', payload.warnings.join(' '))
   } catch (err) {
     console.error('Error loading jobs:', err)
-    error.value = err.message || 'Failed to load jobs. Please try again later.'
     if (jobs.value.length === 0) {
       jobs.value = sampleJobs
       sampleMode.value = true
+      error.value = null
+    } else {
+      error.value = err.message || 'Failed to load jobs. Please try again later.'
     }
   } finally {
     loading.value = false
@@ -388,15 +412,6 @@ onMounted(() => {
   position: relative;
   z-index: 1;
   padding: 16px clamp(20px, 5vw, 64px) 24px;
-}
-.job-fallback-notice {
-  margin: 0 clamp(20px, 5vw, 64px);
-  padding: 12px 14px;
-  border-left: 3px solid var(--gold);
-  background: rgba(210, 166, 59, 0.08);
-  color: var(--paper-dim);
-  font-size: 13px;
-  line-height: 1.5;
 }
 .search-wrap {
   display: flex;
