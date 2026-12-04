@@ -1,7 +1,11 @@
 <template>
+  <!-- overflow-x is clip, not hidden. `hidden` computes overflow-y to auto and
+       turns this wrapper into a scroll container. On a phone the touch is
+       captured by that container, which has nothing left to scroll, so the
+       page feels locked. clip still cuts sideways bleed without a scrollport. -->
   <div
     ref="root"
-    class="lip-landing relative min-h-screen text-slate-300 antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white"
+    class="lip-landing relative min-h-screen text-slate-300 antialiased overflow-x-clip selection:bg-brand-500 selection:text-white"
   >
     <!-- Floating background orbs -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
