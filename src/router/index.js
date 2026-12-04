@@ -13,7 +13,7 @@ import JobOffer from "../views/JobOffer.vue";
 import Internet from "../views/Internet.vue";
 import Membership from "../views/Membership.vue";
 import Partners from "../views/Partners.vue";
-import TechTeam from "../views/TechTeam.vue";
+import Services from "../views/Services.vue";
 import Login from "../views/Login.vue";
 import StudentDashboard from "../../boi-school/studentdashboard.vue";
 import RoadmapPage from "../../boi-school/roadmap.vue";
@@ -98,12 +98,27 @@ const routes = [
     name: "Membership",
     component: Membership,
   },
-  // Tech-Team "coming soon" page. TECH_TEAM_URL in constants/academy.js points
-  // here ΓÇö clicking Tech-Team in the nav lands on this instead of scrolling.
+  // Services (build, security, training). SERVICES_URL in constants/academy.js
+  // points here. /tech-team is the previous URL; keep the name so any
+  // router.push({ name: "TechTeam" }) still resolves, then redirect.
+  {
+    path: "/services",
+    name: "Services",
+    component: Services,
+    meta: {
+      title: "Lip Services | Build, Security & Training",
+      description:
+        "Lip in Nigeria builds business websites, protects existing sites with authorised security assessments, and trains students for rewarded internships.",
+    },
+  },
   {
     path: "/tech-team",
     name: "TechTeam",
-    component: TechTeam,
+    redirect: (to) => ({
+      path: "/services",
+      query: to.query,
+      hash: to.hash,
+    }),
   },
   // Partner / affiliate programme placeholder page. The nav's PARTNERS_URL in
   // constants/academy.js now points at /school/partner (the live PartnerPage);
@@ -216,5 +231,25 @@ const router = createRouter({
     return { top: 0 };
   },
 });
+
+// Per-route document title and meta description. Only routes that set
+// meta.title / meta.description override the defaults from index.html;
+// every other navigation puts those defaults back. Captured once, before
+// the first navigation, so a later route cannot overwrite the fallback.
+if (typeof document !== "undefined") {
+  const defaultTitle = document.title;
+  const descriptionEl = document.querySelector('meta[name="description"]');
+  const defaultDescription = descriptionEl?.getAttribute("content") ?? "";
+
+  router.afterEach((to) => {
+    document.title = to.meta.title || defaultTitle;
+    if (descriptionEl) {
+      descriptionEl.setAttribute(
+        "content",
+        to.meta.description || defaultDescription,
+      );
+    }
+  });
+}
 
 export default router;
