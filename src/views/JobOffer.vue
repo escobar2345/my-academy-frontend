@@ -24,6 +24,24 @@
     <section class="job-section">
       <div class="job-grid">
         <article v-for="job in filteredJobs" :key="jobKey(job)" class="job-card" :class="{ 'job-card-expanded': isExpanded(job) }">
+          <div class="job-photo">
+            <img
+              :src="displayImage(job)"
+              :alt="job.title"
+              loading="lazy"
+              decoding="async"
+              @error="onJobImageError(job, $event)"
+            />
+            <a
+              v-if="credit(job)?.link"
+              class="job-photo-credit"
+              :href="credit(job).link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Photo: {{ credit(job).name }}</a>
+            <span v-else-if="credit(job)" class="job-photo-credit">Photo: {{ credit(job).name }}</span>
+          </div>
+          <div class="job-card-body">
           <div class="job-header-row">
             <button
               type="button"
@@ -67,6 +85,7 @@
             <router-link :to="LOGIN_URL" class="apply-btn">
               Apply Now <span class="apply-arrow">&#8594;</span>
             </router-link>
+          </div>
           </div>
         </article>
       </div>
@@ -186,6 +205,68 @@ function jobKey(job) {
   return String(job.id || job.url || job.title || 'job')
 }
 
+const CATEGORY_IMAGES = ['frontend', 'backend', 'ai', 'uiux', 'data', 'mobile', 'marketing', 'graphic']
+const CATEGORY_PATTERNS = [
+  { key: 'frontend', pattern: /front.?end|react|vue|web developer|web dev/ },
+  { key: 'backend', pattern: /back.?end|server|api developer/ },
+  { key: 'mobile', pattern: /mobile|ios|android|react native|flutter/ },
+  { key: 'ai', pattern: /\bai\b|artificial intelligence|machine learning|automation/ },
+  { key: 'marketing', pattern: /marketing|seo|social media/ },
+  { key: 'data', pattern: /data|analyst|analytics/ },
+  { key: 'uiux', pattern: /ui.?ux|product design|user experience|ux designer|ui designer/ },
+  { key: 'graphic', pattern: /graphic|visual design|brand designer|illustrat/ },
+]
+
+function categoryKey(job) {
+  const cat = String(job.category || '').toLowerCase().trim()
+  if (CATEGORY_IMAGES.includes(cat)) return cat
+  const fromCategory = CATEGORY_PATTERNS.find((group) => group.pattern.test(cat))
+  if (fromCategory) return fromCategory.key
+  const title = String(job.title || '').toLowerCase()
+  return CATEGORY_PATTERNS.find((group) => group.pattern.test(title))?.key || 'default'
+}
+
+function normalizeJob(raw) {
+  const job = { ...raw }
+  if (!job.imageUrl && typeof job.image_url === 'string') job.imageUrl = job.image_url
+  if (!job.imageCredit && job.image_credit) job.imageCredit = job.image_credit
+  if (typeof job.imageUrl !== 'string') job.imageUrl = ''
+  else job.imageUrl = job.imageUrl.trim()
+  return job
+}
+
+function credit(job) {
+  const source = job.imageCredit
+  if (!source || typeof source !== 'object') return null
+  const name = String(source.name || '').trim()
+  if (!name) return null
+  const link = String(source.link || '').trim()
+  return { name, link: /^https?:\/\//.test(link) ? link : '' }
+}
+
+// 0 = try imageUrl, 1 = category photo, 2 = generic Lip photo.
+const imageStage = ref({})
+
+function displayImage(job) {
+  const stage = imageStage.value[jobKey(job)] || 0
+  if (stage === 0 && job.imageUrl) return job.imageUrl
+  const cat = categoryKey(job)
+  if (stage < 2) return `/jobs/${cat}.webp`
+  return '/jobs/default.webp'
+}
+
+function onJobImageError(job, event) {
+  const id = jobKey(job)
+  const stage = imageStage.value[id] || 0
+  if (stage >= 2) return
+  const cat = categoryKey(job)
+  const categorySrc = `/jobs/${cat}.webp`
+  const nextStage = stage === 0 && job.imageUrl && cat !== 'default' ? 1 : 2
+  const nextSrc = nextStage === 1 ? categorySrc : '/jobs/default.webp'
+  imageStage.value = { ...imageStage.value, [id]: nextStage }
+  event.target.src = nextSrc
+}
+
 function jobDetailsId(job) {
   return `job-details-${jobKey(job).replace(/[^a-zA-Z0-9_-]/g, '-')}`
 }
@@ -252,7 +333,7 @@ const fetchJobs = async () => {
     const response = await fetch('/api/jobs')
     const payload = await response.json().catch(() => ({}))
     if (!response.ok) throw new Error(payload.error || `Job listings failed (HTTP ${response.status}).`)
-    const liveJobs = Array.isArray(payload.jobs) ? payload.jobs : []
+    const liveJobs = (Array.isArray(payload.jobs) ? payload.jobs : []).map(normalizeJob)
     sampleMode.value = liveJobs.length === 0
     jobs.value = liveJobs.length ? liveJobs : sampleJobs
     if (payload.warnings?.length) console.warn('Job listing providers:', payload.warnings.join(' '))
@@ -339,9 +420,40 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(246, 244, 236, 0.1);
   border-radius: 16px;
-  padding: 20px;
+  padding: 0;
+  overflow: hidden;
   transition: none;
 }
+.job-photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #102018;
+}
+.job-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.job-photo-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(8, 16, 12, 0.72);
+  color: rgba(246, 244, 236, 0.92);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.job-photo-credit:hover { color: var(--gold); }
+.job-card-body { padding: 14px 16px 16px; }
 .job-card:hover {
   border-color: rgba(210, 166, 59, 0.4);
   transform: none;
@@ -464,7 +576,7 @@ onMounted(() => {
 }
 .apply-arrow { font-size: 10px; }
 @media (max-width: 480px) {
-  .job-card { padding: 16px; }
+  .job-card-body { padding: 12px 14px 14px; }
   .job-expand-button { gap: 8px; }
   .job-price { font-size: .95rem; }
   .job-footer { align-items: flex-start; gap: 12px; flex-direction: column; }
