@@ -1,12 +1,9 @@
 <template>
   <div class="boi-page">
-    <canvas ref="canvas" class="dark-canvas" aria-hidden="true"></canvas>
     <AcademyNav />
     <header class="job-header">
-      <div class="job-brand">
-        BOI <span class="job-brand-accent">CAREERS</span>
-      </div>
-      <h1 class="job-title">Explore Job Opportunities</h1>
+      <h1 class="job-title">Lip Career Opportunities</h1>
+      <p class="job-subtitle">Fresh tech jobs and internships, updated regularly.</p>
     </header>
     <section class="job-search-section">
       <div class="search-wrap">
@@ -104,7 +101,7 @@
       </div>
     </section>
     <footer class="job-footer">
-      <p>BOI Tech Academy | AI-Powered Career Portal</p>
+      <p>Lip | Tech jobs and internships</p>
     </footer>
   </div>
 </template>
@@ -366,10 +363,31 @@ onMounted(() => {
 })
 </script>
 <style scoped>
+.job-header {
+  position: relative;
+  z-index: 1;
+  padding: 16px clamp(20px, 5vw, 64px) 4px;
+}
+.job-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 7.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+.job-subtitle {
+  margin: 8px 0 0;
+  max-width: 36rem;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--paper-dim);
+}
 .job-search-section {
   position: relative;
   z-index: 1;
-  padding: 0 clamp(20px, 5vw, 64px) 24px clamp(20px, 5vw, 64px);
+  padding: 16px clamp(20px, 5vw, 64px) 24px;
 }
 .job-fallback-notice {
   margin: 0 clamp(20px, 5vw, 64px);

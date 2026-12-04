@@ -87,6 +87,9 @@ const routes = [
     path: "/job-offer",
     name: "JobOffer",
     component: JobOffer,
+    meta: {
+      title: "Lip Career Opportunities | Tech Jobs & Internships",
+    },
   },
   {
     path: "/internet",
