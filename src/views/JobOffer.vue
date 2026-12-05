@@ -1,12 +1,9 @@
 <template>
   <div class="boi-page">
-    <canvas ref="canvas" class="dark-canvas" aria-hidden="true"></canvas>
     <AcademyNav />
     <header class="job-header">
-      <div class="job-brand">
-        BOI <span class="job-brand-accent">CAREERS</span>
-      </div>
-      <h1 class="job-title">Explore Job Opportunities</h1>
+      <h1 class="job-title">Lip Career Opportunities</h1>
+      <p class="job-subtitle">Fresh tech jobs and internships, updated regularly.</p>
     </header>
     <section class="job-search-section">
       <div class="search-wrap">
@@ -14,16 +11,31 @@
         <input v-model="search" placeholder="Job title, Location" class="search-input" />
       </div>
       <div class="job-stats">
-        <span class="job-stat">{{ jobs.length }} {{ sampleMode ? 'sample listings' : 'live jobs found' }}</span>
+        <span class="job-stat">{{ jobs.length }} {{ sampleMode ? 'roles' : 'live jobs found' }}</span>
         <span class="job-stat">{{ currentCategory }}</span>
       </div>
     </section>
-    <p v-if="sampleMode" class="job-fallback-notice" role="status">
-      Live listings are temporarily unavailable. These sample roles are for preview only.
-    </p>
     <section class="job-section">
       <div class="job-grid">
         <article v-for="job in filteredJobs" :key="jobKey(job)" class="job-card" :class="{ 'job-card-expanded': isExpanded(job) }">
+          <div class="job-photo">
+            <img
+              :src="displayImage(job)"
+              :alt="job.title"
+              loading="lazy"
+              decoding="async"
+              @error="onJobImageError(job, $event)"
+            />
+            <a
+              v-if="credit(job)?.link"
+              class="job-photo-credit"
+              :href="credit(job).link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Photo: {{ credit(job).name }}</a>
+            <span v-else-if="credit(job)" class="job-photo-credit">Photo: {{ credit(job).name }}</span>
+          </div>
+          <div class="job-card-body">
           <div class="job-header-row">
             <button
               type="button"
@@ -62,11 +74,12 @@
           <div class="job-footer">
             <div class="job-tags">
               <span class="job-tag">{{ job.category }}</span>
-              <span class="job-tag">{{ sampleMode ? 'Sample listing' : 'AI Verified' }}</span>
+              <span v-if="!sampleMode" class="job-tag">AI Verified</span>
             </div>
             <router-link :to="LOGIN_URL" class="apply-btn">
               Apply Now <span class="apply-arrow">&#8594;</span>
             </router-link>
+          </div>
           </div>
         </article>
       </div>
@@ -85,7 +98,7 @@
       </div>
     </section>
     <footer class="job-footer">
-      <p>BOI Tech Academy | AI-Powered Career Portal</p>
+      <p>Lip | Tech jobs and internships</p>
     </footer>
   </div>
 </template>
@@ -116,6 +129,11 @@ const sampleJobs = [
     requiredSkills: ['HTML/CSS', 'JavaScript', 'Vue or React', 'Responsive design', 'Git'],
     experienceLevel: 'Entry level · 0–2 years',
     category: 'frontend',
+    imageUrl: '/jobs/samples/junior-frontend-developer.webp',
+    imageCredit: {
+      name: 'Christina Morillo',
+      link: 'https://www.pexels.com/photo/two-women-looking-at-the-code-at-laptop-1181263/',
+    },
   },
   {
     id: 'sample-backend-developer',
@@ -129,6 +147,11 @@ const sampleJobs = [
     requiredSkills: ['Python or Node.js', 'REST APIs', 'SQL', 'Automated testing', 'Git'],
     experienceLevel: 'Junior · 1–3 years',
     category: 'backend',
+    imageUrl: '/jobs/samples/backend-developer.webp',
+    imageCredit: {
+      name: 'Christina Morillo',
+      link: 'https://www.pexels.com/photo/software-engineer-standing-beside-server-racks-1181354/',
+    },
   },
   {
     id: 'sample-ai-automation',
@@ -142,6 +165,11 @@ const sampleJobs = [
     requiredSkills: ['Python basics', 'API integration', 'Prompt evaluation', 'Workflow tools', 'Documentation'],
     experienceLevel: 'Entry level · portfolio welcome',
     category: 'ai',
+    imageUrl: '/jobs/samples/ai-workflow-automation.webp',
+    imageCredit: {
+      name: 'ThisIsEngineering',
+      link: 'https://www.pexels.com/photo/woman-in-black-sleeveless-top-writing-on-whiteboard-3861970/',
+    },
   },
   {
     id: 'sample-product-designer',
@@ -155,6 +183,11 @@ const sampleJobs = [
     requiredSkills: ['Figma', 'Prototyping', 'User research', 'Design systems', 'Accessibility basics'],
     experienceLevel: 'Junior · 1–3 years',
     category: 'uiux',
+    imageUrl: '/jobs/samples/product-designer.webp',
+    imageCredit: {
+      name: 'Antoni Shkraba',
+      link: 'https://www.pexels.com/photo/photo-of-woman-writing-on-tablet-computer-while-using-laptop-4348401/',
+    },
   },
   {
     id: 'sample-data-analyst',
@@ -168,6 +201,11 @@ const sampleJobs = [
     requiredSkills: ['SQL', 'Excel', 'Data visualization', 'Basic statistics', 'Communication'],
     experienceLevel: 'Entry to junior · 0–2 years',
     category: 'data',
+    imageUrl: '/jobs/samples/data-analyst.webp',
+    imageCredit: {
+      name: 'Lukas Blazek',
+      link: 'https://www.pexels.com/photo/person-writing-on-notebook-669615/',
+    },
   },
 ]
 
@@ -184,6 +222,68 @@ const roleSkillSets = [
 
 function jobKey(job) {
   return String(job.id || job.url || job.title || 'job')
+}
+
+const CATEGORY_IMAGES = ['frontend', 'backend', 'ai', 'uiux', 'data', 'mobile', 'marketing', 'graphic']
+const CATEGORY_PATTERNS = [
+  { key: 'frontend', pattern: /front.?end|react|vue|web developer|web dev/ },
+  { key: 'backend', pattern: /back.?end|server|api developer/ },
+  { key: 'mobile', pattern: /mobile|ios|android|react native|flutter/ },
+  { key: 'ai', pattern: /\bai\b|artificial intelligence|machine learning|automation/ },
+  { key: 'marketing', pattern: /marketing|seo|social media/ },
+  { key: 'data', pattern: /data|analyst|analytics/ },
+  { key: 'uiux', pattern: /ui.?ux|product design|user experience|ux designer|ui designer/ },
+  { key: 'graphic', pattern: /graphic|visual design|brand designer|illustrat/ },
+]
+
+function categoryKey(job) {
+  const cat = String(job.category || '').toLowerCase().trim()
+  if (CATEGORY_IMAGES.includes(cat)) return cat
+  const fromCategory = CATEGORY_PATTERNS.find((group) => group.pattern.test(cat))
+  if (fromCategory) return fromCategory.key
+  const title = String(job.title || '').toLowerCase()
+  return CATEGORY_PATTERNS.find((group) => group.pattern.test(title))?.key || 'default'
+}
+
+function normalizeJob(raw) {
+  const job = { ...raw }
+  if (!job.imageUrl && typeof job.image_url === 'string') job.imageUrl = job.image_url
+  if (!job.imageCredit && job.image_credit) job.imageCredit = job.image_credit
+  if (typeof job.imageUrl !== 'string') job.imageUrl = ''
+  else job.imageUrl = job.imageUrl.trim()
+  return job
+}
+
+function credit(job) {
+  const source = job.imageCredit
+  if (!source || typeof source !== 'object') return null
+  const name = String(source.name || '').trim()
+  if (!name) return null
+  const link = String(source.link || '').trim()
+  return { name, link: /^https?:\/\//.test(link) ? link : '' }
+}
+
+// 0 = try imageUrl, 1 = category photo, 2 = generic Lip photo.
+const imageStage = ref({})
+
+function displayImage(job) {
+  const stage = imageStage.value[jobKey(job)] || 0
+  if (stage === 0 && job.imageUrl) return job.imageUrl
+  const cat = categoryKey(job)
+  if (stage < 2) return `/jobs/${cat}.webp`
+  return '/jobs/default.webp'
+}
+
+function onJobImageError(job, event) {
+  const id = jobKey(job)
+  const stage = imageStage.value[id] || 0
+  if (stage >= 2) return
+  const cat = categoryKey(job)
+  const categorySrc = `/jobs/${cat}.webp`
+  const nextStage = stage === 0 && job.imageUrl && cat !== 'default' ? 1 : 2
+  const nextSrc = nextStage === 1 ? categorySrc : '/jobs/default.webp'
+  imageStage.value = { ...imageStage.value, [id]: nextStage }
+  event.target.src = nextSrc
 }
 
 function jobDetailsId(job) {
@@ -252,16 +352,18 @@ const fetchJobs = async () => {
     const response = await fetch('/api/jobs')
     const payload = await response.json().catch(() => ({}))
     if (!response.ok) throw new Error(payload.error || `Job listings failed (HTTP ${response.status}).`)
-    const liveJobs = Array.isArray(payload.jobs) ? payload.jobs : []
+    const liveJobs = (Array.isArray(payload.jobs) ? payload.jobs : []).map(normalizeJob)
     sampleMode.value = liveJobs.length === 0
     jobs.value = liveJobs.length ? liveJobs : sampleJobs
     if (payload.warnings?.length) console.warn('Job listing providers:', payload.warnings.join(' '))
   } catch (err) {
     console.error('Error loading jobs:', err)
-    error.value = err.message || 'Failed to load jobs. Please try again later.'
     if (jobs.value.length === 0) {
       jobs.value = sampleJobs
       sampleMode.value = true
+      error.value = null
+    } else {
+      error.value = err.message || 'Failed to load jobs. Please try again later.'
     }
   } finally {
     loading.value = false
@@ -285,19 +387,31 @@ onMounted(() => {
 })
 </script>
 <style scoped>
+.job-header {
+  position: relative;
+  z-index: 1;
+  padding: 16px clamp(20px, 5vw, 64px) 4px;
+}
+.job-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 7.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+.job-subtitle {
+  margin: 8px 0 0;
+  max-width: 36rem;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--paper-dim);
+}
 .job-search-section {
   position: relative;
   z-index: 1;
-  padding: 0 clamp(20px, 5vw, 64px) 24px clamp(20px, 5vw, 64px);
-}
-.job-fallback-notice {
-  margin: 0 clamp(20px, 5vw, 64px);
-  padding: 12px 14px;
-  border-left: 3px solid var(--gold);
-  background: rgba(210, 166, 59, 0.08);
-  color: var(--paper-dim);
-  font-size: 13px;
-  line-height: 1.5;
+  padding: 16px clamp(20px, 5vw, 64px) 24px;
 }
 .search-wrap {
   display: flex;
@@ -339,9 +453,40 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(246, 244, 236, 0.1);
   border-radius: 16px;
-  padding: 20px;
+  padding: 0;
+  overflow: hidden;
   transition: none;
 }
+.job-photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #102018;
+}
+.job-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.job-photo-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(8, 16, 12, 0.72);
+  color: rgba(246, 244, 236, 0.92);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.job-photo-credit:hover { color: var(--gold); }
+.job-card-body { padding: 14px 16px 16px; }
 .job-card:hover {
   border-color: rgba(210, 166, 59, 0.4);
   transform: none;
@@ -464,7 +609,7 @@ onMounted(() => {
 }
 .apply-arrow { font-size: 10px; }
 @media (max-width: 480px) {
-  .job-card { padding: 16px; }
+  .job-card-body { padding: 12px 14px 14px; }
   .job-expand-button { gap: 8px; }
   .job-price { font-size: .95rem; }
   .job-footer { align-items: flex-start; gap: 12px; flex-direction: column; }
