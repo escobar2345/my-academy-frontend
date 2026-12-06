@@ -69,7 +69,7 @@
             <span class="pulse-dot"></span>
             Next Cohort: March 2025
           </div>
-          <div class="hero-eyebrow"><img src="/lip-logo.png" alt="LIP Academy" style="width:22px;height:22px;object-fit:contain;vertical-align:-4px;margin-right:8px" />LIP Academy</div>
+          <div class="hero-eyebrow"><img src="/lip-shield.png" alt="LIP Academy" style="width:22px;height:22px;object-fit:contain;vertical-align:-4px;margin-right:8px" />LIP Academy</div>
           <h3 class="hero-title reveal-mask">Lip isn't just about learning tech.<br>It's about <em class="shine">landing the job</em>.</h3>
           <p class="hero-sub">LIP equips you with the tech skill global companies need, and connect you with internship opportunities to turn your skills into a career</p>
 
