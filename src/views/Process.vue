@@ -2,7 +2,7 @@
   <div class="process-page">
     <!-- 顶部导航栏 -->
     <nav class="navbar">
-      <div class="nav-brand" @click="goHome"><img src="/lip-logo.png" alt="LIP Academy" class="brand__logo" />LIP Academy</div>
+      <div class="nav-brand" @click="goHome"><img src="/lip-shield.png" alt="LIP Academy" class="brand__logo" />LIP Academy</div>
       
       <!-- 中间步骤指示器 -->
       <div class="nav-center">

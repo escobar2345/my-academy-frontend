@@ -2,7 +2,7 @@
   <div class="home-container">
     <!-- 顶部导航栏 -->
     <nav class="navbar">
-      <div class="nav-brand"><img src="/lip-logo.png" alt="LIP Academy" class="brand__logo" />LIP Academy</div>
+      <div class="nav-brand"><img src="/lip-shield.png" alt="LIP Academy" class="brand__logo" />LIP Academy</div>
       <div class="nav-links">
         <a href="https://github.com/666ghj/MiroFish" target="_blank" class="github-link">
           访问我们的Github主页 <span class="arrow">↗</span>
@@ -39,7 +39,7 @@
         <div class="hero-right">
           <!-- Logo 区域 -->
           <div class="logo-container">
-            <img src="/lip-logo.png" alt="LIP Logo" class="hero-logo"/>
+            <img src="/lip-shield.png" alt="LIP Logo" class="hero-logo"/>
           </div>
           
           <button class="scroll-down-btn" @click="scrollToBottom">

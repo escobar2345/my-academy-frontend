@@ -15,7 +15,7 @@
         :to="isTour ? undefined : TOUR_URL"
         class="nav-mark"
       >
-        <img src="/lip-logo.png" alt="LIP Academy" class="nav-mark__logo" /><span class="dot"></span>LIP Academy
+        <img src="/lip-shield.png" alt="LIP Academy" class="nav-mark__logo" /><span class="dot"></span>LIP Academy
       </component>
 
       <!-- Same NAV_ITEMS list drives this row and the mobile bar below, so the

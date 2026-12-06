@@ -3,7 +3,7 @@
     <!-- Header -->
     <header class="app-header">
       <div class="header-left">
-        <div class="brand" @click="router.push('/')"><img src="/lip-logo.png" alt="LIP Academy" class="brand__logo" />LIP Academy</div>
+        <div class="brand" @click="router.push('/')"><img src="/lip-shield.png" alt="LIP Academy" class="brand__logo" />LIP Academy</div>
       </div>
       
       <div class="header-center">

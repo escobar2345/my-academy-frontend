@@ -6,7 +6,7 @@
            so moving between /dashboard and /roadmap does not change the nav. -->
       <aside class="roadmap-shell__sidebar">
         <div class="flex items-center gap-3 px-1.5">
-          <img v-if="isDefaultBrand" src="/lip-logo.png" alt="LIP Academy" class="w-9 h-9 object-contain shrink-0" /><div v-else class="w-10 h-10 rounded-xl bg-[conic-gradient(from_210deg,#3ce6c3,#7db1ff,#ffb454,#3ce6c3)] grid place-items-center font-serif text-[#08131f] text-lg font-semibold shadow-lg shadow-[#3ce6c3]/30">{{ brandInitial }}</div>
+          <img v-if="isDefaultBrand" src="/lip-shield.png" alt="LIP Academy" class="w-9 h-9 object-contain shrink-0" /><div v-else class="w-10 h-10 rounded-xl bg-[conic-gradient(from_210deg,#3ce6c3,#7db1ff,#ffb454,#3ce6c3)] grid place-items-center font-serif text-[#08131f] text-lg font-semibold shadow-lg shadow-[#3ce6c3]/30">{{ brandInitial }}</div>
           <div>
             <div class="font-serif text-xl tracking-tight truncate max-w-[200px]">{{ brandFirst }}<i v-if="brandAccent" class="text-[#3ce6c3]">{{ brandAccent }}</i></div>
             <div class="text-[10px] uppercase tracking-[0.24em] text-slate-500 font-semibold">Student Portal</div>
@@ -73,7 +73,7 @@
             </svg>
           </button>
           <div class="mobile-bar__brand">
-            <img v-if="isDefaultBrand" class="mobile-bar__logo" src="/lip-logo.png" alt="LIP Academy" /><span v-else class="mobile-bar__mark">{{ brandInitial }}</span>
+            <img v-if="isDefaultBrand" class="mobile-bar__logo" src="/lip-shield.png" alt="LIP Academy" /><span v-else class="mobile-bar__mark">{{ brandInitial }}</span>
             <span class="mobile-bar__name">{{ brandFirst }}<i v-if="brandAccent">{{ brandAccent }}</i></span>
           </div>
           <span class="mobile-bar__avatar">{{ studentInitials }}</span>
@@ -94,7 +94,7 @@
             >
               <div class="drawer__head">
                 <div class="mobile-bar__brand">
-                  <img v-if="isDefaultBrand" class="mobile-bar__logo" src="/lip-logo.png" alt="LIP Academy" /><span v-else class="mobile-bar__mark">{{ brandInitial }}</span>
+                  <img v-if="isDefaultBrand" class="mobile-bar__logo" src="/lip-shield.png" alt="LIP Academy" /><span v-else class="mobile-bar__mark">{{ brandInitial }}</span>
                   <span class="mobile-bar__name">{{ brandFirst }}<i v-if="brandAccent">{{ brandAccent }}</i></span>
                 </div>
                 <button type="button" class="drawer__close" aria-label="Close menu" @click="mobileMenuOpen = false">
