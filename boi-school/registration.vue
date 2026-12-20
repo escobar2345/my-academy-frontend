@@ -139,8 +139,8 @@
               :class="i === current ? 'bg-[rgba(232,165,36,.16)]' : ''">
             <span class="w-7 h-7 shrink-0 grid place-items-center rounded-full border-[1.6px] border-[rgba(239,233,212,.5)] font-bold text-[11.5px] transition-all"
                   style="font-family:'JetBrains Mono',monospace"
-                  :class="i === current ? 'bg-[#e8a524] border-[#e8a524] text-[#0d3321]' : (i < current ? 'bg-[#efe9d4] border-[#efe9d4] text-[#0d3321]' : '')">
-              <span v-if="i < current">✓</span>
+                  :class="(success || i < current) ? 'bg-[#efe9d4] border-[#efe9d4] text-[#0d3321]' : (i === current ? 'bg-[#e8a524] border-[#e8a524] text-[#0d3321]' : '')">
+              <span v-if="success || i < current">✓</span>
               <span v-else>{{ String(i+1).padStart(2,'0') }}</span>
             </span>
             {{ s }}
@@ -541,7 +541,6 @@
             <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">02</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Log into your dashboard</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Sign in at /login with the student account you just created, then open your Lip Academy dashboard.</span></div>
             <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">03</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Start the free training</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Join the 1-month free class and start building income-generating YouTube, email, trading, and client automations.</span></div>
           </div>
-          <p v-if="successMsg" class="text-[12.5px] text-[#6d6f63] mb-6">{{ successMsg }}</p>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#14432e] text-white shadow-[0_8px_18px_rgba(20,67,46,.3)] transition-all hover:bg-[#1d5a3f] hover:-translate-y-[3px] mr-2" @click="window.print()">🖨 Print receipt</button>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-transparent text-[#14432e] border-[1.8px] border-[#d9d1bc] transition-all hover:border-[#14432e] hover:bg-[#eef5ee] hover:-translate-y-[2px]" @click="resetForm">Register another applicant</button>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#e8a524] text-[#1b211c] shadow-[0_8px_18px_rgba(232,165,36,.35)] transition-all hover:-translate-y-[3px] hover:brightness-105 ml-2" @click="goToDashboard">Open my dashboard →</button>
@@ -697,6 +696,7 @@ const accountPw2 = ref('')
 const accountPwMsg = ref('')
 const accountPwOk = ref(false)
 const creatingAccount = ref(false)
+const accountCreated = ref(false)
 
 // ---- Pre-registration gate (Google signup / returning login) ----
 const regGate = ref(false)
@@ -1372,6 +1372,12 @@ async function handleSubmit() {
   const verified = await confirmGrokBotPayment(payment.ref)
   if (!verified) return
 
+  if (!accountCreated.value) {
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Create your student account first so you can log into the dashboard after registration.' }
+    openAccountModal()
+    return
+  }
+
   // Enroll once (the paid-only "Create account" modal may already have done it).
   const enrolled = await ensureEnrollment()
   if (!enrolled || !enrolled.student_id) {
@@ -1403,6 +1409,7 @@ function resetForm() {
   })
   success.value = false
   current.value = 0
+  accountCreated.value = false
   payment.status = 'unpaid'
   payment.verified = false
   payment.ref = ''
@@ -1488,25 +1495,12 @@ async function createStudentAccount() {
   }
 
   accountPwOk.value = true
-  // AUTO-REDIRECT: the student record AND password are both saved at this
-  // point (enrollment + setStudentPassword + payment verified), so send the
-  // student straight to /login to sign in to their dashboard.
-  let secs = 5
-  const showCountdown = () => {
-    accountPwMsg.value = secs > 0
-      ? '✓ Account created with ' + form.email + '! Taking you to /login to sign in, in ' + secs + 's…'
-      : '✓ Redirecting you to /login now…'
-  }
-  showCountdown()
-  const loginCountdown = setInterval(() => {
-    secs -= 1
-    if (secs <= 0) {
-      clearInterval(loginCountdown)
-      window.location.assign('/login')
-      return
-    }
-    showCountdown()
-  }, 1000)
+  accountCreated.value = true
+  form.declare = true
+  accountModalOpen.value = false
+  // Payment is verified and the student account exists, so finish
+  // registration and show the What Happens Next confirmation.
+  await handleSubmit()
 }
 
 function payWithCard() {
