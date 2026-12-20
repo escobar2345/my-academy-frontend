@@ -156,8 +156,8 @@
 
         <hr class="border-t border-dashed border-[rgba(239,233,212,.3)] my-[18px] hidden md:block">
         <div class="hidden md:block">
-          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">The 1-month AI Automation class is 100% free.</b> There is no class tuition and no registration charge.</span></div>
-          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Grok Bot:</b> you only pay a discounted price for Grok Bot, the AI bot you will use in class. Regular price <span class="line-through">{{ formatNaira(grokbotRegularPrice) }}</span> · now <b class="text-white">{{ formatNaira(courseFee) }}</b>. {{ grokbotTierCopy }}</span></div>
+          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">The 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free.</b> There is no class tuition and no registration charge.</span></div>
+          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Grok Bot:</b> you only pay a discounted price for Grok Bot, the AI bot you will use to build YouTube, email, trading, and client automations. Regular price <span class="line-through">{{ formatNaira(grokbotRegularPrice) }}</span> · now <b class="text-white">{{ formatNaira(courseFee) }}</b>. {{ grokbotTierCopy }}</span></div>
           <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Who is this for?</b> Beginners, graduates, PhD holders, career switchers — everyone is welcome.</span></div>
           <div class="mt-1 bg-black/20 rounded-[10px] p-[13px] text-[12.5px] leading-[2]">
             <b class="block text-[11px] tracking-[.2em] uppercase text-[#e8a524] mb-1">Your Grok Bot payment covers</b>
@@ -194,7 +194,7 @@
         </div>
 
         <!-- desktop progress -->
-        <div class="hidden md:flex px-7 pt-5">
+        <div v-if="!success" class="hidden md:flex px-7 pt-5">
           <div v-for="(s,i) in stepLabels" :key="i" @click="go(i)"
                class="flex-1 flex items-center gap-2 font-bold text-[10.5px] uppercase tracking-[.08em] relative cursor-pointer"
                style="font-family:'JetBrains Mono',monospace"
@@ -209,7 +209,7 @@
         </div>
 
         <!-- form -->
-        <form class="px-[18px] sm:px-[30px] py-[26px] pb-[34px]" @submit.prevent="handleSubmit" novalidate>
+        <form v-if="!success" class="px-[18px] sm:px-[30px] py-[26px] pb-[34px]" @submit.prevent="handleSubmit" novalidate>
           <!-- Inline validation banner: Continue never fails silently — if a step
                is incomplete this names the exact fields and the fields themselves
                get a red outline. -->
@@ -346,7 +346,7 @@
             <div class="flex items-baseline gap-[14px] flex-wrap mb-[6px]">
               <span class="font-bold text-[10px] tracking-[.22em] text-[#cf3f2b] border-[1.5px] border-[#cf3f2b] px-[9px] py-[3px] rounded-[4px] -rotate-1" style="font-family:'JetBrains Mono',monospace">03 / PROGRAMME</span>
               <h3 class="text-[clamp(22px,2.6vw,29px)] font-black text-[#14432e]" style="font-family:'Fraunces',serif">Your Free Course</h3>
-              <p class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">This cohort offers the <b class="text-[#14432e]">AI Automation Course</b> — a 1-month class that is <b class="text-[#14432e]">100% free</b>. You will use Grok Bot throughout the class.</p>
+              <p class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">This cohort offers <b class="text-[#14432e]">{{ REGISTRATION_COURSE_NAME }}</b> — a 1-month class that is <b class="text-[#14432e]">100% free</b>. You will use Grok Bot to build real income-generating automations: YouTube, email, trading, and business/client workflows.</p>
             </div>
 
             <div id="f-course" class="grid gap-[14px] mt-4 grid-cols-1 md:grid-cols-2">
@@ -436,7 +436,7 @@
             <div class="flex items-baseline gap-[14px] flex-wrap mb-[6px]">
               <span class="font-bold text-[10px] tracking-[.22em] text-[#cf3f2b] border-[1.5px] border-[#cf3f2b] px-[9px] py-[3px] rounded-[4px] -rotate-1" style="font-family:'JetBrains Mono',monospace">04 / GROK BOT</span>
               <h3 class="text-[clamp(22px,2.6vw,29px)] font-black text-[#14432e]" style="font-family:'Fraunces',serif">Pay for Grok Bot</h3>
-              <p class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">The 1-month AI Automation class is 100% free. Review your application, then pay the discounted Grok Bot price with Paystack. Registration stays blocked until that payment is verified.</p>
+              <p class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">The 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free. Review your application, then pay the discounted Grok Bot price with Paystack. Registration stays blocked until that payment is verified.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-[16px] mt-5">
@@ -474,11 +474,11 @@
 
             <div class="mt-[22px] bg-[#fdf3d7] border-[1.6px] border-dashed border-[#e8a524] rounded-[12px] p-5">
               <h4 class="text-[17px] font-black text-[#7c5a06] mb-3" style="font-family:'Fraunces',serif">🤖 Pay for Grok Bot</h4>
-              <div class="flex items-baseline text-[14px] py-[5px]"><span class="font-bold">1-month AI Automation class</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold text-[#0d7a45]">100% free</span></div>
+              <div class="flex items-baseline text-[14px] py-[5px]"><span class="font-bold">1-month {{ REGISTRATION_COURSE_NAME }} class</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold text-[#0d7a45]">100% free</span></div>
               <div class="flex items-baseline text-[14px] py-[5px]"><span class="font-bold">Grok Bot regular price</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold line-through text-[#8a7a45]">{{ formatNaira(grokbotRegularPrice) }}</span></div>
               <div class="flex items-baseline text-[16px] py-[12px] mt-[10px] pt-3 border-t-2 border-[#cfae55]"><span class="font-bold">Grok Bot due now</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-black text-[21px] text-[#14432e]" style="font-family:'Fraunces',serif">{{ formatNaira(courseFee) }}</span></div>
               <p class="text-[12.5px] text-[#7c5a06] mt-[10px] leading-[1.6] font-bold">{{ grokbotTierCopy }}</p>
-              <p class="text-[12px] text-[#8a7a45] mt-[6px] leading-[1.6]">You are paying a discounted price for Grok Bot, the AI bot you will use in the free class. Paystack is the only accepted payment method. Registration cannot be completed until this payment is verified.</p>
+              <p class="text-[12px] text-[#8a7a45] mt-[6px] leading-[1.6]">You are paying a discounted price for Grok Bot, the AI bot you will use to build YouTube, email, trading, and client automations in the free class. Paystack is the only accepted payment method. Registration cannot be completed until this payment is verified.</p>
               <p v-if="priceLoadError" class="text-[12px] text-[#cf3f2b] mt-[8px] leading-[1.6] font-bold">{{ priceLoadError }}</p>
             </div>
 
@@ -488,7 +488,7 @@
                 <span class="text-[22px]">✓</span>
                 <div>
                   <h4 class="font-black text-[16px] text-[#0d7a45]">Payment confirmed</h4>
-                  <p class="text-[13px] text-[#1b211c] leading-[1.5] mt-1">Your {{ formatNaira(courseFee) }} Grok Bot payment has been verified. The 1-month AI Automation class remains 100% free. Now create your student account to complete enrollment.</p>
+                  <p class="text-[13px] text-[#1b211c] leading-[1.5] mt-1">Your {{ formatNaira(courseFee) }} Grok Bot payment has been verified. The 1-month {{ REGISTRATION_COURSE_NAME }} class remains 100% free. Now create your student account to complete enrollment.</p>
                   <p class="text-[11.5px] text-[#6d6f63] mt-2 font-mono">Reference: <b>{{ payment.ref }}</b></p>
                 </div>
               </div>
@@ -503,7 +503,7 @@
 
             <label class="flex items-start gap-[11px] text-[14px] leading-[1.55] cursor-pointer mt-[18px] p-[14px] bg-[#faf7ea] rounded-[10px] md:p-0 md:bg-transparent">
               <input type="checkbox" v-model="form.declare" class="w-[19px] h-[19px] mt-[2px] cursor-pointer shrink-0" style="accent-color:#14432e">
-              <span>I understand the 1-month AI Automation class is 100% free, and I must complete verified Paystack payment for Grok Bot before registration can finish.</span>
+              <span>I understand the 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free, and I must complete verified Paystack payment for Grok Bot before registration can finish.</span>
             </label>
 
             <!-- AUTO-TRIGGER ACCOUNT MODAL: If payment confirmed, show account creation button -->
@@ -530,16 +530,18 @@
         </form>
 
         <!-- success -->
-        <div v-if="success" class="text-center px-[30px] py-[60px] pb-[66px]" style="animation:rise .5s both">
+        <div v-if="success" class="text-center px-[22px] sm:px-[30px] py-[48px] pb-[56px]" style="animation:rise .5s both">
           <div class="inline-block font-black text-[clamp(24px,4vw,40px)] text-[#17b565] border-4 border-double border-[#17b565] rounded-lg px-[30px] py-3 -rotate-6 tracking-[.06em] mb-[26px]"
                style="font-family:'Fraunces',serif;animation:stampIn .55s cubic-bezier(.2,1.6,.4,1) both">REGISTERED&nbsp;✓</div>
-          <h3 class="text-[30px] font-black text-[#14432e] mb-2" style="font-family:'Fraunces',serif">You're in the pipeline!</h3>
-          <div class="text-[18px] font-bold tracking-[.06em] bg-[#fdf3d7] inline-block px-5 py-2 rounded-lg border-[1.5px] border-dashed border-[#e8a524] my-3" style="font-family:'JetBrains Mono',monospace">{{ refNum }}</div>
+          <h3 class="text-[30px] font-black text-[#14432e] mb-2" style="font-family:'Fraunces',serif">You're in. Here's what happens next.</h3>
+          <p class="text-[15px] text-[#6d6f63] max-w-[560px] mx-auto leading-[1.6]">Your place in <b class="text-[#14432e]">{{ REGISTRATION_COURSE_NAME }}</b> is confirmed. The 1-month class is free — Grok Bot access is what you just unlocked.</p>
+          <div class="text-[18px] font-bold tracking-[.06em] bg-[#fdf3d7] inline-block px-5 py-2 rounded-lg border-[1.5px] border-dashed border-[#e8a524] my-4" style="font-family:'JetBrains Mono',monospace">{{ refNum }}</div>
           <div class="flex gap-[14px] justify-center flex-wrap mb-8">
-            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[210px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">01</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Check your inbox</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Your receipt and applicant guide arrive by email within minutes.</span></div>
-            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[210px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">02</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Orientation day</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Saturday 19 Sept 2026 — meet your mentors and cohort mates.</span></div>
-            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[210px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">03</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Classes begin</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Monday 21 Sept 2026. Bring your curiosity — we handle the rest.</span></div>
+            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">01</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Grok Bot access confirmed</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Your discounted Grok Bot payment of {{ formatNaira(courseFee) }} is verified. Keep reference {{ payment.ref }} for your records.</span></div>
+            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">02</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Log into your dashboard</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Sign in at /login with the student account you just created, then open your Lip Academy dashboard.</span></div>
+            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">03</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Start the free training</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Join the 1-month free class and start building income-generating YouTube, email, trading, and client automations.</span></div>
           </div>
+          <p v-if="successMsg" class="text-[12.5px] text-[#6d6f63] mb-6">{{ successMsg }}</p>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#14432e] text-white shadow-[0_8px_18px_rgba(20,67,46,.3)] transition-all hover:bg-[#1d5a3f] hover:-translate-y-[3px] mr-2" @click="window.print()">🖨 Print receipt</button>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-transparent text-[#14432e] border-[1.8px] border-[#d9d1bc] transition-all hover:border-[#14432e] hover:bg-[#eef5ee] hover:-translate-y-[2px]" @click="resetForm">Register another applicant</button>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#e8a524] text-[#1b211c] shadow-[0_8px_18px_rgba(232,165,36,.35)] transition-all hover:-translate-y-[3px] hover:brightness-105 ml-2" @click="goToDashboard">Open my dashboard →</button>
@@ -612,7 +614,7 @@
     </Transition>
 
     <!-- mobile bottom nav -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 flex gap-[10px] px-4 pt-3 border-t border-[#d9d1bc] shadow-[0_-4px_20px_rgba(0,0,0,.06)] md:hidden"
+    <div v-if="!success" class="fixed bottom-0 left-0 right-0 z-50 flex gap-[10px] px-4 pt-3 border-t border-[#d9d1bc] shadow-[0_-4px_20px_rgba(0,0,0,.06)] md:hidden"
          style="background:rgba(255,253,246,.98);backdrop-filter:blur(20px);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))">
       <button type="button" class="w-[52px] shrink-0 font-extrabold text-[13px] uppercase cursor-pointer px-4 py-[14px] rounded-[10px] bg-transparent text-[#14432e] border-[1.8px] border-[#d9d1bc] transition-all hover:border-[#14432e] hover:bg-[#eef5ee] flex items-center justify-center"
               :class="current === 0 ? 'pointer-events-none opacity-0' : ''" @click="go(current-1)">←</button>
@@ -634,15 +636,15 @@ import { ref, reactive, computed, onMounted, watch, nextTick } from 'vue'
 import * as api from './aiClient.js'
 import AcademyNav from '../src/components/AcademyNav.vue'
 import { pgUpsert } from '../src/lib/pgdb.js'
-// Registration offers only the free 1-month AI Automation Course. The shared
-// catalog in src/constants/courses.js stays intact for PartnerPage and the
-// rest of the school portal.
-const REGISTRATION_COURSE_NAME = 'AI Automation Course'
+import { OFFER_COURSE_NAME, GROKBOT_FALLBACK } from '../src/constants/offer.js'
+// Registration offers only the free 1-month class. The shared catalog in
+// src/constants/courses.js stays intact for PartnerPage and the school portal.
+const REGISTRATION_COURSE_NAME = OFFER_COURSE_NAME
 const courses = [
   {
     name: REGISTRATION_COURSE_NAME,
     em: '🤖',
-    desc: 'Free 1-month class. Learn to automate real work with Grok Bot, the AI bot you will use throughout the course.',
+    desc: 'Free 1-month class. Build income-generating YouTube, email, trading, and business/client automations with Grok Bot.',
     wks: '4 WKS',
     lvl: 'BEGINNER FRIENDLY'
   }
@@ -752,7 +754,7 @@ async function prefillFromSnapshot() {
   // qualification — @change never fires for pre-filled (snapshot) values.
   onQualChange()
   if (s.track) form.track = String(s.track).trim()
-  // This cohort only offers the free AI Automation Course.
+  // This cohort only offers the free income-mastery class.
   form.course = REGISTRATION_COURSE_NAME
   if (s.expectations) form.expect = String(s.expectations).trim()
   if (s.heard) form.heard = String(s.heard).trim()
@@ -828,15 +830,6 @@ watch(
 // The class itself is free. Checkout always uses GET /api/grokbot/price.
 // Old course_fees / partner_fees sponsor overrides are ignored so the live
 // early-bird or standard Grok Bot price is what Paystack charges.
-const GROKBOT_FALLBACK = {
-  price: 10000,
-  regular_price: 50000,
-  currency: 'NGN',
-  verified_count: 0,
-  early_bird_limit: 5,
-  early_bird_remaining: 5,
-  tier: 'early_bird'
-}
 const courseFee = ref(GROKBOT_FALLBACK.price)
 const grokbotRegularPrice = ref(GROKBOT_FALLBACK.regular_price)
 const grokbotTier = ref(GROKBOT_FALLBACK.tier)
@@ -1150,7 +1143,8 @@ function slugFromCourse(courseName) {
     'software testing / qa': 'backend-developer',
     'blockchain & web3': 'backend-developer',
     'virtual assistant & tech admin': 'seo-content-writing',
-    'ai automation course': 'data-scientist'
+    'ai automation course': 'data-scientist',
+    'ai income mastery: build automated cashflow': 'data-scientist'
   }
   const normalized = (courseName || '').toLowerCase().trim()
   return map[normalized] || normalized.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'frontend-developer'
@@ -1390,7 +1384,7 @@ async function handleSubmit() {
     ? 'Applicant profile synced to PostgreSQL.'
     : 'Applicant profile stored locally; the database could not be reached (' + (dbResult.reason || 'unknown reason') + ').'
 
-  successMsg.value = 'Grok Bot payment of ' + formatNaira(courseFee.value) + ' verified (ref ' + payment.ref + '). The 1-month AI Automation class is free. ' + syncMessage
+  successMsg.value = 'Grok Bot payment of ' + formatNaira(courseFee.value) + ' verified (ref ' + payment.ref + '). The 1-month ' + REGISTRATION_COURSE_NAME + ' class is free. ' + syncMessage
   success.value = true
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
