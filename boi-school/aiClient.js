@@ -331,7 +331,7 @@ export async function verifyPaystackBookPayment({ studentId, reference, textbook
 }
 
 /**
- * Live Grok Bot checkout price for the free 1-month AI Automation class.
+ * Live Grok Bot checkout price for the free 1-month income-mastery class.
  * Returns the server payload on success, or null when the price cannot be
  * loaded so the registration page can fall back to ₦10,000 / ₦50,000.
  */
