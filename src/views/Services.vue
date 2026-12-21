@@ -185,7 +185,13 @@
     </main>
 
     <footer class="relative z-10 border-t border-white/5 py-10 md:py-12 px-4 sm:px-6 text-center text-slate-500 text-sm">
-      <p>Lip, Learning Intelligence Platform. Build. Protect. Train.</p>
+      <p class="mb-3">Lip, Learning Intelligence Platform. Build. Protect. Train.</p>
+      <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Footer">
+        <router-link to="/" class="hover:text-white transition-colors">Home</router-link>
+        <router-link to="/faq" class="hover:text-white transition-colors">FAQ</router-link>
+        <router-link to="/registration" class="hover:text-white transition-colors">Registration</router-link>
+        <router-link to="/job-offer" class="hover:text-white transition-colors">Job offers</router-link>
+      </nav>
     </footer>
   </div>
 </template>

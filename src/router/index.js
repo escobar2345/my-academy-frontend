@@ -14,6 +14,7 @@ import Internet from "../views/Internet.vue";
 import Membership from "../views/Membership.vue";
 import Partners from "../views/Partners.vue";
 import Services from "../views/Services.vue";
+import Faq from "../views/Faq.vue";
 import Login from "../views/Login.vue";
 import StudentDashboard from "../../boi-school/studentdashboard.vue";
 import RoadmapPage from "../../boi-school/roadmap.vue";
@@ -112,6 +113,16 @@ const routes = [
       title: "Lip Services | Build, Security & Training",
       description:
         "Lip in Nigeria builds business websites, protects existing sites with authorised security assessments, and trains students for rewarded internships.",
+    },
+  },
+  {
+    path: "/faq",
+    name: "Faq",
+    component: Faq,
+    meta: {
+      title: "Lip Academy FAQ | Courses, Registration & Contact",
+      description:
+        "Answers about Lip Academy (Learning Intelligence Platform) in Port Harcourt, Nigeria: courses, who can join, cohort registration, job placement, Lip Security, and contact details.",
     },
   },
   {
@@ -235,23 +246,45 @@ const router = createRouter({
   },
 });
 
-// Per-route document title and meta description. Only routes that set
-// meta.title / meta.description override the defaults from index.html;
-// every other navigation puts those defaults back. Captured once, before
-// the first navigation, so a later route cannot overwrite the fallback.
+// Per-route document title, meta description, canonical URL, and social tags.
+// Only routes that set meta.title / meta.description override the defaults
+// from index.html; every other navigation puts those defaults back. Captured
+// once, before the first navigation, so a later route cannot overwrite the
+// fallback.
 if (typeof document !== "undefined") {
+  const SITE_URL = "https://lipacademy.vercel.app";
   const defaultTitle = document.title;
   const descriptionEl = document.querySelector('meta[name="description"]');
   const defaultDescription = descriptionEl?.getAttribute("content") ?? "";
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  const ogTitleEl = document.querySelector('meta[property="og:title"]');
+  const ogDescriptionEl = document.querySelector(
+    'meta[property="og:description"]',
+  );
+  const ogUrlEl = document.querySelector('meta[property="og:url"]');
+  const twitterTitleEl = document.querySelector('meta[name="twitter:title"]');
+  const twitterDescriptionEl = document.querySelector(
+    'meta[name="twitter:description"]',
+  );
+
+  const setMeta = (el, value) => {
+    if (el) el.setAttribute("content", value);
+  };
 
   router.afterEach((to) => {
-    document.title = to.meta.title || defaultTitle;
-    if (descriptionEl) {
-      descriptionEl.setAttribute(
-        "content",
-        to.meta.description || defaultDescription,
-      );
-    }
+    const title = to.meta.title || defaultTitle;
+    const description = to.meta.description || defaultDescription;
+    const path = to.path === "/" ? "/" : to.path.replace(/\/$/, "");
+    const url = `${SITE_URL}${path === "/" ? "/" : path}`;
+
+    document.title = title;
+    setMeta(descriptionEl, description);
+    if (canonicalEl) canonicalEl.setAttribute("href", url);
+    setMeta(ogTitleEl, title);
+    setMeta(ogDescriptionEl, description);
+    setMeta(ogUrlEl, url);
+    setMeta(twitterTitleEl, title);
+    setMeta(twitterDescriptionEl, description);
   });
 }
 

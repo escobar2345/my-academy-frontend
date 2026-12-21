@@ -31,6 +31,9 @@ export const TOUR_URL = '/academy'
 // "Tech-Team" and lived at /tech-team; that path still redirects here.
 export const SERVICES_URL = '/services'
 
+// Dedicated FAQ page for students, businesses, and search / AI crawlers.
+export const FAQ_URL = '/faq'
+
 // Backwards-compatible alias. Anything still importing TECH_TEAM_URL resolves
 // to the canonical services page instead of the old path.
 export const TECH_TEAM_URL = SERVICES_URL
