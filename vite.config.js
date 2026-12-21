@@ -36,6 +36,7 @@ export default defineConfig({
       // handler for them (e.g. /api/paystack/verify 404s there and every
       // payment shows "Could not verify this payment").
       '/api/paystack': { target: 'http://localhost:5055', changeOrigin: true, secure: false },
+      '/api/grokbot': { target: 'http://localhost:5055', changeOrigin: true, secure: false },
       '/api/textbooks': { target: 'http://localhost:5055', changeOrigin: true, secure: false },
       '/api/library': { target: 'http://localhost:5055', changeOrigin: true, secure: false },
       '/api/classroom': { target: 'http://localhost:5055', changeOrigin: true, secure: false },

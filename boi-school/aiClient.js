@@ -331,6 +331,44 @@ export async function verifyPaystackBookPayment({ studentId, reference, textbook
 }
 
 /**
+ * Live Grok Bot checkout price for the free 1-month income-mastery class.
+ * Returns the server payload on success, or null when the price cannot be
+ * loaded so the registration page can fall back to ₦10,000 / ₦50,000.
+ */
+export async function getGrokBotPrice() {
+  const r = await call('/api/grokbot/price', { timeout: 12000, returnError: true });
+  if (!r || r.error || r.price == null) return null;
+  return r;
+}
+
+/**
+ * Verify a Paystack Grok Bot payment with the backend. Registration may
+ * complete only when this returns `verified: true`. Network / 4xx failures
+ * always come back as `{ verified: false, error }` so the page can keep
+ * enrollment blocked and show the reason.
+ */
+export async function verifyGrokBotPayment(payload = {}) {
+  const r = await call('/api/grokbot/verify', {
+    method: 'POST',
+    timeout: 25000,
+    returnError: true,
+    body: payload
+  });
+  if (!r) {
+    return {
+      verified: false,
+      error: 'Payment verification could not reach the server. Registration stays blocked until Grok Bot payment is confirmed.'
+    };
+  }
+  if (r.verified === true) return r;
+  return {
+    verified: false,
+    error: r.error || 'Grok Bot payment could not be verified. Registration stays blocked.',
+    status: r.status
+  };
+}
+
+/**
  * After a Google account is verified on the registration gate: does this
  * email already belong to a registered student? Returns
  * {registered:false} or {registered:true, student:{...}, has_password}.
