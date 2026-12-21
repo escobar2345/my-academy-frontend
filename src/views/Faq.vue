@@ -114,7 +114,6 @@
       <p class="mb-3">Lip Academy · Learning Intelligence Platform · Port Harcourt, Nigeria</p>
       <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Footer">
         <router-link to="/" class="hover:text-white transition-colors">Home</router-link>
-        <router-link to="/faq" class="hover:text-white transition-colors">FAQ</router-link>
         <router-link to="/registration" class="hover:text-white transition-colors">Registration</router-link>
         <router-link to="/services" class="hover:text-white transition-colors">Services</router-link>
         <router-link to="/job-offer" class="hover:text-white transition-colors">Job offers</router-link>

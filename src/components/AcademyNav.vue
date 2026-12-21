@@ -76,7 +76,6 @@ import {
   ACADEMY_URL,
   PARTNERS_URL,
   SERVICES_URL,
-  FAQ_URL,
   TOUR_URL,
   TOUR_ROUTE_NAME,
 } from "../constants/academy";
@@ -92,7 +91,6 @@ const NAV_ITEMS = [
   { label: "Academy", icon: "🏛", to: ACADEMY_URL },
   { label: "Job Offer", icon: "🖥", to: "/job-offer" },
   { label: "Services", icon: "🧑‍💼", to: SERVICES_URL },
-  { label: "FAQ", icon: "❓", to: FAQ_URL },
   { label: "Partners", icon: "🤝", to: PARTNERS_URL },
 ];
 
