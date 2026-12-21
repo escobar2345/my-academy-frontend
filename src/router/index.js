@@ -77,6 +77,14 @@ const routes = [
     name: "Registration",
     component: Registration,
   },
+  // AI Automation class registration. Same form component as /registration;
+  // the page locks the course and Grok Bot payment from this path or from
+  // /registration?course=ai-automation.
+  {
+    path: "/registration/ai-automation",
+    name: "AiAutomationRegistration",
+    component: Registration,
+  },
   // Marketing pages the nav links to. Without these the nav links resolved to
   // no route and rendered a blank page.
   {

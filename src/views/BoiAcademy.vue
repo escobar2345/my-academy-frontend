@@ -309,7 +309,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AcademyNav from '../components/AcademyNav.vue'
-import { APPLY_URL, LOGIN_URL } from '../constants/academy'
+import { APPLY_URL, LOGIN_URL, AI_AUTOMATION_REGISTRATION_URL } from '../constants/academy'
 import { OFFER_COURSE_NAME, OFFER_DISMISS_KEY } from '../constants/offer'
 
 const IMAGES = {
@@ -419,7 +419,7 @@ function dismissOffer() {
 
 function goToOfferRegistration() {
   dismissOffer()
-  router.push(APPLY_URL)
+  router.push(AI_AUTOMATION_REGISTRATION_URL)
 }
 
 function maybeShowOffer() {

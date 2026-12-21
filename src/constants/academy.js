@@ -11,6 +11,10 @@
 // and can't drift apart.
 export const APPLY_URL = '/registration'
 
+// AI Automation class registration. Banner and class CTAs use this path;
+// /registration?course=ai-automation is accepted as the same flow.
+export const AI_AUTOMATION_REGISTRATION_URL = '/registration/ai-automation'
+
 // Member sign-in.
 export const LOGIN_URL = '/login'
 

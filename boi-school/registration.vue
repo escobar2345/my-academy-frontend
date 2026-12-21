@@ -158,17 +158,32 @@
 
         <hr class="border-t border-dashed border-[rgba(239,233,212,.3)] my-[18px] hidden md:block">
         <div class="hidden md:block">
-          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">The 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free.</b> There is no class tuition and no registration charge.</span></div>
-          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Grok Bot:</b> you only pay a discounted price for Grok Bot, the AI bot you will use to build YouTube, email, trading, and client automations. Regular price <span class="line-through">{{ formatNaira(grokbotRegularPrice) }}</span> · now <b class="text-white">{{ formatNaira(courseFee) }}</b>. {{ grokbotTierCopy }}</span></div>
-          <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Who is this for?</b> Beginners, graduates, PhD holders, career switchers — everyone is welcome.</span></div>
-          <div class="mt-1 bg-black/20 rounded-[10px] p-[13px] text-[12.5px] leading-[2]">
-            <b class="block text-[11px] tracking-[.2em] uppercase text-[#e8a524] mb-1">Your Grok Bot payment covers</b>
-            <span class="text-[#efe9d4]">Discounted Grok Bot access</span><br>
-            <span class="text-[#efe9d4]">The AI bot used throughout the free class</span><br>
-            <span class="text-[#efe9d4]">Student portal access</span><br>
-            <span class="text-[#efe9d4]">Mentorship &amp; community</span><br>
-            <span class="text-[#efe9d4]">Certificate eligibility</span>
-          </div>
+          <template v-if="isAiFlow">
+            <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">The 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free.</b> There is no class tuition and no registration charge.</span></div>
+            <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Grok Bot:</b> you only pay a discounted price for Grok Bot, the AI bot you will use to build YouTube, email, trading, and client automations. Regular price <span class="line-through">{{ formatNaira(grokbotRegularPrice) }}</span> · now <b class="text-white">{{ formatNaira(courseFee) }}</b>. {{ grokbotTierCopy }}</span></div>
+            <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Who is this for?</b> Beginners, graduates, PhD holders, career switchers — everyone is welcome.</span></div>
+            <div class="mt-1 bg-black/20 rounded-[10px] p-[13px] text-[12.5px] leading-[2]">
+              <b class="block text-[11px] tracking-[.2em] uppercase text-[#e8a524] mb-1">Your Grok Bot payment covers</b>
+              <span class="text-[#efe9d4]">Discounted Grok Bot access</span><br>
+              <span class="text-[#efe9d4]">The AI bot used throughout the free class</span><br>
+              <span class="text-[#efe9d4]">Student portal access</span><br>
+              <span class="text-[#efe9d4]">Mentorship &amp; community</span><br>
+              <span class="text-[#efe9d4]">Certificate eligibility</span>
+            </div>
+          </template>
+          <template v-else>
+            <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Registration fee:</b> {{ formatNaira(courseFee) }} — paid securely via Paystack or bank transfer.</span></div>
+            <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">Who is this for?</b> Beginners, graduates, PhD holders, career switchers — everyone is welcome.</span></div>
+            <div class="flex gap-[10px] text-[13px] leading-[1.55] mb-[11px] text-[#d9d4bd]"><span class="text-[#e8a524] font-extrabold">▸</span><span><b class="text-white">16 tech tracks</b> to choose from — from coding to content to cloud.</span></div>
+            <div class="mt-1 bg-black/20 rounded-[10px] p-[13px] text-[12.5px] leading-[2]">
+              <b class="block text-[11px] tracking-[.2em] uppercase text-[#e8a524] mb-1">Your {{ formatNaira(courseFee) }} covers</b>
+              <span class="text-[#efe9d4]">Admission processing</span><br>
+              <span class="text-[#efe9d4]">Course materials &amp; toolkits</span><br>
+              <span class="text-[#efe9d4]">Student portal access</span><br>
+              <span class="text-[#efe9d4]">Mentorship &amp; community</span><br>
+              <span class="text-[#efe9d4]">Certificate eligibility</span>
+            </div>
+          </template>
           <div class="mt-[14px] text-[12.5px] leading-[1.7]">
             Questions? Reach the admissions desk:<br>
             ✉ <a href="mailto:boirsuhub@gmail.com" class="text-[#e8a524] font-bold no-underline">boirsuhub@gmail.com</a><br>
@@ -180,7 +195,7 @@
       <!-- form shell -->
       <main class="bg-[#fffdf6] border border-[#e6dfca] rounded-[16px] overflow-clip">
         <div class="bg-[#0c1f16] text-[#8fe3b4] text-[12.5px] px-7 py-[11px] flex gap-2 items-center overflow-x-auto whitespace-nowrap" style="font-family:'JetBrains Mono',monospace">
-          <span class="text-[#17b565] font-bold">student@boitech</span>:~$ ./enroll --cohort 12 --course free --grokbot {{ courseFee }} --currency NGN <span class="inline-block w-2 h-[14px] bg-[#8fe3b4]" style="animation:blink 1s steps(1) infinite"></span>
+          <span class="text-[#17b565] font-bold">student@boitech</span>:~$ ./enroll --cohort 12 <template v-if="isAiFlow">--course free --grokbot {{ courseFee }}</template><template v-else>--fee {{ courseFee }}</template> --currency NGN <span class="inline-block w-2 h-[14px] bg-[#8fe3b4]" style="animation:blink 1s steps(1) infinite"></span>
         </div>
 
         <div class="flex items-center gap-4 flex-wrap px-7 py-[18px] border-b-2 border-[#14432e]"
@@ -347,33 +362,96 @@
           <section v-if="current === 2" style="animation:rise .45s cubic-bezier(.22,.9,.3,1) both">
             <div class="flex items-baseline gap-[14px] flex-wrap mb-[6px]">
               <span class="font-bold text-[10px] tracking-[.22em] text-[#cf3f2b] border-[1.5px] border-[#cf3f2b] px-[9px] py-[3px] rounded-[4px] -rotate-1" style="font-family:'JetBrains Mono',monospace">03 / PROGRAMME</span>
-              <h3 class="text-[clamp(22px,2.6vw,29px)] font-black text-[#14432e]" style="font-family:'Fraunces',serif">Your Free Course</h3>
-              <p class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">This cohort offers <b class="text-[#14432e]">{{ REGISTRATION_COURSE_NAME }}</b> — a 1-month class that is <b class="text-[#14432e]">100% free</b>. You will use Grok Bot to build real income-generating automations: YouTube, email, trading, and business/client workflows.</p>
+              <h3 class="text-[clamp(22px,2.6vw,29px)] font-black text-[#14432e]" style="font-family:'Fraunces',serif">{{ isAiFlow ? 'Your Free Course' : 'Choose Your Course' }}</h3>
+              <p v-if="isAiFlow" class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">This class offers only <b class="text-[#14432e]">{{ REGISTRATION_COURSE_NAME }}</b> — a 1-month class that is <b class="text-[#14432e]">100% free</b>. You will use Grok Bot to build real income-generating automations: YouTube, email, trading, and business/client workflows.</p>
+              <p v-else class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">We teach <b class="text-[#14432e]">21 tech tracks</b> — and your search reaches <b class="text-[#14432e]">any course in the world</b> (Coursera, edX, Udemy, Stanford, MIT…). Pick what you want to master this cohort.</p>
             </div>
 
-            <div id="f-course" class="grid gap-[14px] mt-4 grid-cols-1 md:grid-cols-2">
-              <label v-for="c in courses" :key="c.name" @click="form.course = c.name" class="relative cursor-pointer">
-                <input type="radio" v-model="form.course" :value="c.name" class="absolute opacity-0 pointer-events-none">
-                <span class="flex flex-col gap-[6px] bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 pb-[14px] h-full transition-all hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(27,33,28,.1)] hover:border-[#b9b198]"
-                      :class="form.course === c.name ? 'border-[#14432e] bg-[#eef5ee] shadow-[0_8px_20px_rgba(20,67,46,.14)] -translate-y-[3px]' : ''">
-                  <span class="text-[24px]">{{ c.em }}</span>
-                  <b class="text-[15.5px] font-bold" style="font-family:'Fraunces',serif">{{ c.name }}</b>
-                  <small class="text-[12px] text-[#6d6f63] leading-[1.5]">{{ c.desc }}</small>
-                  <span class="mt-auto flex gap-2 flex-wrap pt-[9px]">
-                    <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#e7f7ee] text-[#0d7a45]" style="font-family:'JetBrains Mono',monospace">100% FREE</span>
-                    <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#f5f1e6] text-[#6d6f63]" style="font-family:'JetBrains Mono',monospace">{{ c.wks }}</span>
-                    <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#fdf3d7] text-[#7c5a06]" style="font-family:'JetBrains Mono',monospace">{{ c.lvl }}</span>
+            <template v-if="isAiFlow">
+              <div id="f-course" class="grid gap-[14px] mt-4 grid-cols-1 md:grid-cols-2">
+                <label v-for="c in courses" :key="c.name" class="relative cursor-default">
+                  <input type="radio" v-model="form.course" :value="c.name" class="absolute opacity-0 pointer-events-none" disabled>
+                  <span class="flex flex-col gap-[6px] bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 pb-[14px] h-full"
+                        :class="form.course === c.name ? 'border-[#14432e] bg-[#eef5ee] shadow-[0_8px_20px_rgba(20,67,46,.14)] -translate-y-[3px]' : ''">
+                    <span class="text-[24px]">{{ c.em }}</span>
+                    <b class="text-[15.5px] font-bold" style="font-family:'Fraunces',serif">{{ c.name }}</b>
+                    <small class="text-[12px] text-[#6d6f63] leading-[1.5]">{{ c.desc }}</small>
+                    <span class="mt-auto flex gap-2 flex-wrap pt-[9px]">
+                      <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#e7f7ee] text-[#0d7a45]" style="font-family:'JetBrains Mono',monospace">100% FREE</span>
+                      <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#f5f1e6] text-[#6d6f63]" style="font-family:'JetBrains Mono',monospace">{{ c.wks }}</span>
+                      <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#fdf3d7] text-[#7c5a06]" style="font-family:'JetBrains Mono',monospace">{{ c.lvl }}</span>
+                    </span>
                   </span>
-                </span>
-                <span class="absolute -top-[9px] -right-[9px] w-[26px] h-[26px] rounded-full bg-[#e8a524] text-[#0d3321] grid place-items-center font-extrabold text-[13px] shadow-[0_3px_8px_rgba(0,0,0,.2)] transition-transform"
-                      :class="form.course === c.name ? 'scale-100' : 'scale-0'" style="transition:transform .3s cubic-bezier(.34,1.6,.5,1)">✓</span>
-              </label>
-            </div>
+                  <span class="absolute -top-[9px] -right-[9px] w-[26px] h-[26px] rounded-full bg-[#e8a524] text-[#0d3321] grid place-items-center font-extrabold text-[13px] shadow-[0_3px_8px_rgba(0,0,0,.2)]"
+                        :class="form.course === c.name ? 'scale-100' : 'scale-0'">✓</span>
+                </label>
+              </div>
+            </template>
+            <template v-else>
+              <div class="mt-[18px] mb-[14px]">
+                <label class="block font-bold text-[11px] uppercase tracking-[.12em] text-[#14432e] mb-[7px]" style="font-family:'JetBrains Mono',monospace">Search for the course you want 🔍</label>
+                <input v-model="courseSearch" type="search" placeholder="Search any course — our 21 tracks or anything worldwide (e.g. astronomy, Korean, architecture…)…"
+                       class="w-full text-[15.5px] text-[#1b211c] bg-white border-[1.6px] border-[#d9d1bc] rounded-[9px] px-[14px] py-3 outline-none transition-all focus:border-[#1d5a3f] focus:shadow-[0_0_0_4px_rgba(29,90,63,.14)] hover:border-[#bcb49c]">
+                <p class="text-[11.5px] text-[#6d6f63] mt-[6px] font-bold">Showing {{ visibleCourses.length }} of {{ filteredCourses.length }} {{ courseSearch ? 'matching' : 'available' }} courses<span v-if="hiddenCourseCount" class="text-[#cf3f2b]"> — {{ courseSearch ? 'refine your search' : 'use the search box' }} to see the rest</span></p>
+              </div>
+
+              <div id="f-course" class="grid gap-[14px] mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                <p v-if="!filteredCourses.length" class="md:col-span-2 lg:col-span-3 text-center text-[13.5px] text-[#6d6f63] bg-white border border-dashed border-[#d9d1bc] rounded-[12px] py-8">
+                  No course matches "<b>{{ courseSearch }}</b>" — try a shorter word like "data", "web", or "design".
+                </p>
+                <label v-for="c in visibleCourses" :key="c.name" @click="form.course = c.name" class="relative cursor-pointer">
+                  <input type="radio" v-model="form.course" :value="c.name" class="absolute opacity-0 pointer-events-none">
+                  <span class="flex flex-col gap-[6px] bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 pb-[14px] h-full transition-all hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(27,33,28,.1)] hover:border-[#b9b198]"
+                        :class="form.course === c.name ? 'border-[#14432e] bg-[#eef5ee] shadow-[0_8px_20px_rgba(20,67,46,.14)] -translate-y-[3px]' : ''">
+                    <span class="text-[24px]">{{ c.em }}</span>
+                    <b class="text-[15.5px] font-bold" style="font-family:'Fraunces',serif">{{ c.name }}</b>
+                    <small class="text-[12px] text-[#6d6f63] leading-[1.5]">{{ c.desc }}</small>
+                    <span class="mt-auto flex gap-2 flex-wrap pt-[9px]">
+                      <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#f5f1e6] text-[#6d6f63]" style="font-family:'JetBrains Mono',monospace">{{ c.wks }}</span>
+                      <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#fdf3d7] text-[#7c5a06]" style="font-family:'JetBrains Mono',monospace">{{ c.lvl }}</span>
+                    </span>
+                  </span>
+                  <span class="absolute -top-[9px] -right-[9px] w-[26px] h-[26px] rounded-full bg-[#e8a524] text-[#0d3321] grid place-items-center font-extrabold text-[13px] shadow-[0_3px_8px_rgba(0,0,0,.2)] transition-transform"
+                        :class="form.course === c.name ? 'scale-100' : 'scale-0'" style="transition:transform .3s cubic-bezier(.34,1.6,.5,1)">✓</span>
+                </label>
+              </div>
+
+              <div v-if="courseSearch.trim().length >= 3" class="mt-7">
+                <div class="flex items-baseline gap-[12px] flex-wrap mb-[4px]">
+                  <span class="font-bold text-[10px] tracking-[.22em] text-[#0d7a45] border-[1.5px] border-[#0d7a45] px-[9px] py-[3px] rounded-[4px]" style="font-family:'JetBrains Mono',monospace">🌍 WORLD RESULTS</span>
+                  <p class="text-[13px] text-[#6d6f63]">Real courses from Coursera, edX, Udemy, Stanford, MIT &amp; more — pick one to enroll.</p>
+                </div>
+                <p v-if="worldLoading" class="text-[13.5px] text-[#6d6f63] mt-3">🔎 Searching the world's course catalogs for “<b>{{ courseSearch.trim() }}</b>”…</p>
+                <p v-else-if="worldError" class="text-[13px] text-[#cf3f2b] bg-[#fdeeec] border border-[#f3c2ba] rounded-[9px] px-4 py-3 mt-3">{{ worldError }}</p>
+                <p v-else-if="!worldResults.length" class="text-[13.5px] text-[#6d6f63] mt-3">No world matches for “<b>{{ worldSearched }}</b>” — try fewer or broader words.</p>
+                <div v-else class="grid gap-[14px] mt-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                  <label v-for="w in worldResults" :key="w.url" @click="form.course = w.name" class="relative cursor-pointer">
+                    <input type="radio" v-model="form.course" :value="w.name" class="absolute opacity-0 pointer-events-none">
+                    <span class="flex flex-col gap-[6px] bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 pb-[14px] h-full transition-all hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(27,33,28,.1)] hover:border-[#b9b198]"
+                          :class="form.course === w.name ? 'border-[#14432e] bg-[#eef5ee] shadow-[0_8px_20px_rgba(20,67,46,.14)] -translate-y-[3px]' : ''">
+                      <span class="text-[24px]">🌍</span>
+                      <b class="text-[15.5px] font-bold leading-snug" style="font-family:'Fraunces',serif">{{ w.name }}</b>
+                      <small class="text-[12px] text-[#6d6f63] leading-[1.5]">{{ w.institution || w.desc }}</small>
+                      <span class="mt-auto flex gap-2 flex-wrap pt-[9px]">
+                        <span class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#f5f1e6] text-[#6d6f63]" style="font-family:'JetBrains Mono',monospace">{{ w.provider }}</span>
+                        <span v-if="w.rating" class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#fdf3d7] text-[#7c5a06]" style="font-family:'JetBrains Mono',monospace">★ {{ w.rating }}<template v-if="w.reviews"> ({{ w.reviews }})</template></span>
+                        <span v-if="w.duration" class="font-bold text-[10px] tracking-[.06em] px-2 py-[3px] rounded-[4px] bg-[#eef5ee] text-[#0d7a45]" style="font-family:'JetBrains Mono',monospace">{{ w.duration }}</span>
+                      </span>
+                      <a :href="w.url" target="_blank" rel="noopener" @click.stop class="text-[12px] font-bold text-[#14432e] underline underline-offset-2 mt-[2px]">View course ↗</a>
+                    </span>
+                    <span class="absolute -top-[9px] -right-[9px] w-[26px] h-[26px] rounded-full bg-[#e8a524] text-[#0d3321] grid place-items-center font-extrabold text-[13px] shadow-[0_3px_8px_rgba(0,0,0,.2)] transition-transform"
+                          :class="form.course === w.name ? 'scale-100' : 'scale-0'" style="transition:transform .3s cubic-bezier(.34,1.6,.5,1)">✓</span>
+                  </label>
+                </div>
+              </div>
+            </template>
 
             <div class="mt-5 grid grid-cols-1 gap-[14px] bg-[#faf7ee] border-[1.6px] border-dashed border-[#d9d1bc] rounded-[12px] p-5">
               <label class="block font-bold text-[11px] uppercase tracking-[.12em] text-[#14432e]" style="font-family:'JetBrains Mono',monospace">Partner / sponsor code <span class="text-[#a49f8c] font-normal">(optional)</span></label>
               <input v-model="form.sponsorId" type="text" placeholder="e.g. BOI-ORBIT-247 — enter if a partner or sponsor referred you" class="w-full text-[15.5px] text-[#1b211c] bg-white border-[1.6px] border-[#d9d1bc] rounded-[9px] px-[14px] py-3 outline-none transition-all focus:border-[#1d5a3f] focus:shadow-[0_0_0_4px_rgba(29,90,63,.14)] hover:border-[#bcb49c]" style="text-transform:uppercase">
-              <p class="text-[12.5px] text-[#6d6f63] leading-[1.5]">Enter the code a partner or sponsor gave you so they can follow your progress. The Grok Bot price stays the live discounted rate.</p>
+              <p v-if="isAiFlow" class="text-[12.5px] text-[#6d6f63] leading-[1.5]">Enter the code a partner or sponsor gave you so they can follow your progress. The Grok Bot price stays the live discounted rate.</p>
+              <p v-else class="text-[12.5px] text-[#6d6f63] leading-[1.5]">Enter the code a partner or sponsor gave you — if an agreement covers your course, your fee adjusts automatically at payment.</p>
+              <p v-if="!isAiFlow && sponsorDiscount" class="text-[13px] font-bold text-[#0d7a45] bg-[#e7f7ee] border border-[#9adcb8] rounded-[9px] px-4 py-3">🎉 Partner pricing applied! Your fee for this course is {{ formatNaira(courseFee) }} (standard is {{ formatNaira(baseFeeFor?.standard ?? 0) }}).</p>
             </div>
 
             <div class="grid grid-cols-1 gap-[16px] mt-6">
@@ -436,9 +514,10 @@
           <!-- STEP 3 -->
           <section v-if="current === 3" style="animation:rise .45s cubic-bezier(.22,.9,.3,1) both">
             <div class="flex items-baseline gap-[14px] flex-wrap mb-[6px]">
-              <span class="font-bold text-[10px] tracking-[.22em] text-[#cf3f2b] border-[1.5px] border-[#cf3f2b] px-[9px] py-[3px] rounded-[4px] -rotate-1" style="font-family:'JetBrains Mono',monospace">04 / GROK BOT</span>
-              <h3 class="text-[clamp(22px,2.6vw,29px)] font-black text-[#14432e]" style="font-family:'Fraunces',serif">Pay for Grok Bot</h3>
-              <p class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">The 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free. Review your application, then pay the discounted Grok Bot price with Paystack. Registration stays blocked until that payment is verified.</p>
+              <span class="font-bold text-[10px] tracking-[.22em] text-[#cf3f2b] border-[1.5px] border-[#cf3f2b] px-[9px] py-[3px] rounded-[4px] -rotate-1" style="font-family:'JetBrains Mono',monospace">{{ isAiFlow ? '04 / GROK BOT' : '04 / PAYMENT' }}</span>
+              <h3 class="text-[clamp(22px,2.6vw,29px)] font-black text-[#14432e]" style="font-family:'Fraunces',serif">{{ isAiFlow ? 'Pay for Grok Bot' : 'Confirm & Pay' }}</h3>
+              <p v-if="isAiFlow" class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">The 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free. Review your application, then pay the discounted Grok Bot price with Paystack. Registration stays blocked until that payment is verified.</p>
+              <p v-else class="basis-full text-[14px] text-[#6d6f63] -mt-[2px]">Review your application, pay the {{ formatNaira(courseFee) }} registration fee, and you're officially in the pipeline.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-[16px] mt-5">
@@ -474,13 +553,20 @@
               </div>
             </div>
 
-            <div class="mt-[22px] bg-[#fdf3d7] border-[1.6px] border-dashed border-[#e8a524] rounded-[12px] p-5">
+            <div v-if="isAiFlow" class="mt-[22px] bg-[#fdf3d7] border-[1.6px] border-dashed border-[#e8a524] rounded-[12px] p-5">
               <h4 class="text-[17px] font-black text-[#7c5a06] mb-3" style="font-family:'Fraunces',serif">🤖 Pay for Grok Bot</h4>
               <div class="flex items-baseline text-[14px] py-[5px]"><span class="font-bold">1-month {{ REGISTRATION_COURSE_NAME }} class</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold text-[#0d7a45]">100% free</span></div>
               <div class="flex items-baseline text-[14px] py-[5px]"><span class="font-bold">Grok Bot regular price</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold line-through text-[#8a7a45]">{{ formatNaira(grokbotRegularPrice) }}</span></div>
               <div class="flex items-baseline text-[16px] py-[12px] mt-[10px] pt-3 border-t-2 border-[#cfae55]"><span class="font-bold">Grok Bot due now</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-black text-[21px] text-[#14432e]" style="font-family:'Fraunces',serif">{{ formatNaira(courseFee) }}</span></div>
               <p class="text-[12.5px] text-[#7c5a06] mt-[10px] leading-[1.6] font-bold">{{ grokbotTierCopy }}</p>
               <p class="text-[12px] text-[#8a7a45] mt-[6px] leading-[1.6]">You are paying a discounted price for Grok Bot, the AI bot you will use to build YouTube, email, trading, and client automations in the free class. Paystack is the only accepted payment method. Registration cannot be completed until this payment is verified.</p>
+            </div>
+            <div v-else class="mt-[22px] bg-[#fdf3d7] border-[1.6px] border-dashed border-[#e8a524] rounded-[12px] p-5">
+              <h4 class="text-[17px] font-black text-[#7c5a06] mb-3" style="font-family:'Fraunces',serif">🧾 Registration Fee</h4>
+              <div v-if="sponsorDiscount" class="flex items-baseline text-[12.5px] py-[4px] text-[#0d7a45]"><span class="font-bold">Partner agreement applied (sponsor)</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold">✓ {{ feeSource }}</span></div>
+              <div class="flex items-baseline text-[14px] py-[5px]"><span class="font-bold">Course materials, portal &amp; mentorship access</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-extrabold">Included</span></div>
+              <div class="flex items-baseline text-[16px] py-[12px] mt-[10px] pt-3 border-t-2 border-[#cfae55]"><span class="font-bold">Total due now</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-black text-[21px] text-[#14432e]" style="font-family:'Fraunces',serif">{{ formatNaira(courseFee) }}</span></div>
+              <p class="text-[12px] text-[#8a7a45] mt-[10px] leading-[1.6]">Course tuition is billed separately after admission. This fee secures your assessment slot and is non-refundable once processed.</p>
             </div>
 
             <!-- SECURITY: If already paid, show confirmation only; no payment re-entry -->
@@ -489,22 +575,59 @@
                 <span class="text-[22px]">✓</span>
                 <div>
                   <h4 class="font-black text-[16px] text-[#0d7a45]">Payment confirmed</h4>
-                  <p class="text-[13px] text-[#1b211c] leading-[1.5] mt-1">Your {{ formatNaira(courseFee) }} Grok Bot payment has been verified. The 1-month {{ REGISTRATION_COURSE_NAME }} class remains 100% free. Now create your student account to complete enrollment.</p>
+                  <p v-if="isAiFlow" class="text-[13px] text-[#1b211c] leading-[1.5] mt-1">Your {{ formatNaira(courseFee) }} Grok Bot payment has been verified. The 1-month {{ REGISTRATION_COURSE_NAME }} class remains 100% free. Now create your student account to complete enrollment.</p>
+                  <p v-else class="text-[13px] text-[#1b211c] leading-[1.5] mt-1">Your {{ formatNaira(courseFee) }} registration fee has been processed. Now create your student account to complete enrollment.</p>
                   <p class="text-[11.5px] text-[#6d6f63] mt-2 font-mono">Reference: <b>{{ payment.ref }}</b></p>
                 </div>
               </div>
             </div>
 
-            <div v-if="payment.status !== 'paid'" class="mt-4" style="animation:rise .4s both">
+            <div v-if="isAiFlow && payment.status !== 'paid'" class="mt-4" style="animation:rise .4s both">
               <button type="button" class="w-full font-extrabold text-[15px] tracking-[.04em] bg-[#e8a524] text-[#0d3321] rounded-[11px] py-[17px] cursor-pointer shadow-[0_8px_18px_rgba(232,165,36,.4)] transition-all hover:brightness-[1.07] hover:-translate-y-[3px] flex items-center justify-center gap-[10px]"
                       :disabled="payLoading" @click="payWithCard">🔐 Pay {{ formatNaira(courseFee) }} for Grok Bot with Paystack</button>
               <p class="text-[12.5px] text-[#6d6f63] mt-[10px]">Paystack is the only payment method. Lip Academy never sees your card details. Manual bank transfer is not accepted for this registration.</p>
+            </div>
+
+            <div v-if="!isAiFlow && payment.status !== 'paid'" class="grid grid-cols-1 md:grid-cols-2 gap-[14px] mt-[22px]" style="animation:rise .4s both">
+              <label class="bg-white border-[1.8px] border-[#d9d1bc] rounded-[12px] p-5 cursor-pointer transition-all hover:-translate-y-[3px] hover:shadow-[0_10px_20px_rgba(27,33,28,.09)] hover:border-[#b9b198]"
+                     :class="form.paymethod === 'card' ? 'border-[#14432e] bg-[#eef5ee] shadow-[0_8px_20px_rgba(20,67,46,.13)]' : ''">
+                <input type="radio" v-model="form.paymethod" value="card" class="hidden">
+                <b class="flex items-center gap-[9px] text-[15.5px] mb-[5px]">💳 Pay now — Paystack</b>
+                <small class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Pay instantly with card, bank transfer or USSD inside a secure Paystack popup. Fastest confirmation.</small>
+              </label>
+              <label class="bg-white border-[1.8px] border-[#d9d1bc] rounded-[12px] p-5 cursor-pointer transition-all hover:-translate-y-[3px] hover:shadow-[0_10px_20px_rgba(27,33,28,.09)] hover:border-[#b9b198]"
+                     :class="form.paymethod === 'bank' ? 'border-[#14432e] bg-[#eef5ee] shadow-[0_8px_20px_rgba(20,67,46,.13)]' : ''">
+                <input type="radio" v-model="form.paymethod" value="bank" class="hidden">
+                <b class="flex items-center gap-[9px] text-[15.5px] mb-[5px]">🏦 Manual bank transfer</b>
+                <small class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Already sent the money by transfer? Paste your receipt reference and we'll verify it manually.</small>
+              </label>
+            </div>
+
+            <div v-if="!isAiFlow && payment.status !== 'paid' && form.paymethod === 'card'" class="mt-4" style="animation:rise .4s both">
+              <button type="button" class="w-full font-extrabold text-[15px] tracking-[.04em] bg-[#e8a524] text-[#0d3321] rounded-[11px] py-[17px] cursor-pointer shadow-[0_8px_18px_rgba(232,165,36,.4)] transition-all hover:brightness-[1.07] hover:-translate-y-[3px] flex items-center justify-center gap-[10px]"
+                      :disabled="payLoading" @click="payWithCard">🔐 Pay {{ formatNaira(courseFee) }} securely with Paystack</button>
+              <p class="text-[12.5px] text-[#6d6f63] mt-[10px]">Payments are processed by Paystack. Boi Tech Academy never sees your card details.</p>
+            </div>
+
+            <div v-if="!isAiFlow && payment.status !== 'paid' && form.paymethod === 'bank'" class="mt-4" style="animation:rise .4s both">
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-5">
+                <div class="flex justify-between gap-3 text-[14px] py-[6px] border-b border-dashed border-[#d9d1bc]"><span class="text-[#6d6f63] font-bold text-[12.5px]">Bank name</span><b class="text-[13.5px]" style="font-family:'JetBrains Mono',monospace">Your Bank Name</b></div>
+                <div class="flex justify-between gap-3 text-[14px] py-[6px] border-b border-dashed border-[#d9d1bc]"><span class="text-[#6d6f63] font-bold text-[12.5px]">Account number</span><b class="text-[13.5px]" style="font-family:'JetBrains Mono',monospace">0123 456 789</b></div>
+                <div class="flex justify-between gap-3 text-[14px] py-[6px] border-b border-dashed border-[#d9d1bc]"><span class="text-[#6d6f63] font-bold text-[12.5px]">Account name</span><b class="text-[13.5px]" style="font-family:'JetBrains Mono',monospace">Boi Tech Academy</b></div>
+                <div class="flex justify-between gap-3 text-[14px] py-[6px]"><span class="text-[#6d6f63] font-bold text-[12.5px]">Amount</span><b class="text-[13.5px]" style="font-family:'JetBrains Mono',monospace">{{ formatNaira(courseFee) }} exactly</b></div>
+                <p class="text-[10.5px] text-[#6d6f63] mt-2" style="font-family:'JetBrains Mono',monospace">// please use your full name as the transfer narration</p>
+              </div>
+              <div class="mt-[14px]">
+                <label class="block font-bold text-[11px] uppercase tracking-[.12em] text-[#14432e] mb-[7px]" style="font-family:'JetBrains Mono',monospace">Your transfer reference / receipt code *</label>
+                <input v-model="form.transferRef" type="text" placeholder="e.g. TRF/2026/00841234" class="w-full text-[15.5px] text-[#1b211c] bg-white border-[1.6px] border-[#d9d1bc] rounded-[9px] px-[14px] py-3 outline-none transition-all focus:border-[#1d5a3f] focus:shadow-[0_0_0_4px_rgba(29,90,63,.14)] hover:border-[#bcb49c]">
+              </div>
             </div>
             <div v-if="payStatus.show" class="mt-3 font-bold text-[12.5px] px-[15px] py-[11px] rounded-[9px]" :class="payStatus.cls">{{ payStatus.msg }}</div>
 
             <label class="flex items-start gap-[11px] text-[14px] leading-[1.55] cursor-pointer mt-[18px] p-[14px] bg-[#faf7ea] rounded-[10px] md:p-0 md:bg-transparent">
               <input type="checkbox" v-model="form.declare" class="w-[19px] h-[19px] mt-[2px] cursor-pointer shrink-0" style="accent-color:#14432e">
-              <span>I understand the 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free, and I must complete verified Paystack payment for Grok Bot before registration can finish.</span>
+              <span v-if="isAiFlow">I understand the 1-month {{ REGISTRATION_COURSE_NAME }} class is 100% free, and I must complete verified Paystack payment for Grok Bot before registration can finish.</span>
+              <span v-else>I confirm the information I've provided is accurate, and I understand the {{ formatNaira(courseFee) }} registration fee secures my place in Cohort 12 at <b>Boi Tech Academy</b>. <b style="color:#cf3f2b">*</b></span>
             </label>
 
             <!-- AUTO-TRIGGER ACCOUNT MODAL: If payment confirmed, show account creation button -->
@@ -526,7 +649,7 @@
             <span class="flex-1"></span>
             <span class="text-[12.5px] text-[#6d6f63] mr-[6px]">Step {{ current+1 }} of 4</span>
             <button v-if="current < 3" type="button" class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#14432e] text-white shadow-[0_8px_18px_rgba(20,67,46,.3)] transition-all hover:bg-[#1d5a3f] hover:-translate-y-[3px]" @click="handleNext">Continue →</button>
-            <button v-else type="submit" class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#e8a524] text-[#0d3321] shadow-[0_8px_18px_rgba(232,165,36,.4)] transition-all hover:brightness-[1.07] hover:-translate-y-[3px] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0" :disabled="payment.status !== 'paid'">🎓 Complete Registration</button>
+            <button v-else type="submit" class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#e8a524] text-[#0d3321] shadow-[0_8px_18px_rgba(232,165,36,.4)] transition-all hover:brightness-[1.07] hover:-translate-y-[3px] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0" :disabled="isAiFlow && payment.status !== 'paid'">🎓 Complete Registration</button>
           </div>
         </form>
 
@@ -534,14 +657,25 @@
         <div v-if="success" class="text-center px-[22px] sm:px-[30px] py-[48px] pb-[56px]" style="animation:rise .5s both">
           <div class="inline-block font-black text-[clamp(24px,4vw,40px)] text-[#17b565] border-4 border-double border-[#17b565] rounded-lg px-[30px] py-3 -rotate-6 tracking-[.06em] mb-[26px]"
                style="font-family:'Fraunces',serif;animation:stampIn .55s cubic-bezier(.2,1.6,.4,1) both">REGISTERED&nbsp;✓</div>
-          <h3 class="text-[30px] font-black text-[#14432e] mb-2" style="font-family:'Fraunces',serif">You're in. Here's what happens next.</h3>
-          <p class="text-[15px] text-[#6d6f63] max-w-[560px] mx-auto leading-[1.6]">Your place in <b class="text-[#14432e]">{{ REGISTRATION_COURSE_NAME }}</b> is confirmed. The 1-month class is free — Grok Bot access is what you just unlocked.</p>
-          <div class="text-[18px] font-bold tracking-[.06em] bg-[#fdf3d7] inline-block px-5 py-2 rounded-lg border-[1.5px] border-dashed border-[#e8a524] my-4" style="font-family:'JetBrains Mono',monospace">{{ refNum }}</div>
-          <div class="flex gap-[14px] justify-center flex-wrap mb-8">
-            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">01</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Grok Bot access confirmed</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Your discounted Grok Bot payment of {{ formatNaira(courseFee) }} is verified. Keep reference {{ payment.ref }} for your records.</span></div>
-            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">02</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Log into your dashboard</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Sign in at /login with the student account you just created, then open your Lip Academy dashboard.</span></div>
-            <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">03</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Start the free training</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Join the 1-month free class and start building income-generating YouTube, email, trading, and client automations.</span></div>
-          </div>
+          <template v-if="isAiFlow">
+            <h3 class="text-[30px] font-black text-[#14432e] mb-2" style="font-family:'Fraunces',serif">You're in. Here's what happens next.</h3>
+            <p class="text-[15px] text-[#6d6f63] max-w-[560px] mx-auto leading-[1.6]">Your place in <b class="text-[#14432e]">{{ REGISTRATION_COURSE_NAME }}</b> is confirmed. The 1-month class is free — Grok Bot access is what you just unlocked.</p>
+            <div class="text-[18px] font-bold tracking-[.06em] bg-[#fdf3d7] inline-block px-5 py-2 rounded-lg border-[1.5px] border-dashed border-[#e8a524] my-4" style="font-family:'JetBrains Mono',monospace">{{ refNum }}</div>
+            <div class="flex gap-[14px] justify-center flex-wrap mb-8">
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">01</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Grok Bot access confirmed</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Your discounted Grok Bot payment of {{ formatNaira(courseFee) }} is verified. Keep reference {{ payment.ref }} for your records.</span></div>
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">02</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Log into your dashboard</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Sign in at /login with the student account you just created, then open your Lip Academy dashboard.</span></div>
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[240px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">03</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Start the free training</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Join the 1-month free class and start building income-generating YouTube, email, trading, and client automations.</span></div>
+            </div>
+          </template>
+          <template v-else>
+            <h3 class="text-[30px] font-black text-[#14432e] mb-2" style="font-family:'Fraunces',serif">You're in the pipeline!</h3>
+            <div class="text-[18px] font-bold tracking-[.06em] bg-[#fdf3d7] inline-block px-5 py-2 rounded-lg border-[1.5px] border-dashed border-[#e8a524] my-3" style="font-family:'JetBrains Mono',monospace">{{ refNum }}</div>
+            <div class="flex gap-[14px] justify-center flex-wrap mb-8">
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[210px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">01</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Check your inbox</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Your receipt and applicant guide arrive by email within minutes.</span></div>
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[210px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">02</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Orientation day</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Saturday 19 Sept 2026 — meet your mentors and cohort mates.</span></div>
+              <div class="bg-white border-[1.6px] border-[#d9d1bc] rounded-[12px] p-4 text-left w-[210px] transition-all hover:-translate-y-[5px] hover:shadow-[0_12px_22px_rgba(27,33,28,.1)]"><span class="text-[20px] font-black text-[#e8a524]" style="font-family:'Fraunces',serif">03</span><b class="block text-[13.5px] text-[#14432e] my-[6px]">Classes begin</b><span class="text-[12.5px] text-[#6d6f63] leading-[1.5] block">Monday 21 Sept 2026. Bring your curiosity — we handle the rest.</span></div>
+            </div>
+          </template>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#14432e] text-white shadow-[0_8px_18px_rgba(20,67,46,.3)] transition-all hover:bg-[#1d5a3f] hover:-translate-y-[3px] mr-2" @click="window.print()">🖨 Print receipt</button>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-transparent text-[#14432e] border-[1.8px] border-[#d9d1bc] transition-all hover:border-[#14432e] hover:bg-[#eef5ee] hover:-translate-y-[2px]" @click="resetForm">Register another applicant</button>
           <button class="font-extrabold text-[14px] tracking-[.08em] uppercase cursor-pointer px-7 py-[14px] rounded-[10px] bg-[#e8a524] text-[#1b211c] shadow-[0_8px_18px_rgba(232,165,36,.35)] transition-all hover:-translate-y-[3px] hover:brightness-105 ml-2" @click="goToDashboard">Open my dashboard →</button>
@@ -619,7 +753,7 @@
       <button type="button" class="w-[52px] shrink-0 font-extrabold text-[13px] uppercase cursor-pointer px-4 py-[14px] rounded-[10px] bg-transparent text-[#14432e] border-[1.8px] border-[#d9d1bc] transition-all hover:border-[#14432e] hover:bg-[#eef5ee] flex items-center justify-center"
               :class="current === 0 ? 'pointer-events-none opacity-0' : ''" @click="go(current-1)">←</button>
       <button v-if="current < 3" type="button" class="flex-1 font-extrabold text-[13px] uppercase cursor-pointer px-4 py-[14px] rounded-[10px] bg-[#14432e] text-white shadow-[0_8px_18px_rgba(20,67,46,.3)] transition-all hover:bg-[#1d5a3f] flex items-center justify-center gap-[6px]" @click="handleNext">Continue →</button>
-      <button v-else type="button" class="flex-1 font-extrabold text-[13px] uppercase cursor-pointer px-4 py-[14px] rounded-[10px] bg-[#e8a524] text-[#0d3321] shadow-[0_8px_18px_rgba(232,165,36,.4)] transition-all hover:brightness-[1.07] flex items-center justify-center gap-[6px] disabled:opacity-50 disabled:cursor-not-allowed" :disabled="payment.status !== 'paid'" @click="handleSubmit">🎓 Complete</button>
+      <button v-else type="button" class="flex-1 font-extrabold text-[13px] uppercase cursor-pointer px-4 py-[14px] rounded-[10px] bg-[#e8a524] text-[#0d3321] shadow-[0_8px_18px_rgba(232,165,36,.4)] transition-all hover:brightness-[1.07] flex items-center justify-center gap-[6px] disabled:opacity-50 disabled:cursor-not-allowed" :disabled="isAiFlow && payment.status !== 'paid'" @click="handleSubmit">🎓 Complete</button>
     </div>
 
     <div class="fixed bottom-[80px] right-4 left-4 z-50 text-center md:bottom-[22px] md:right-[22px] md:left-auto font-bold text-[11.5px] text-[#efe9d4] px-4 py-[10px] rounded-[100px] transition-all pointer-events-none shadow-[0_8px_20px_rgba(0,0,0,.25)]"
@@ -633,22 +767,23 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, watch, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import * as api from './aiClient.js'
 import AcademyNav from '../src/components/AcademyNav.vue'
-import { pgUpsert } from '../src/lib/pgdb.js'
-import { OFFER_COURSE_NAME, GROKBOT_FALLBACK } from '../src/constants/offer.js'
-// Registration offers only the free 1-month class. The shared catalog in
-// src/constants/courses.js stays intact for PartnerPage and the school portal.
-const REGISTRATION_COURSE_NAME = OFFER_COURSE_NAME
-const courses = [
-  {
-    name: REGISTRATION_COURSE_NAME,
-    em: '🤖',
-    desc: 'Free 1-month class. Build income-generating YouTube, email, trading, and business/client automations with Grok Bot.',
-    wks: '4 WKS',
-    lvl: 'BEGINNER FRIENDLY'
-  }
-]
+import { pgSelect, pgUpsert } from '../src/lib/pgdb.js'
+import { COURSES as catalogCourses } from '../src/constants/courses.js'
+import { AI_AUTOMATION_COURSE, AI_AUTOMATION_COURSE_NAME, GROKBOT_FALLBACK } from '../src/constants/offer.js'
+
+const route = useRoute()
+function routeIsAiAutomation(r = route) {
+  const path = String(r.path || '').replace(/\/$/, '')
+  if (path === '/registration/ai-automation') return true
+  const course = String(r.query?.course || '').trim().toLowerCase()
+  return course === 'ai-automation' || course === 'ai automation'
+}
+const isAiFlow = computed(() => routeIsAiAutomation(route))
+const REGISTRATION_COURSE_NAME = AI_AUTOMATION_COURSE_NAME
+const courses = computed(() => isAiFlow.value ? [AI_AUTOMATION_COURSE] : catalogCourses)
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 const WEEKDAY_SHORT = { Monday: 'Mon', Tuesday: 'Tue', Wednesday: 'Wed', Thursday: 'Thu', Friday: 'Fri', Saturday: 'Sat', Sunday: 'Sun' }
@@ -729,7 +864,9 @@ let draftTimer = null
 // Validation problems for the current step, shown in the inline banner.
 const stepProblems = ref([])
 
-const stepLabels = ['About you', 'Education', 'Course', 'Pay for Grok Bot']
+const stepLabels = computed(() => isAiFlow.value
+  ? ['About you', 'Education', 'Course', 'Pay for Grok Bot']
+  : ['About you', 'Education', 'Course', 'Payment'])
 
 // Pre-fill the registration form from a saved snapshot (e.g. a returning Google
 // login, or a draft the browser remembered). The per-day class times must be
@@ -755,8 +892,8 @@ async function prefillFromSnapshot() {
   // qualification — @change never fires for pre-filled (snapshot) values.
   onQualChange()
   if (s.track) form.track = String(s.track).trim()
-  // This cohort only offers the free income-mastery class.
-  form.course = REGISTRATION_COURSE_NAME
+  if (isAiFlow.value) form.course = REGISTRATION_COURSE_NAME
+  else if (s.course_name) form.course = String(s.course_name).trim()
   if (s.expectations) form.expect = String(s.expectations).trim()
   if (s.heard) form.heard = String(s.heard).trim()
   // Rebuild the per-day schedule from the snapshot. The snapshot may already carry
@@ -797,7 +934,7 @@ const form = reactive({
   gender: '', dob: '', occupation: '',
   qualification: '', fieldStudy: '', institution: '', research: '',
   skills: [], skillLevel: '', skillNotes: '',
-  course: REGISTRATION_COURSE_NAME, track: 'Weekday · evenings', classTime: '18:00',
+  course: '', track: 'Weekday · evenings', classTime: '18:00',
   // Per-day schedule: which days have a class, and at what hour. Defaults to all
   // days active at 18:00 so the form "just works" until the student edits it.
   dayActive: defaultDailyTimes('1'), dayTime: defaultDailyTimes('18:00'),
@@ -806,7 +943,7 @@ const form = reactive({
   dailyTimes: defaultDailyTimes('18:00'),
   goals: [], expect: '', heard: '',
   sponsorId: '',
-  paymethod: 'card', declare: false
+  paymethod: 'card', transferRef: '', declare: false
 })
 
 // Called AFTER `form` exists (a saved snapshot must never touch the form before
@@ -827,11 +964,76 @@ watch(
   }
 )
 
-// ---- Grok Bot price (live tier from the backend) -------------------------
-// The class itself is free. Checkout always uses GET /api/grokbot/price.
-// Old course_fees / partner_fees sponsor overrides are ignored so the live
-// early-bird or standard Grok Bot price is what Paystack charges.
-const courseFee = ref(GROKBOT_FALLBACK.price)
+// Course search (normal registration): every word typed must match the
+// course's name, description, level or duration.
+const courseSearch = ref('')
+const filteredCourses = computed(() => {
+  const list = courses.value
+  const q = courseSearch.value.trim().toLowerCase()
+  if (!q) return list
+  const words = q.split(/\s+/).filter(Boolean)
+  return list.filter(c => {
+    const hay = `${c.name} ${c.desc} ${c.lvl} ${c.wks}`.toLowerCase()
+    return words.every(w => hay.includes(w))
+  })
+})
+const MAX_VISIBLE_COURSES = 6
+const visibleCourses = computed(() => {
+  const list = filteredCourses.value
+  const top = list.slice(0, MAX_VISIBLE_COURSES)
+  if (form.course && !top.some(c => c.name === form.course)) {
+    const chosen = list.find(c => c.name === form.course)
+    if (chosen) top[MAX_VISIBLE_COURSES - 1] = chosen
+  }
+  return top
+})
+const hiddenCourseCount = computed(() =>
+  Math.max(0, filteredCourses.value.length - visibleCourses.value.length))
+
+const worldResults = ref([])
+const worldLoading = ref(false)
+const worldError = ref('')
+const worldSearched = ref('')
+let worldTimer = null
+
+async function fetchWorldCourses(q) {
+  worldLoading.value = true
+  worldError.value = ''
+  try {
+    const res = await fetch(`/api/courses/search?q=${encodeURIComponent(q)}`)
+    const json = await res.json()
+    if (!res.ok || !json.success) throw new Error(json.error || `HTTP ${res.status}`)
+    worldResults.value = json.results || []
+    worldSearched.value = q
+  } catch (e) {
+    worldError.value = `World search failed: ${e.message}`
+    worldResults.value = []
+  } finally {
+    worldLoading.value = false
+  }
+}
+
+watch(courseSearch, (q) => {
+  if (isAiFlow.value) return
+  clearTimeout(worldTimer)
+  const t = (q || '').trim()
+  if (t.length < 3) {
+    worldResults.value = []
+    worldSearched.value = ''
+    worldError.value = ''
+    worldLoading.value = false
+    return
+  }
+  worldTimer = setTimeout(() => fetchWorldCourses(t), 450)
+})
+
+// ---- Fees ----------------------------------------------------------------
+// Normal registration: ₦5,000 default, with admin course_fees / partner
+// overrides. AI Automation: live discounted Grok Bot price.
+const courseFee = ref(5000)
+const baseFeeFor = ref(null)
+const feeSource = ref('standard')
+const sponsorDiscount = ref(false)
 const grokbotRegularPrice = ref(GROKBOT_FALLBACK.regular_price)
 const grokbotTier = ref(GROKBOT_FALLBACK.tier)
 const grokbotEarlyBirdRemaining = ref(GROKBOT_FALLBACK.early_bird_remaining)
@@ -859,6 +1061,64 @@ async function loadGrokBotPrice() {
   const payload = await api.getGrokBotPrice()
   if (payload) applyGrokBotPrice(payload)
 }
+
+async function findSponsorFee() {
+  sponsorDiscount.value = false
+  const code = (form.sponsorId || '').trim().toUpperCase()
+  if (!code) return null
+  try {
+    const { data, error } = await pgSelect('partner_fees', {
+      select: 'course,amount,active',
+      eq: { sponsor_id: code, active: true },
+    })
+    if (!error && data && data.length) {
+      const match = data.find((r) => r.course.trim().toLowerCase() === (form.course || '').trim().toLowerCase())
+      if (match && match.amount) {
+        courseFee.value = Number(match.amount)
+        feeSource.value = 'partner'
+        sponsorDiscount.value = true
+        return match
+      }
+    }
+  } catch (e) { /* fall through to standard pricing */ }
+  return null
+}
+
+async function loadCourseFee() {
+  if (isAiFlow.value || !form.course) return
+  try {
+    const { data, error } = await pgSelect('course_fees', {
+      select: 'amount',
+      eq: { course: form.course },
+      single: true,
+    })
+    let standard = 5000
+    if (!error && data && data.amount) standard = Number(data.amount)
+    baseFeeFor.value = { standard }
+    courseFee.value = standard
+    feeSource.value = 'standard'
+    sponsorDiscount.value = false
+  } catch (e) { /* keep the last known fee */ }
+  await findSponsorFee()
+}
+watch([() => form.course, () => form.sponsorId, isAiFlow], () => {
+  if (!isAiFlow.value && form.course) loadCourseFee()
+})
+
+function applyRegistrationMode() {
+  if (isAiFlow.value) {
+    form.course = REGISTRATION_COURSE_NAME
+    form.paymethod = 'card'
+    loadGrokBotPrice()
+  } else {
+    if (form.course === REGISTRATION_COURSE_NAME) form.course = ''
+    courseFee.value = 5000
+    feeSource.value = 'standard'
+    sponsorDiscount.value = false
+    if (form.course) loadCourseFee()
+  }
+}
+applyRegistrationMode()
 
 const skills = [
   { value: "None yet — I'm a beginner", label: "🌱 None yet — I'm a beginner" },
@@ -1021,8 +1281,11 @@ onMounted(() => {
   //  dead `if (supabase)` reference here used to crash the mounted hook and
   //  take the whole component's interactivity down with it.)
   if (!localStorage.getItem('boi_student_id')) regGate.value = true
-  form.course = REGISTRATION_COURSE_NAME
-  loadGrokBotPrice()
+  applyRegistrationMode()
+})
+
+watch(() => [route.path, route.query.course], () => {
+  applyRegistrationMode()
 })
 
 function go(n) {
@@ -1141,6 +1404,7 @@ function slugFromCourse(courseName) {
     'software testing / qa': 'backend-developer',
     'blockchain & web3': 'backend-developer',
     'virtual assistant & tech admin': 'seo-content-writing',
+    'ai automation': 'data-scientist',
     'ai automation course': 'data-scientist',
     'ai income mastery: build automated cashflow': 'data-scientist'
   }
@@ -1165,9 +1429,10 @@ async function saveRegistrationToDb() {
     // Days left blank / deactivated have no class.
     preferred_daily_times: form.dailyTimes,
     class_group: form.course || null,
-    // Never write payment_status: 'paid' from the open portal upsert.
-    // Grok Bot payment is marked paid only by POST /api/grokbot/verify.
-    payment_status: 'pending',
+    // AI Automation: never write paid from the open portal upsert; Grok Bot
+    // payment is marked paid only by POST /api/grokbot/verify.
+    // Normal registration keeps the original paid/pending admission status.
+    payment_status: isAiFlow.value ? 'pending' : (payment.status === 'paid' ? 'paid' : 'pending'),
     personal_notes: JSON.stringify({
       location: form.location,
       country: form.country,
@@ -1334,7 +1599,7 @@ function saveRegistrationLocally() {
     email: form.email.trim().toLowerCase(),
     phone: form.phone.trim(),
     career_path: careerPath,
-    course_name: form.course || REGISTRATION_COURSE_NAME,
+    course_name: form.course || (isAiFlow.value ? REGISTRATION_COURSE_NAME : ''),
     experience_level: form.skillLevel || 'beginner',
     track: form.track || 'Weekday · evenings',
     preferred_time: form.classTime || '18:00',
@@ -1410,7 +1675,7 @@ function registrationDetails() {
     research: form.research,
     skills: form.skills,
     skill_level: form.skillLevel,
-    course_name: form.course || REGISTRATION_COURSE_NAME,
+    course_name: form.course || (isAiFlow.value ? REGISTRATION_COURSE_NAME : ''),
     track: form.track,
     preferred_time: form.classTime,
     preferred_daily_times: { ...form.dailyTimes },
@@ -1428,11 +1693,17 @@ function markPaymentVerified(reference) {
   payment.status = 'paid'
   payment.verified = true
   payment.ref = ref
-  payStatus.value = { show: true, cls: 'bg-[#e7f7ee] text-[#0d7a45] border-[1.5px] border-[#9adcb8]', msg: '✓ Grok Bot payment of ' + formatNaira(courseFee.value) + ' received · Ref: ' + payment.ref + ' — you may now complete registration.' }
+  payStatus.value = { show: true, cls: 'bg-[#e7f7ee] text-[#0d7a45] border-[1.5px] border-[#9adcb8]', msg: isAiFlow.value
+    ? ('✓ Grok Bot payment of ' + formatNaira(courseFee.value) + ' received · Ref: ' + payment.ref + ' — you may now complete registration.')
+    : ('✓ Payment of ' + formatNaira(courseFee.value) + ' received · Ref: ' + payment.ref + ' — you may now complete registration.') }
   return true
 }
 
 function verifyPaymentInBackground(reference) {
+  if (!isAiFlow.value) {
+    api.verifyPaystackPayment({ reference, months: 0, kind: 'registration' }).catch(() => {})
+    return
+  }
   api.verifyGrokBotPayment({
     reference,
     email: form.email.trim().toLowerCase(),
@@ -1449,24 +1720,48 @@ function verifyPaymentInBackground(reference) {
 
 async function handleSubmit() {
   if (!form.declare) {
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Please confirm that you understand the free class and the required Grok Bot payment.' }
-    return
-  }
-  if (payment.status !== 'paid' || !payment.ref) {
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Pay for Grok Bot with Paystack first. Registration stays blocked until Paystack returns a payment reference.' }
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: isAiFlow.value
+      ? '⚠ Please confirm that you understand the free class and the required Grok Bot payment.'
+      : '⚠ Please confirm that the information you provided is accurate.' }
     return
   }
 
-  if (!accountCreated.value) {
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Create your student account first so you can log into the dashboard after registration.' }
-    openAccountModal()
+  if (isAiFlow.value) {
+    if (payment.status !== 'paid' || !payment.ref) {
+      payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Pay for Grok Bot with Paystack first. Registration stays blocked until Paystack returns a payment reference.' }
+      return
+    }
+    if (!accountCreated.value) {
+      payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Create your student account first so you can log into the dashboard after registration.' }
+      openAccountModal()
+      return
+    }
+    saveRegistrationLocally()
+    syncRegistrationBestEffort()
+    successMsg.value = 'Grok Bot payment of ' + formatNaira(courseFee.value) + ' received (ref ' + payment.ref + '). The 1-month ' + REGISTRATION_COURSE_NAME + ' class is free.'
+    success.value = true
+    window.scrollTo({ top: 0, behavior: 'smooth' })
     return
+  }
+
+  if (form.paymethod === 'card') {
+    if (payment.status !== 'paid') {
+      payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Payment not completed yet — click the Paystack button above, or switch to the bank transfer option.' }
+      return
+    }
+  } else if (!form.transferRef.trim()) {
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Please enter your bank transfer reference.' }
+    return
+  } else {
+    payment.status = 'transfer'
+    payment.ref = form.transferRef.trim()
   }
 
   saveRegistrationLocally()
   syncRegistrationBestEffort()
-
-  successMsg.value = 'Grok Bot payment of ' + formatNaira(courseFee.value) + ' received (ref ' + payment.ref + '). The 1-month ' + REGISTRATION_COURSE_NAME + ' class is free.'
+  successMsg.value = payment.status === 'paid'
+    ? 'Payment of ' + formatNaira(courseFee.value) + ' confirmed (ref ' + payment.ref + ').'
+    : 'Bank transfer received (ref ' + payment.ref + ') — we\'ll confirm it within a few hours.'
   success.value = true
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
@@ -1481,7 +1776,7 @@ function resetForm() {
   Object.keys(form).forEach(k => {
     if (Array.isArray(form[k])) form[k] = []
     else if (typeof form[k] === 'boolean') form[k] = false
-    else form[k] = k === 'country' ? 'Nigeria' : k === 'track' ? 'Weekday · evenings' : k === 'classTime' ? '18:00' : k === 'paymethod' ? 'card' : k === 'course' ? REGISTRATION_COURSE_NAME : ''
+    else form[k] = k === 'country' ? 'Nigeria' : k === 'track' ? 'Weekday · evenings' : k === 'classTime' ? '18:00' : k === 'paymethod' ? 'card' : k === 'course' ? (isAiFlow.value ? REGISTRATION_COURSE_NAME : '') : ''
   })
   success.value = false
   current.value = 0
@@ -1491,7 +1786,7 @@ function resetForm() {
   payment.ref = ''
   payStatus.value = { show: false, cls: '', msg: '' }
   refNum.value = 'BOI-C12-' + Math.floor(1000 + Math.random() * 9000)
-  loadGrokBotPrice()
+  applyRegistrationMode()
 }
 
 function goToAccountCreation() {
@@ -1572,7 +1867,9 @@ function payWithCard() {
     return
   }
   if (typeof window.PaystackPop === 'undefined') {
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: "⚠ Paystack is not configured yet. Add your Paystack library/public key to pay for Grok Bot." }
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: isAiFlow.value
+      ? "⚠ Paystack is not configured yet. Add your Paystack library/public key to pay for Grok Bot."
+      : "⚠ Card payments aren't configured yet. Add your Paystack library/public key — or choose the bank transfer option." }
     return
   }
   payLoading.value = true
@@ -1590,8 +1887,8 @@ function payWithCard() {
       full_name: form.fullname,
       email: form.email,
       phone: form.phone,
-      course: form.course || REGISTRATION_COURSE_NAME,
-      tier: grokbotTier.value,
+      course: form.course || (isAiFlow.value ? REGISTRATION_COURSE_NAME : ''),
+      tier: isAiFlow.value ? grokbotTier.value : 'registration',
       amount: courseFee.value,
       registration: registrationDetails()
     },
@@ -1602,7 +1899,7 @@ function payWithCard() {
         payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Paystack did not return a payment reference. Registration stays blocked until payment succeeds.' }
         return
       }
-      // Railway /api/grokbot/verify is optional. A 404 or network error must
+      // Backend verification is optional. A 404 or network error must
       // never un-pay a student whose Paystack callback already succeeded.
       verifyPaymentInBackground(reference)
       openAccountModal()
@@ -1610,7 +1907,9 @@ function payWithCard() {
     onClose: function () {
       payLoading.value = false
       if (payment.status !== 'paid') {
-        payStatus.value = { show: true, cls: 'bg-[#eef3fb] text-[#2b5aa7] border-[1.5px] border-[#b7cdf0]', msg: 'ℹ Checkout closed — Grok Bot payment is still required before registration can finish.' }
+        payStatus.value = { show: true, cls: 'bg-[#eef3fb] text-[#2b5aa7] border-[1.5px] border-[#b7cdf0]', msg: isAiFlow.value
+          ? 'ℹ Checkout closed — Grok Bot payment is still required before registration can finish.'
+          : 'ℹ Checkout closed — you can retry anytime, or switch to bank transfer.' }
       }
     }
   })
@@ -1645,7 +1944,7 @@ function paystackCustomFields() {
     paystackField('Skills', 'skills', form.skills),
     paystackField('Skill level', 'skill_level', form.skillLevel),
     paystackField('Skill notes', 'skill_notes', form.skillNotes),
-    paystackField('Course', 'course', form.course || REGISTRATION_COURSE_NAME),
+    paystackField('Course', 'course', form.course || (isAiFlow.value ? REGISTRATION_COURSE_NAME : '')),
     paystackField('Track', 'track', form.track),
     paystackField('Class times', 'class_times', classTimeSummary(form.dailyTimes, form.classTime)),
     paystackField('Goals', 'goals', form.goals),
@@ -1653,9 +1952,9 @@ function paystackCustomFields() {
     paystackField('Heard via', 'heard', form.heard),
     paystackField('Sponsor code', 'sponsor_id', form.sponsorId),
     paystackField('Applicant ref', 'applicant_ref', refNum.value),
-    paystackField('Tier', 'tier', grokbotTier.value),
+    paystackField('Tier', 'tier', isAiFlow.value ? grokbotTier.value : 'registration'),
     paystackField('Amount', 'amount', String(courseFee.value)),
-    paystackField('Product', 'product', 'Grok Bot')
+    paystackField('Product', 'product', isAiFlow.value ? 'Grok Bot' : 'Registration fee')
   ]
 }
 </script>
