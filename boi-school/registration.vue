@@ -481,7 +481,6 @@
               <div class="flex items-baseline text-[16px] py-[12px] mt-[10px] pt-3 border-t-2 border-[#cfae55]"><span class="font-bold">Grok Bot due now</span><span class="flex-1 border-b-2 border-dotted border-[#d8c58a] mx-[10px] -translate-y-1"></span><span class="font-black text-[21px] text-[#14432e]" style="font-family:'Fraunces',serif">{{ formatNaira(courseFee) }}</span></div>
               <p class="text-[12.5px] text-[#7c5a06] mt-[10px] leading-[1.6] font-bold">{{ grokbotTierCopy }}</p>
               <p class="text-[12px] text-[#8a7a45] mt-[6px] leading-[1.6]">You are paying a discounted price for Grok Bot, the AI bot you will use to build YouTube, email, trading, and client automations in the free class. Paystack is the only accepted payment method. Registration cannot be completed until this payment is verified.</p>
-              <p v-if="priceLoadError" class="text-[12px] text-[#cf3f2b] mt-[8px] leading-[1.6] font-bold">{{ priceLoadError }}</p>
             </div>
 
             <!-- SECURITY: If already paid, show confirmation only; no payment re-entry -->
@@ -836,7 +835,6 @@ const courseFee = ref(GROKBOT_FALLBACK.price)
 const grokbotRegularPrice = ref(GROKBOT_FALLBACK.regular_price)
 const grokbotTier = ref(GROKBOT_FALLBACK.tier)
 const grokbotEarlyBirdRemaining = ref(GROKBOT_FALLBACK.early_bird_remaining)
-const priceLoadError = ref('')
 const formatNaira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG')
 const grokbotTierCopy = computed(() => {
   if (grokbotTier.value === 'standard') return 'Discounted from ' + formatNaira(grokbotRegularPrice.value)
@@ -854,14 +852,12 @@ function applyGrokBotPrice(payload) {
 }
 
 async function loadGrokBotPrice() {
-  priceLoadError.value = ''
+  // Show the ₦10,000 early-bird fallback immediately. Live Railway pricing is
+  // optional: if /api/grokbot/price is slow, 404s, or offline, keep the
+  // fallback and never show an error banner to the student.
+  applyGrokBotPrice(GROKBOT_FALLBACK)
   const payload = await api.getGrokBotPrice()
-  if (!payload) {
-    applyGrokBotPrice(GROKBOT_FALLBACK)
-    priceLoadError.value = 'Live Grok Bot pricing could not be loaded. Showing the fallback discounted price of ' + formatNaira(GROKBOT_FALLBACK.price) + '.'
-    return
-  }
-  applyGrokBotPrice(payload)
+  if (payload) applyGrokBotPrice(payload)
 }
 
 const skills = [
@@ -1202,7 +1198,16 @@ async function saveRegistrationToDb() {
     updated_at: new Date().toISOString()
   }
 
-  const { error } = await pgUpsert('students', [profile], 'email')
+  let error = null
+  try {
+    const result = await Promise.race([
+      pgUpsert('students', [profile], 'email'),
+      new Promise((resolve) => setTimeout(() => resolve({ error: { message: 'portal timed out' } }), 4000))
+    ])
+    error = result && result.error
+  } catch (e) {
+    error = { message: (e && e.message) || 'portal unreachable' }
+  }
 
   if (error) {
     console.error('[PostgreSQL] registration save failed:', error)
@@ -1294,9 +1299,8 @@ async function ensureEnrollment() {
       preferred_daily_times: dailyTimes,
       location: form.location,
       country: form.country,
-      // Local snapshot only. Paid status is written by /api/grokbot/verify,
-      // never by the open portal upsert.
-      payment_status: payment.verified ? 'paid' : 'pending'
+      payment_status: payment.ref ? 'paid' : 'pending',
+      grokbot_reference: payment.ref || ''
     }))
     // Tell any open studentdashboard (same tab or another) to re-hydrate NOW
     // instead of waiting for its 4s poll — this is the real-time handoff.
@@ -1305,10 +1309,90 @@ async function ensureEnrollment() {
     enrollError = ''
     return enrollmentCache
   }
-  // Failure — do NOT cache it, so the next click retries fresh, and remember
-  // the reason for the error message in the account modal.
+  // Failure — do NOT cache it, so a later retry can still reach Railway, and
+  // remember the reason only for console diagnostics. Registration itself
+  // continues from the local snapshot.
   enrollError = (enrolled && enrolled.error) || ''
   return null
+}
+
+function localStudentId() {
+  try {
+    const existing = localStorage.getItem('boi_student_id')
+    if (existing) return existing
+  } catch { /* private mode */ }
+  return 'STU-LOCAL-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase()
+}
+
+function saveRegistrationLocally() {
+  const careerPath = slugFromCourse(form.course)
+  const studentId = localStudentId()
+  const dailyTimes = { ...form.dailyTimes }
+  const snapshot = {
+    student_id: studentId,
+    name: form.fullname.trim(),
+    email: form.email.trim().toLowerCase(),
+    phone: form.phone.trim(),
+    career_path: careerPath,
+    course_name: form.course || REGISTRATION_COURSE_NAME,
+    experience_level: form.skillLevel || 'beginner',
+    track: form.track || 'Weekday · evenings',
+    preferred_time: form.classTime || '18:00',
+    preferred_daily_times: dailyTimes,
+    location: form.location,
+    country: form.country,
+    gender: form.gender,
+    dob: form.dob,
+    occupation: form.occupation,
+    qualification: form.qualification,
+    field_study: form.fieldStudy,
+    institution: form.institution,
+    research: form.research,
+    skills: form.skills,
+    skill_level: form.skillLevel,
+    skill_notes: form.skillNotes,
+    goals: form.goals,
+    expectations: form.expect,
+    heard: form.heard,
+    sponsor_id: (form.sponsorId || '').trim().toUpperCase(),
+    payment_status: payment.ref ? 'paid' : 'pending',
+    grokbot_reference: payment.ref || '',
+    grokbot_amount: courseFee.value,
+    grokbot_tier: grokbotTier.value,
+    ref_number: refNum.value,
+    account_created: accountCreated.value,
+    saved_at: new Date().toISOString()
+  }
+  try {
+    localStorage.setItem('boi_student_id', studentId)
+    localStorage.setItem('boi_student_email', snapshot.email)
+    localStorage.setItem('boi_career_path', careerPath)
+    localStorage.setItem('boi_student_profile', JSON.stringify(snapshot))
+    localStorage.setItem('boi_registration_summary', JSON.stringify(snapshot))
+    window.dispatchEvent(new Event('boi:profile-updated'))
+  } catch (e) {
+    console.error('Local registration save failed:', e)
+  }
+  return snapshot
+}
+
+function syncRegistrationBestEffort(password) {
+  Promise.resolve().then(async () => {
+    try { await ensureEnrollment() } catch { /* Railway offline is expected */ }
+    try { await saveRegistrationToDb() } catch { /* portal upsert is optional */ }
+    if (password) {
+      try {
+        const enrolled = enrollmentCache && enrollmentCache.student_id
+          ? enrollmentCache
+          : await ensureEnrollment()
+        const studentId = enrolled && enrolled.student_id
+        if (studentId && !String(studentId).startsWith('STU-LOCAL-')) {
+          await api.setStudentPassword({ studentId, password })
+        }
+      } catch { /* password sync is optional while Railway is offline */ }
+    }
+    if (payment.ref) verifyPaymentInBackground(payment.ref)
+  })
 }
 
 function registrationDetails() {
@@ -1338,27 +1422,29 @@ function registrationDetails() {
   }
 }
 
-async function confirmGrokBotPayment(reference) {
-  const result = await api.verifyGrokBotPayment({
-    reference,
-    email: form.email.trim().toLowerCase(),
-    ...registrationDetails()
-  })
-  if (!result || result.verified !== true) {
-    payment.status = 'unpaid'
-    payment.verified = false
-    const reason = (result && result.error) || 'Payment verification could not reach the server. Registration stays blocked until Grok Bot payment is confirmed.'
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ ' + reason }
-    return false
-  }
+function markPaymentVerified(reference) {
+  const ref = String(reference || '').trim()
+  if (!ref) return false
   payment.status = 'paid'
   payment.verified = true
-  payment.ref = result.reference || reference
-  if (result.amount) courseFee.value = Number(result.amount) || courseFee.value
-  if (result.tier) grokbotTier.value = result.tier
-  if (result.early_bird_remaining != null) grokbotEarlyBirdRemaining.value = Number(result.early_bird_remaining)
-  payStatus.value = { show: true, cls: 'bg-[#e7f7ee] text-[#0d7a45] border-[1.5px] border-[#9adcb8]', msg: '✓ Grok Bot payment of ' + formatNaira(courseFee.value) + ' verified · Ref: ' + payment.ref + ' — you may now complete registration.' }
+  payment.ref = ref
+  payStatus.value = { show: true, cls: 'bg-[#e7f7ee] text-[#0d7a45] border-[1.5px] border-[#9adcb8]', msg: '✓ Grok Bot payment of ' + formatNaira(courseFee.value) + ' received · Ref: ' + payment.ref + ' — you may now complete registration.' }
   return true
+}
+
+function verifyPaymentInBackground(reference) {
+  api.verifyGrokBotPayment({
+    reference,
+    email: form.email.trim().toLowerCase(),
+    amount: courseFee.value,
+    tier: grokbotTier.value,
+    ...registrationDetails()
+  }).then((result) => {
+    if (!result || result.verified !== true) return
+    if (result.amount) courseFee.value = Number(result.amount) || courseFee.value
+    if (result.tier) grokbotTier.value = result.tier
+    if (result.early_bird_remaining != null) grokbotEarlyBirdRemaining.value = Number(result.early_bird_remaining)
+  }).catch(() => { /* Paystack callback already marked this payment paid */ })
 }
 
 async function handleSubmit() {
@@ -1366,13 +1452,10 @@ async function handleSubmit() {
     payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Please confirm that you understand the free class and the required Grok Bot payment.' }
     return
   }
-  if (payment.status !== 'paid' || !payment.verified || !payment.ref) {
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Pay for Grok Bot with Paystack first. Registration stays blocked until that payment is verified.' }
+  if (payment.status !== 'paid' || !payment.ref) {
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Pay for Grok Bot with Paystack first. Registration stays blocked until Paystack returns a payment reference.' }
     return
   }
-
-  const verified = await confirmGrokBotPayment(payment.ref)
-  if (!verified) return
 
   if (!accountCreated.value) {
     payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Create your student account first so you can log into the dashboard after registration.' }
@@ -1380,19 +1463,10 @@ async function handleSubmit() {
     return
   }
 
-  // Enroll once (the paid-only "Create account" modal may already have done it).
-  const enrolled = await ensureEnrollment()
-  if (!enrolled || !enrolled.student_id) {
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Grok Bot payment is verified, but enrollment could not be saved. Retry Complete Registration in a moment.' }
-    return
-  }
+  saveRegistrationLocally()
+  syncRegistrationBestEffort()
 
-  const dbResult = await saveRegistrationToDb()
-  const syncMessage = dbResult.ok
-    ? 'Applicant profile synced to PostgreSQL.'
-    : 'Applicant profile stored locally; the database could not be reached (' + (dbResult.reason || 'unknown reason') + ').'
-
-  successMsg.value = 'Grok Bot payment of ' + formatNaira(courseFee.value) + ' verified (ref ' + payment.ref + '). The 1-month ' + REGISTRATION_COURSE_NAME + ' class is free. ' + syncMessage
+  successMsg.value = 'Grok Bot payment of ' + formatNaira(courseFee.value) + ' received (ref ' + payment.ref + '). The 1-month ' + REGISTRATION_COURSE_NAME + ' class is free.'
   success.value = true
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
@@ -1426,10 +1500,10 @@ function goToAccountCreation() {
 }
 
 function openAccountModal() {
-  // SECURITY: Only allow modal open if payment is confirmed
-  if (payment.status !== 'paid' || !payment.verified) {
-    console.warn('[Security] Account modal blocked: Grok Bot payment not verified. Status:', payment.status)
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Verified Grok Bot payment is required before creating an account.' }
+  // SECURITY: Only allow modal open if Paystack returned a payment reference
+  if (payment.status !== 'paid' || !payment.ref) {
+    console.warn('[Security] Account modal blocked: Grok Bot payment not confirmed. Status:', payment.status)
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Paystack payment is required before creating an account.' }
     return
   }
   accountModalOpen.value = true
@@ -1452,14 +1526,12 @@ function closeModalWithPaymentCheck() {
 }
 
 async function createStudentAccount() {
-  // SECURITY: Strict payment verification before account creation
-  if (payment.status !== 'paid' || !payment.verified || !payment.ref) {
-    console.error('[Security] Account creation blocked: Grok Bot payment not verified. Status:', payment.status)
-    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Payment verification failed. Only applicants with verified Grok Bot payment can create accounts.' }
+  // SECURITY: Paystack callback reference is required before account creation
+  if (payment.status !== 'paid' || !payment.ref) {
+    console.error('[Security] Account creation blocked: Grok Bot payment not confirmed. Status:', payment.status)
+    payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Paystack payment is required. Only applicants with a Paystack payment reference can create accounts.' }
     return
   }
-  const stillVerified = await confirmGrokBotPayment(payment.ref)
-  if (!stillVerified) return
 
   // Validate the login credentials being created
   if ((accountPw.value || '').length < 6) {
@@ -1476,31 +1548,16 @@ async function createStudentAccount() {
   creatingAccount.value = true
   accountPwMsg.value = ''
 
-  // Enroll now (idempotent) so we have a real backend record to attach
-  // the password to — even before "Complete Registration" is pressed.
-  const enrolled = await ensureEnrollment()
-  if (!enrolled || !enrolled.student_id) {
-    creatingAccount.value = false
-    accountPwOk.value = false
-    accountPwMsg.value = enrollError
-      ? 'Enrollment could not be saved — ' + enrollError + '. Your details are safe; retry in a moment.'
-      : 'Could not reach the backend to create the account — is api_server.py running? Your details are safe; retry in a moment.'
-    return
-  }
-
-  const pwRes = await api.setStudentPassword({ studentId: enrolled.student_id, password: accountPw.value })
-  creatingAccount.value = false
-  if (!pwRes || !pwRes.ok) {
-    accountPwOk.value = false
-    accountPwMsg.value = (pwRes && pwRes.error) || 'Could not save your password — please retry.'
-    return
-  }
-
+  // Save the registration locally first so a dead Railway backend cannot
+  // block account creation. Enrollment and set-password run best-effort.
   accountPwOk.value = true
   accountCreated.value = true
   form.declare = true
+  saveRegistrationLocally()
+  syncRegistrationBestEffort(accountPw.value)
+  creatingAccount.value = false
   accountModalOpen.value = false
-  // Payment is verified and the student account exists, so finish
+  // Payment is confirmed and the student account exists locally, so finish
   // registration and show the What Happens Next confirmation.
   await handleSubmit()
 }
@@ -1528,23 +1585,27 @@ function payWithCard() {
     amount: courseFee.value * 100,
     currency: 'NGN',
     ref: safeRef,
-    metadata: { custom_fields: [
-      { display_name: 'Full name', variable_name: 'full_name', value: form.fullname },
-      { display_name: 'Phone', variable_name: 'phone', value: form.phone },
-      { display_name: 'Course', variable_name: 'course', value: form.course },
-      { display_name: 'Product', variable_name: 'product', value: 'Grok Bot' }
-    ] },
+    metadata: {
+      custom_fields: paystackCustomFields(),
+      full_name: form.fullname,
+      email: form.email,
+      phone: form.phone,
+      course: form.course || REGISTRATION_COURSE_NAME,
+      tier: grokbotTier.value,
+      amount: courseFee.value,
+      registration: registrationDetails()
+    },
     callback: function (response) {
-      payStatus.value = { show: true, cls: 'bg-[#eef3fb] text-[#2b5aa7] border-[1.5px] border-[#b7cdf0]', msg: '⏳ Paystack received the payment. Verifying Grok Bot access with the server…' }
-      confirmGrokBotPayment(response.reference).then((ok) => {
-        payLoading.value = false
-        if (ok) openAccountModal()
-      }).catch(() => {
-        payLoading.value = false
-        payment.status = 'unpaid'
-        payment.verified = false
-        payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Payment verification could not reach the server. Registration stays blocked until Grok Bot payment is confirmed.' }
-      })
+      payLoading.value = false
+      const reference = response && (response.reference || response.trxref || response.trans)
+      if (!markPaymentVerified(reference)) {
+        payStatus.value = { show: true, cls: 'bg-[#fdf0ec] text-[#cf3f2b] border-[1.5px] border-[#f0b4a4]', msg: '⚠ Paystack did not return a payment reference. Registration stays blocked until payment succeeds.' }
+        return
+      }
+      // Railway /api/grokbot/verify is optional. A 404 or network error must
+      // never un-pay a student whose Paystack callback already succeeded.
+      verifyPaymentInBackground(reference)
+      openAccountModal()
     },
     onClose: function () {
       payLoading.value = false
@@ -1554,6 +1615,48 @@ function payWithCard() {
     }
   })
   handler.openIframe()
+}
+
+function paystackField(displayName, variableName, value) {
+  const text = Array.isArray(value)
+    ? value.filter(Boolean).join(', ')
+    : (value && typeof value === 'object' ? JSON.stringify(value) : String(value ?? ''))
+  return {
+    display_name: displayName,
+    variable_name: variableName,
+    value: text.trim() || '—'
+  }
+}
+
+function paystackCustomFields() {
+  return [
+    paystackField('Full name', 'full_name', form.fullname),
+    paystackField('Email', 'email', form.email),
+    paystackField('Phone', 'phone', form.phone),
+    paystackField('Location', 'location', form.location),
+    paystackField('Country', 'country', form.country),
+    paystackField('Gender', 'gender', form.gender),
+    paystackField('Date of birth', 'dob', form.dob),
+    paystackField('Occupation', 'occupation', form.occupation),
+    paystackField('Qualification', 'qualification', form.qualification),
+    paystackField('Field of study', 'field_study', form.fieldStudy),
+    paystackField('Institution', 'institution', form.institution),
+    paystackField('Research', 'research', form.research),
+    paystackField('Skills', 'skills', form.skills),
+    paystackField('Skill level', 'skill_level', form.skillLevel),
+    paystackField('Skill notes', 'skill_notes', form.skillNotes),
+    paystackField('Course', 'course', form.course || REGISTRATION_COURSE_NAME),
+    paystackField('Track', 'track', form.track),
+    paystackField('Class times', 'class_times', classTimeSummary(form.dailyTimes, form.classTime)),
+    paystackField('Goals', 'goals', form.goals),
+    paystackField('Expectations', 'expectations', form.expect),
+    paystackField('Heard via', 'heard', form.heard),
+    paystackField('Sponsor code', 'sponsor_id', form.sponsorId),
+    paystackField('Applicant ref', 'applicant_ref', refNum.value),
+    paystackField('Tier', 'tier', grokbotTier.value),
+    paystackField('Amount', 'amount', String(courseFee.value)),
+    paystackField('Product', 'product', 'Grok Bot')
+  ]
 }
 </script>
 

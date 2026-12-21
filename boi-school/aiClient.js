@@ -332,38 +332,39 @@ export async function verifyPaystackBookPayment({ studentId, reference, textbook
 
 /**
  * Live Grok Bot checkout price for the free 1-month income-mastery class.
- * Returns the server payload on success, or null when the price cannot be
- * loaded so the registration page can fall back to ₦10,000 / ₦50,000.
+ * Optional enhancement only: a short timeout so an offline Railway backend
+ * never delays checkout. Returns the server payload on success, or null so
+ * the registration page can fall back immediately to ₦10,000 / ₦50,000.
  */
 export async function getGrokBotPrice() {
-  const r = await call('/api/grokbot/price', { timeout: 12000, returnError: true });
+  const r = await call('/api/grokbot/price', { timeout: 2500, returnError: true });
   if (!r || r.error || r.price == null) return null;
   return r;
 }
 
 /**
- * Verify a Paystack Grok Bot payment with the backend. Registration may
- * complete only when this returns `verified: true`. Network / 4xx failures
- * always come back as `{ verified: false, error }` so the page can keep
- * enrollment blocked and show the reason.
+ * Best-effort Paystack Grok Bot verification against the backend.
+ * Registration treats Paystack Inline's callback reference as paid in the
+ * browser, so a 404 / network / timeout here must never block checkout.
+ * Network / 4xx failures come back as `{ verified: false, error }`.
  */
 export async function verifyGrokBotPayment(payload = {}) {
   const r = await call('/api/grokbot/verify', {
     method: 'POST',
-    timeout: 25000,
+    timeout: 8000,
     returnError: true,
     body: payload
   });
   if (!r) {
     return {
       verified: false,
-      error: 'Payment verification could not reach the server. Registration stays blocked until Grok Bot payment is confirmed.'
+      error: 'Payment verification could not reach the server.'
     };
   }
   if (r.verified === true) return r;
   return {
     verified: false,
-    error: r.error || 'Grok Bot payment could not be verified. Registration stays blocked.',
+    error: r.error || 'Grok Bot payment could not be verified.',
     status: r.status
   };
 }
