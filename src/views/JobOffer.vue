@@ -454,7 +454,7 @@ onMounted(() => {
   border: 1px solid rgba(246, 244, 236, 0.1);
   border-radius: 16px;
   padding: 0;
-  overflow: hidden;
+  overflow: clip;
   transition: none;
 }
 .job-photo {

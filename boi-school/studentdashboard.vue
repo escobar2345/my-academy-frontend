@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#070b15] text-white font-sans antialiased overflow-x-hidden selection:bg-[#3ce6c3]/30">
+  <div class="min-h-screen bg-[#070b15] text-white font-sans antialiased overflow-x-clip selection:bg-[#3ce6c3]/30">
     <!-- Three.js canvas -->
     <canvas ref="threeCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" />
     <!-- Grid overlay -->
@@ -131,7 +131,7 @@
          fixed app-shell on desktop, where the sidebar is h-screen + sticky. -->
     <div class="relative z-10 grid lg:grid-cols-[280px_1fr] max-w-[1580px] mx-auto min-h-0 lg:min-h-screen">
       <!-- ================= SIDEBAR (Desktop only) ================= -->
-      <aside class="hidden lg:flex sticky top-0 h-screen flex-col gap-4 p-5 border-r border-white/[0.06] bg-gradient-to-b from-[#0d1424]/95 to-[#080c16]/85 backdrop-blur-xl overflow-hidden">
+      <aside class="hidden lg:flex sticky top-0 h-screen flex-col gap-4 p-5 border-r border-white/[0.06] bg-gradient-to-b from-[#0d1424]/95 to-[#080c16]/85 backdrop-blur-xl overflow-clip">
         <div class="flex items-center gap-3 px-1.5">
           <img v-if="isDefaultBrand" src="/lip-shield.png" alt="LIP Academy" class="w-9 h-9 object-contain shrink-0" /><div v-else class="w-10 h-10 rounded-xl bg-[conic-gradient(from_210deg,#3ce6c3,#7db1ff,#ffb454,#3ce6c3)] grid place-items-center font-serif text-[#08131f] text-lg font-semibold shadow-lg shadow-[#3ce6c3]/30">{{ brandInitial }}</div>
           <div>
@@ -190,7 +190,7 @@
            The previous h-screen/overflow-hidden on both breakpoints put the
            content in a 100vh box that ignored the sticky header above it,
            clipping the last card and leaving a dead scroll zone. -->
-      <main class="flex flex-col min-w-0 min-h-0 lg:h-screen lg:overflow-hidden">
+      <main class="flex flex-col min-w-0 min-h-0 lg:h-screen lg:overflow-clip">
         <!-- Topbar (Desktop only) -->
         <header class="hidden lg:flex sticky top-0 z-30 items-center gap-4 px-7 py-3.5 border-b border-white/[0.06] bg-[#090e1a]/80 backdrop-blur-xl">
           <div class="text-[13px] text-slate-500 font-medium">
@@ -249,7 +249,7 @@
 
             <div class="grid lg:grid-cols-[1.55fr_1fr] gap-4">
               <!-- Hero next class -->
-              <div class="relative overflow-hidden bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition">
+              <div class="relative overflow-clip bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition">
                 <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#3ce6c3] to-transparent" />
                 <div class="flex justify-between items-start flex-wrap gap-3">
                   <span class="text-[10.5px] uppercase tracking-[0.24em] text-slate-500 font-semibold">{{ heroKicker }}</span>
@@ -306,7 +306,7 @@
               </div>
 
               <!-- CGPA card -->
-              <div class="relative overflow-hidden bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition flex flex-col gap-3.5">
+              <div class="relative overflow-clip bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition flex flex-col gap-3.5">
                 <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#ffb454] to-transparent" />
                 <div class="flex justify-between items-center">
                   <span class="text-[10.5px] uppercase tracking-[0.24em] text-slate-500 font-semibold">Academic Performance</span>
@@ -392,7 +392,7 @@
                 <div class="bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition">
                   <span class="text-[10.5px] uppercase tracking-[0.24em] text-slate-500 font-semibold">Quick Actions</span>
                   <div class="grid grid-cols-2 gap-2.5 mt-3">
-                    <button v-for="(q, i) in quickActions" :key="i" @click="q.action()" class="group relative flex flex-col items-start gap-2 p-3 border border-white/[0.06] rounded-xl bg-white/[0.015] text-left hover:-translate-y-0.5 hover:border-[#3ce6c3]/40 hover:bg-[#3ce6c3]/5 transition-all overflow-hidden">
+                    <button v-for="(q, i) in quickActions" :key="i" @click="q.action()" class="group relative flex flex-col items-start gap-2 p-3 border border-white/[0.06] rounded-xl bg-white/[0.015] text-left hover:-translate-y-0.5 hover:border-[#3ce6c3]/40 hover:bg-[#3ce6c3]/5 transition-all overflow-clip">
                       <span :class="['w-[34px] h-[34px] rounded-lg grid place-items-center', q.bgClass]">
                         <component :is="q.icon" class="w-[17px] h-[17px]" :class="q.iconColor" />
                       </span>
@@ -521,7 +521,7 @@
                   <small v-if="backendOnline && !planAiAvailable && !planJob" class="text-[10px] text-slate-500 max-w-[280px] sm:text-right leading-snug">Set NVIDIA_API_KEY on the server and LIP AI will write each day's lesson details itself.</small>
                   <div v-if="planJob" class="sm:text-right">
                     <span class="text-[11px] text-[#3ce6c3] font-semibold">{{ planJob.step }}…</span>
-                    <div class="h-[5px] w-[190px] rounded-full bg-white/[0.06] overflow-hidden mt-1">
+                    <div class="h-[5px] w-[190px] rounded-full bg-white/[0.06] overflow-clip mt-1">
                       <div class="h-full bg-gradient-to-r from-[#3ce6c3] to-[#7ceecd] transition-[width] duration-700" :style="{ width: (planJob.pct || 8) + '%' }"></div>
                     </div>
                     <button @click="stopPlanJob" class="text-[10px] text-slate-500 underline mt-1">hide</button>
@@ -601,7 +601,7 @@
                   <span class="text-slate-300 truncate pr-2">{{ genJob.step }}<span class="text-slate-500"> · {{ genJob.topic }}</span></span>
                   <span class="font-mono text-[#3ce6c3] tabular-nums shrink-0">{{ genJob.pct || 0 }}%</span>
                 </div>
-                <div class="h-[5px] rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="h-[5px] rounded-full bg-white/[0.06] overflow-clip">
                   <div class="h-full bg-gradient-to-r from-[#3ce6c3] to-[#7ceecd] transition-[width] duration-700 ease-out" :style="{ width: (genJob.pct || 2) + '%' }"></div>
                 </div>
                 <small class="block text-[10.5px] text-slate-500 mt-1.5">This runs on the server and takes a few minutes — you can keep using the dashboard.</small>
@@ -622,8 +622,8 @@
               <small v-if="!backendOnline" class="block text-[10.5px] text-slate-500 mt-2">Start it with <code class="font-mono text-slate-400">python backend/app/boi-rsu/api_server.py</code> to enable AI lessons, audio mode and live grades.</small>
             </div>
             <div v-if="filteredDocs.length" class="grid gap-3 lg:gap-4" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
-              <div v-for="d in filteredDocs" :key="d.id" :id="'doc-' + d.id" class="border border-white/[0.06] rounded-2xl overflow-hidden bg-[#101a2e] hover:-translate-y-1 hover:border-white/[0.12] hover:shadow-2xl hover:shadow-black/50 transition-all duration-300 flex flex-col">
-                <div class="h-[100px] lg:h-[126px] relative grid place-items-center overflow-hidden" :class="'hue-' + d.hue + '-cover'">
+              <div v-for="d in filteredDocs" :key="d.id" :id="'doc-' + d.id" class="border border-white/[0.06] rounded-2xl overflow-clip bg-[#101a2e] hover:-translate-y-1 hover:border-white/[0.12] hover:shadow-2xl hover:shadow-black/50 transition-all duration-300 flex flex-col">
+                <div class="h-[100px] lg:h-[126px] relative grid place-items-center overflow-clip" :class="'hue-' + d.hue + '-cover'">
                   <div class="absolute inset-0 bg-[repeating-linear-gradient(-45deg,transparent_0_14px,rgba(255,255,255,0.03)_14px_15px)]"></div>
                   <span class="relative font-serif italic font-semibold text-[36px] lg:text-[46px] tracking-tight drop-shadow-lg" :class="coverClass[d.hue]">{{ d.big }}</span>
                   <span class="absolute top-2 right-2 text-[9px] font-bold tracking-[0.16em] px-2 py-0.5 rounded" :class="d.ai ? 'bg-[#3ce6c3]/90 text-[#05231b]' : 'bg-[#ff7a6b]/90 text-white'">{{ d.ai ? 'AI' : 'PDF' }}</span>
@@ -717,7 +717,7 @@
               </div>
             </div>
             <div class="grid lg:grid-cols-[340px_1fr] gap-4">
-              <div class="relative overflow-hidden bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition">
+              <div class="relative overflow-clip bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-4 lg:p-5 hover:border-white/[0.12] transition">
                 <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#ffb454] to-transparent" />
                 <span class="text-[10.5px] uppercase tracking-[0.24em] text-slate-500 font-semibold">Cumulative Grade Point</span>
                 <div class="relative w-[140px] lg:w-[180px] h-[140px] lg:h-[180px] mx-auto my-4">
@@ -786,7 +786,7 @@
                  row be driven by the parent instead. -->
             <div class="grid lg:grid-cols-[280px_1fr] gap-4 h-[calc(100dvh-200px)] min-h-[440px] lg:h-[calc(100dvh-190px)] lg:min-h-[480px]">
               <div class="hidden lg:flex flex-col gap-3.5 overflow-y-auto">
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-5 hover:border-white/[0.12] transition">
+                <div class="relative overflow-clip bg-gradient-to-b from-[#101a2e] to-[#101a2e]/65 border border-white/[0.06] rounded-2xl p-5 hover:border-white/[0.12] transition">
                   <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#25d366] to-transparent" />
                   <div class="flex gap-3 items-center mb-3">
                     <div class="w-[42px] h-[42px] rounded-xl bg-[#25d366]/15 grid place-items-center"><GroupIcon class="w-5 h-5 text-[#25d366]" /></div>
@@ -805,7 +805,7 @@
                 </div>
               </div>
 
-              <div class="flex flex-col border border-white/[0.06] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0d1727] to-[#0a1220]">
+              <div class="flex flex-col border border-white/[0.06] rounded-2xl overflow-clip bg-gradient-to-b from-[#0d1727] to-[#0a1220]">
                 <div class="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06] bg-[#25d366]/5">
                   <div class="w-[38px] h-[38px] rounded-xl bg-[#25d366]/15 grid place-items-center"><ChatIcon class="w-[18px] h-[18px] text-[#25d366]" /></div>
                   <div class="min-w-0 flex-1">
@@ -1007,7 +1007,7 @@
                   <p class="text-[12.5px] leading-[1.8] text-[#3a362b] whitespace-pre-line">{{ tbLesson.example_explanation }}</p>
                 </div>
                 <!-- "Try it Yourself" editable sandbox -->
-                <div class="border-2 border-[#0a7a4d]/40 rounded-xl overflow-hidden mb-4 bg-white">
+                <div class="border-2 border-[#0a7a4d]/40 rounded-xl overflow-clip mb-4 bg-white">
                   <div class="flex items-center justify-between bg-[#e7f5ee] px-3.5 py-2 border-b border-[#0a7a4d]/20 gap-2">
                     <b class="text-[12px] text-[#0a7a4d] whitespace-nowrap">✏️ Try it Yourself »</b>
                     <small class="text-[10.5px] text-[#4a6a58] truncate">{{ tbLesson.try_it.task }}</small>
@@ -1137,7 +1137,7 @@
 
             <div v-else-if="readerTab === 'videos'">
               <div v-if="secVideos && secVideos.videos.length" class="grid gap-2" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
-                <a v-for="(v, i) in secVideos.videos" :key="i" :href="v.url" target="_blank" rel="noopener" class="border border-white/[0.06] rounded-xl overflow-hidden hover:border-[#3ce6c3]/40 transition block">
+                <a v-for="(v, i) in secVideos.videos" :key="i" :href="v.url" target="_blank" rel="noopener" class="border border-white/[0.06] rounded-xl overflow-clip hover:border-[#3ce6c3]/40 transition block">
                   <img v-if="v.thumbnail" :src="v.thumbnail" :alt="v.title" class="w-full h-[92px] object-cover" loading="lazy" />
                   <div class="p-2">
                     <b class="block text-[11.5px] font-semibold leading-snug line-clamp-2">{{ v.title }}</b>
@@ -1197,7 +1197,7 @@
     <Transition name="modal">
       <div v-if="pdfShield" class="fixed inset-0 z-[85] grid place-items-center bg-black/85 backdrop-blur-md p-3 lg:p-6 select-none"
            @contextmenu.prevent @copy.prevent @cut.prevent @dragstart.prevent>
-        <div class="w-full max-w-[920px] viewport-height-88 bg-[#0b1120] border border-white/[0.12] rounded-2xl flex flex-col overflow-hidden">
+        <div class="w-full max-w-[920px] viewport-height-88 bg-[#0b1120] border border-white/[0.12] rounded-2xl flex flex-col overflow-clip">
           <div class="flex justify-between items-center gap-3 px-4 py-3 border-b border-white/[0.08] shrink-0">
             <div class="min-w-0 flex items-center gap-2.5">
               <span class="shrink-0 inline-flex items-center gap-1.5 text-[9.5px] font-bold tracking-[0.16em] px-2 py-1 rounded bg-[#ff7a6b]/15 text-[#ff7a6b] border border-[#ff7a6b]/30"><LockIcon class="w-3 h-3" /> READ-ONLY</span>
@@ -1226,7 +1226,7 @@
             </div>
 
             <!-- Identity watermark: every screenshot stays traceable -->
-            <div v-else-if="!shieldHidden && !pdfShield.loading && !pdfShield.error" class="absolute inset-0 z-[5] pointer-events-none overflow-hidden opacity-[0.13]">
+            <div v-else-if="!shieldHidden && !pdfShield.loading && !pdfShield.error" class="absolute inset-0 z-[5] pointer-events-none overflow-clip opacity-[0.13]">
               <div class="absolute inset-[-40%] grid grid-cols-3 gap-8 rotate-[-24deg] place-content-center">
                 <span v-for="n in 12" :key="'wm' + n" class="text-white font-bold text-[15px] whitespace-nowrap tracking-wide">{{ shieldWatermark }}</span>
               </div>

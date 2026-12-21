@@ -664,7 +664,7 @@ function handleResize() {
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }

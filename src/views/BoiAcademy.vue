@@ -789,6 +789,8 @@ onBeforeUnmount(() => {
   width: min(520px, 100%);
   max-height: calc(100dvh - 32px);
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 28px 22px 22px;
   border-radius: 22px;
   border: 1px solid rgba(232, 165, 36, 0.35);
