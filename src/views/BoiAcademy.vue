@@ -55,37 +55,22 @@
 
     <AcademyNav />
 
-    <!-- Offer modal: announces the free class after the splash, without
-         changing the tour layout behind it. Dismissal lasts for this visit. -->
-    <transition name="offer-fade">
-      <div
+    <!-- Compact free-class banner: names the course and links to registration
+         without covering the tour. Dismissal lasts for this visit. -->
+    <transition name="offer-slide">
+      <aside
         v-if="showOffer"
-        class="offer-overlay"
+        class="offer-banner"
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-labelledby="offer-title"
-        @click.self="dismissOffer"
       >
         <div class="offer-card">
+          <p id="offer-title" class="offer-title">{{ offerCourseName }}</p>
+          <button type="button" class="offer-cta" @click="goToOfferRegistration">Join free →</button>
           <button type="button" class="offer-close" aria-label="Close offer" @click="dismissOffer">×</button>
-          <p class="offer-kicker">Free 1-month class · limited Grok Bot seats</p>
-          <h2 id="offer-title" class="offer-title">{{ offerCourseName }}</h2>
-          <p class="offer-lead">AI is already taking over the work people used to do by hand. This is your chance to use it for real automated income — YouTube, email, trading, and business workflows — instead of getting left behind.</p>
-          <ul class="offer-points">
-            <li><b>1-month class is 100% FREE.</b> No tuition and no registration fee.</li>
-            <li>
-              Only pay for discounted <b>Grok Bot</b> access:
-              <span class="offer-was">{{ formatOfferNaira(offerRegularPrice) }}</span>
-              <b class="offer-now">{{ formatOfferNaira(offerPrice) }}</b>
-            </li>
-            <li v-if="offerTier === 'early_bird'">First 5 people pay {{ formatOfferNaira(10000) }}. After that it is {{ formatOfferNaira(15000) }}.</li>
-            <li v-else>Discounted from {{ formatOfferNaira(offerRegularPrice) }}.</li>
-            <li v-if="offerTier === 'early_bird' && offerRemaining > 0"><b>{{ offerRemaining }} early-bird slot{{ offerRemaining === 1 ? '' : 's' }} left.</b></li>
-          </ul>
-          <button type="button" class="offer-cta" @click="goToOfferRegistration">Claim my free seat →</button>
-          <button type="button" class="offer-later" @click="dismissOffer">Maybe later</button>
         </div>
-      </div>
+      </aside>
     </transition>
 
     <main class="content">
@@ -325,8 +310,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AcademyNav from '../components/AcademyNav.vue'
 import { APPLY_URL, LOGIN_URL } from '../constants/academy'
-import { OFFER_COURSE_NAME, OFFER_DISMISS_KEY, GROKBOT_FALLBACK } from '../constants/offer'
-import { getGrokBotPrice } from '../../boi-school/aiClient.js'
+import { OFFER_COURSE_NAME, OFFER_DISMISS_KEY } from '../constants/offer'
 
 const IMAGES = {
   'layer-welcome':    '/academy/boardroom.png',
@@ -423,11 +407,6 @@ let splashTimer = null
 const router = useRouter()
 const offerCourseName = OFFER_COURSE_NAME
 const showOffer = ref(false)
-const offerPrice = ref(GROKBOT_FALLBACK.price)
-const offerRegularPrice = ref(GROKBOT_FALLBACK.regular_price)
-const offerTier = ref(GROKBOT_FALLBACK.tier)
-const offerRemaining = ref(GROKBOT_FALLBACK.early_bird_remaining)
-const formatOfferNaira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG')
 
 function offerWasDismissed() {
   try { return sessionStorage.getItem(OFFER_DISMISS_KEY) === '1' } catch { return false }
@@ -441,17 +420,6 @@ function dismissOffer() {
 function goToOfferRegistration() {
   dismissOffer()
   router.push(APPLY_URL)
-}
-
-async function loadOfferPrice() {
-  const payload = await getGrokBotPrice()
-  const price = Number(payload && payload.price)
-  const regular = Number(payload && payload.regular_price)
-  offerPrice.value = Number.isFinite(price) && price > 0 ? price : GROKBOT_FALLBACK.price
-  offerRegularPrice.value = Number.isFinite(regular) && regular > 0 ? regular : GROKBOT_FALLBACK.regular_price
-  offerTier.value = (payload && payload.tier) || (offerPrice.value <= 10000 ? 'early_bird' : 'standard')
-  const remaining = Number(payload && payload.early_bird_remaining)
-  offerRemaining.value = Number.isFinite(remaining) ? remaining : GROKBOT_FALLBACK.early_bird_remaining
 }
 
 function maybeShowOffer() {
@@ -559,7 +527,6 @@ onMounted(() => {
 
   fillMissingImages()
   initThreeBackground()
-  loadOfferPrice()
 
   const v = splashVideo.value
   if (v) { v.play().catch(() => dismissSplash()) }
@@ -776,79 +743,75 @@ onBeforeUnmount(() => {
 .splash-fade-leave-active { transition: opacity .6s ease; }
 .splash-fade-leave-to { opacity: 0; }
 
-/* ---------------- FREE CLASS OFFER MODAL ---------------- */
-.offer-overlay {
-  position: fixed; inset: 0; z-index: 180;
-  display: flex; align-items: center; justify-content: center;
-  padding: 16px;
-  background: rgba(7, 16, 12, 0.72);
-  backdrop-filter: blur(8px);
+/* ---------------- FREE CLASS OFFER BANNER ---------------- */
+/* Non-blocking: the wrapper ignores pointer events so the tour stays
+   scrollable and clickable around the compact card. */
+.offer-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  z-index: 170;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
 }
 .offer-card {
-  position: relative;
-  width: min(520px, 100%);
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  padding: 28px 22px 22px;
-  border-radius: 22px;
-  border: 1px solid rgba(232, 165, 36, 0.35);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(24rem, 100%);
+  max-width: 24rem;
+  padding: 8px 8px 8px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 165, 36, 0.4);
   background: linear-gradient(180deg, #123526 0%, #0b2419 100%);
   color: #f6f4ec;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-}
-.offer-close {
-  position: absolute; top: 12px; right: 12px;
-  width: 36px; height: 36px; border-radius: 999px;
-  border: 1px solid rgba(246, 244, 236, 0.25);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f6f4ec; font-size: 22px; line-height: 1; cursor: pointer;
-}
-.offer-kicker {
-  margin: 0 36px 10px 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: #e8a524; font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
 }
 .offer-title {
-  margin: 0 0 12px;
-  font-family: 'Fraunces', 'Space Grotesk', serif;
-  font-size: clamp(26px, 6vw, 34px);
-  line-height: 1.12; font-weight: 800;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 700;
 }
-.offer-lead {
-  margin: 0 0 16px;
-  color: rgba(246, 244, 236, 0.82);
-  font-size: 15px; line-height: 1.6;
-}
-.offer-points {
-  margin: 0 0 20px; padding: 14px 16px;
-  list-style: none;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.22);
-  display: grid; gap: 10px;
-  font-size: 14px; line-height: 1.5;
-}
-.offer-was { text-decoration: line-through; opacity: 0.7; margin: 0 6px; }
-.offer-now { color: #e8a524; font-size: 18px; }
 .offer-cta {
-  width: 100%;
-  border: 0; border-radius: 12px;
-  background: #e8a524; color: #0d3321;
-  font-weight: 800; font-size: 15px;
-  padding: 14px 16px; cursor: pointer;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: #e8a524;
+  color: #0d3321;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.offer-later {
-  width: 100%; margin-top: 10px;
-  border: 0; background: transparent;
-  color: rgba(246, 244, 236, 0.7);
-  font-size: 13px; font-weight: 700; cursor: pointer;
+.offer-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 244, 236, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6f4ec;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
 }
-.offer-fade-enter-active, .offer-fade-leave-active { transition: opacity .25s ease; }
-.offer-fade-enter-from, .offer-fade-leave-to { opacity: 0; }
-@media (max-width: 520px) {
-  .offer-card { padding: 24px 16px 18px; border-radius: 18px; }
+.offer-slide-enter-active, .offer-slide-leave-active { transition: opacity .22s ease, transform .22s ease; }
+.offer-slide-enter-from, .offer-slide-leave-to { opacity: 0; transform: translateY(10px); }
+@media (max-width: 780px) {
+  /* Sit above the floating mobile nav so both stay usable. */
+  .offer-banner {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    justify-content: center;
+  }
 }
 
 /* ---------------- FIXED FULL-PAGE BACKGROUND ---------------- */

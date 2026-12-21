@@ -1,5 +1,5 @@
 /* Shared copy and fallback pricing for the free 1-month class.
-   Registration and the landing-page offer modal both read this so the
+   Registration and the landing-page offer banner both read this so the
    course name cannot drift between the two surfaces. */
 
 export const OFFER_COURSE_NAME = 'AI Income Mastery: Build Automated Cashflow'
