@@ -1,5 +1,7 @@
 <template>
-  <div class="reg-page relative min-h-screen overflow-x-hidden bg-[#f5f1e6] text-[#1b211c]"
+  <!-- overflow-x-clip, not hidden: hidden computes overflow-y to auto and turns
+       this full-page wrapper into a scroll container that traps mobile swipes. -->
+  <div class="reg-page relative min-h-screen overflow-x-clip bg-[#f5f1e6] text-[#1b211c]"
        style="font-family:'Karla',sans-serif;background-image:radial-gradient(rgba(20,67,46,.07) 1px,transparent 1px);background-size:26px 26px">
 
     <!-- ===== Site navigation (AcademyNav) — desktop bar + clearance ===== -->
@@ -98,7 +100,7 @@
     </div>
 
     <!-- ticker -->
-    <div class="relative z-[5] bg-[#0d3321] text-[#f3ecd6] overflow-hidden border-b-[3px] border-[#e8a524] hidden md:block">
+    <div class="relative z-[5] bg-[#0d3321] text-[#f3ecd6] overflow-clip border-b-[3px] border-[#e8a524] hidden md:block">
       <div class="inline-flex whitespace-nowrap py-2 font-semibold text-[12px] uppercase tracking-[.08em]"
            style="font-family:'JetBrains Mono',monospace;animation:tick 40s linear infinite">
       </div>
@@ -124,7 +126,7 @@
     <div class="relative z-[2] max-w-[1200px] mx-auto my-[18px] mb-[70px] px-[22px] grid gap-[28px] items-start grid-cols-1 md:grid-cols-[330px_1fr]">
 
       <!-- sidebar -->
-      <aside class="bg-[linear-gradient(168deg,#14432e,#0d3321_90%)] text-[#efe9d4] rounded-[16px] p-[28px] overflow-hidden relative border border-[rgba(232,165,36,.35)] md:sticky md:top-[22px]"
+      <aside class="bg-[linear-gradient(168deg,#14432e,#0d3321_90%)] text-[#efe9d4] rounded-[16px] p-[28px] overflow-clip relative border border-[rgba(232,165,36,.35)] md:sticky md:top-[22px]"
              :class="{ 'mobile-expanded': sidebarOpen }">
         <span class="absolute -top-[46px] -right-[46px] w-[150px] h-[150px] rounded-full border-[22px] border-[rgba(232,165,36,.14)]"></span>
         <h2 class="text-[21px] font-bold text-white" style="font-family:'Fraunces',serif">Admissions Desk</h2>
@@ -176,7 +178,7 @@
       </aside>
 
       <!-- form shell -->
-      <main class="bg-[#fffdf6] border border-[#e6dfca] rounded-[16px] overflow-hidden">
+      <main class="bg-[#fffdf6] border border-[#e6dfca] rounded-[16px] overflow-clip">
         <div class="bg-[#0c1f16] text-[#8fe3b4] text-[12.5px] px-7 py-[11px] flex gap-2 items-center overflow-x-auto whitespace-nowrap" style="font-family:'JetBrains Mono',monospace">
           <span class="text-[#17b565] font-bold">student@boitech</span>:~$ ./enroll --cohort 12 --course free --grokbot {{ courseFee }} --currency NGN <span class="inline-block w-2 h-[14px] bg-[#8fe3b4]" style="animation:blink 1s steps(1) infinite"></span>
         </div>

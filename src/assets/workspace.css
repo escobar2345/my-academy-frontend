@@ -47,7 +47,9 @@
   color: var(--paper);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: overflow-x hidden computes overflow-y to auto and turns
+     this page root into a scroll container that traps mobile touch swipes. */
+  overflow-x: clip;
 }
 
 .ws-page * { box-sizing: border-box; }
@@ -80,7 +82,7 @@
   background: radial-gradient(120% 100% at 15% 0%, #123d2e 0%, var(--forest-deep) 55%, #08201a 100%);
   color: var(--paper);
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .ws-page .phero-bg {
@@ -187,7 +189,7 @@
   position: relative;
   padding: 120px clamp(20px, 6vw, 80px);
   border-top: 1px solid var(--line);
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* Overhangs by 22% so the yPercent:14 scrub in Workspace.vue can drift the
@@ -359,7 +361,7 @@
   background: var(--forest-deep);
   color: var(--paper);
   text-align: center;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
 }
 
