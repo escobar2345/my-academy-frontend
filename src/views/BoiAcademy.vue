@@ -49,7 +49,7 @@
       <div class="stop" data-label="Courses"><span class="lbl"></span></div>
       <div class="stop" data-label="learning facility"><span class="lbl"></span></div>
       <div class="stop" data-label="Community"><span class="lbl"></span></div>
-      <div class="stop" data-label="LIP learning intelligenc platform"><span class="lbl"></span></div>
+      <div class="stop" data-label="Lip Academy"><span class="lbl"></span></div>
       <div class="stop" data-label="Apply"><span class="lbl"></span></div>
     </div>
 
@@ -77,86 +77,66 @@
 
       <!-- ---------------- HERO ---------------- -->
       <section class="hero" data-stop="0">
-        <!-- Main hero copy, centred in the space above the foot. Wrapping it
-             (instead of leaving badge…stats loose beside absolutely-positioned
-             siblings) is what stops the stats colliding with the marquee on
-             short laptop screens: flexbox now reserves space for both groups,
-             so they can never overlap at any viewport height. -->
         <div class="hero-main">
           <div class="hero-badge">
             <span class="pulse-dot"></span>
-            Next Cohort: March 2025
+            RSU Tech Hub, Port Harcourt, and online
           </div>
-          <div class="hero-eyebrow"><img src="/lip-shield.png" alt="LIP Academy" style="width:22px;height:22px;object-fit:contain;vertical-align:-4px;margin-right:8px" />LIP Academy</div>
-          <h3 class="hero-title reveal-mask">Lip isn't just about learning tech.<br>It's about <em class="shine">landing the job</em>.</h3>
-          <p class="hero-sub">LIP equips you with the tech skill global companies need, and connect you with internship opportunities to turn your skills into a career</p>
+          <div class="hero-eyebrow"><img src="/lip-shield.png" alt="Lip Academy" style="width:22px;height:22px;object-fit:contain;vertical-align:-4px;margin-right:8px" />Lip Academy</div>
+          <h1 class="hero-title reveal-mask">Lip protects businesses, builds digital products in 24 hours, and trains tech talent.</h1>
+          <p class="hero-sub">Lip Academy is the Learning Intelligence Platform. The goal is safer companies, working products, and students who can do the work. Registration is {{ formatNaira(registrationFee) }}. Course tuition is listed on every card below.</p>
 
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <span class="stat-number">10+</span>
-              <span class="stat-label">partner globally</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="hero-stat">
-              <span class="stat-number">75+</span>
-              <span class="stat-label">Students Trained</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="hero-stat">
-              <span class="stat-number">94%</span>
-              <span class="stat-label">Project Launch Rate</span>
-            </div>
+          <div class="hero-arms" aria-label="Three arms of Lip">
+            <article class="hero-arm">
+              <p class="hero-arm-kicker">Protect</p>
+              <h2>Cybersecurity for businesses</h2>
+              <p>Lip Security assesses websites and digital footprints only with written authorisation, then reports the risks and the fixes.</p>
+            </article>
+            <article class="hero-arm">
+              <p class="hero-arm-kicker">Build</p>
+              <h2>Digital products in 24 hours</h2>
+              <p>Lip builds websites and working digital products a business can use the next day, from first brief to a live handover.</p>
+            </article>
+            <article class="hero-arm">
+              <p class="hero-arm-kicker">Train</p>
+              <h2>Tech talent for real work</h2>
+              <p>Lip Academy trains students in practical tech skills, with physical classes at RSU Tech Hub and live online classes.</p>
+            </article>
           </div>
-        </div>
 
-        <!-- Foot: the full-bleed programs ticker with the scroll cue beneath it,
-             pinned to the bottom of the hero by the flex layout. -->
-        <div class="hero-foot">
-          <div class="programs-strip" id="programs" aria-label="Cohort programs">
-            <div class="programs-track">
-              <span v-for="(program, i) in marqueePrograms" :key="i">{{ program }}</span>
-            </div>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-solid">See courses and prices</a>
+            <router-link :to="APPLY_URL" class="btn btn-ghost">Register</router-link>
           </div>
-          <div class="hero-scroll-cue"><div class="cue-line"></div>Scroll to tour</div>
         </div>
       </section>
 
-      <!-- ---------------- COURSE TABS ---------------- -->
-      <section class="stop-section" id="courses" data-stop="1">
-        <div class="stop-inner">
+      <!-- ---------------- COURSES ---------------- -->
+      <section class="courses-section" id="courses" data-stop="1">
+        <div class="courses-wrap">
           <div class="stop-kicker">
             <span class="stop-num">01</span>
             <span class="stop-label">Courses</span>
           </div>
-          <h2 class="stop-title reveal-mask">Career Tracks</h2>
-<p class="career-intro">
-  We teach in-demand technology skills that prepare you for exciting career opportunities with leading companies worldwide.
-</p>
-          <div class="course-tabs">
-            <span class="course-tab active">
-              <span class="tab-course">1. AI & Machine Learning Engineering</span>
-              <span class="tab-desc">Learn Python, PyTorch, MLOps, and how to integrate AI into real-world products and applications.</span>
-            </span>
-            <span class="course-tab">
-              <span class="tab-course">2. Data Engineering & Analytics</span>
-              <span class="tab-desc">Master SQL, Python, ETL pipelines, and cloud data tools to transform raw data into valuable business insights.</span>
-            </span>
-            <span class="course-tab">
-              <span class="tab-course">3. Cloud Computing & DevOps</span>
-              <span class="tab-desc">Develop practical skills in AWS, Azure, Google Cloud, Kubernetes, Terraform, and CI/CD automation.</span>
-            </span>
-            <span class="course-tab">
-              <span class="tab-course">4. Cybersecurity</span>
-              <span class="tab-desc">Learn cloud security, threat intelligence, and security monitoring to help organizations protect their digital assets.</span>
-            </span>
-            <span class="course-tab">
-              <span class="tab-course">5. Software Engineering</span>
-              <span class="tab-desc">Build modern applications using JavaScript, TypeScript, APIs, and essential software design principles.</span>
-            </span>
-            <span class="course-tab">
-              <span class="tab-course">6. Business & Communication Skills</span>
-              <span class="tab-desc">Combine technical expertise with problem-solving, teamwork, and communication skills that employers value.</span>
-            </span>
+          <h2 class="courses-title">Every Lip Academy course, with tuition in Naira</h2>
+          <p class="courses-lead">Each card shows what the course teaches, how long it runs, and the suggested tuition. Open a course for the weekly curriculum, tools, outcomes, and certificate. Enrolment still starts with the {{ formatNaira(registrationFee) }} registration fee.</p>
+
+          <div class="course-grid">
+            <article v-for="course in catalog" :key="course.slug" class="course-card">
+              <div class="course-card-top">
+                <span class="course-emoji" aria-hidden="true">{{ course.emoji }}</span>
+                <span class="course-level">{{ course.level }}</span>
+              </div>
+              <h3 class="course-name">{{ course.name }}</h3>
+              <p class="course-meta">{{ course.durationLabel }} · {{ course.mode }}</p>
+              <p class="course-summary">{{ course.summary }}</p>
+              <p class="course-price">{{ formatNaira(course.price) }}</p>
+              <p class="course-price-note">Suggested tuition<span v-if="course.priceNote">. {{ course.priceNote }}</span></p>
+              <div class="course-card-actions">
+                <router-link :to="course.detailTo" class="course-link">View details</router-link>
+                <router-link :to="course.enrollTo" class="course-enroll">Enroll</router-link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -168,29 +148,29 @@
             <span class="stop-num">02</span>
             <span class="stop-label">learning facility</span>
           </div>
-          <h2 class="stop-title reveal-mask">Two seats.<br>Zero <em class="shine">distractions.</em></h2>
-          <p class="stop-text">Timber-lined booths built for the work that needs quiet: a co-founder sync, an hour with your coach, or a spreadsheet that still won't balance. We provide the infrastructure; you provide the focus.</p>
+          <h2 class="stop-title reveal-mask">Learn in class<br>at <em class="shine">RSU Tech Hub.</em></h2>
+          <p class="stop-text">Physical classes run at RSU Tech Hub in Port Harcourt. Students who cannot attend in person join the same course online. The hub gives you a desk, power, and a tutor in the room.</p>
           
           <ul class="stop-facts">
             <li>
-              <span class="fact-icon">🪑</span>
-              <h4>Ergonomic Setup</h4>
-              <p>Herman Miller chairs and height-adjustable desks for all-day comfort.</p>
+              <span class="fact-icon">🏫</span>
+              <h4>Physical classes</h4>
+              <p>Sit with your cohort at RSU Tech Hub, Port Harcourt, for practical sessions.</p>
             </li>
             <li>
-              <span class="fact-icon">⚡</span>
-              <h4>1Gbps Fiber</h4>
-              <p>Symmetric, enterprise-grade internet with redundant backup connections.</p>
+              <span class="fact-icon">💻</span>
+              <h4>Online classes</h4>
+              <p>Join live from anywhere in Nigeria if you cannot travel to the hub.</p>
             </li>
             <li>
-              <span class="fact-icon">🔒</span>
-              <h4>24/7 Secure Access</h4>
-              <p>Biometric entry and CCTV monitoring so you can build late into the night.</p>
+              <span class="fact-icon">🛠️</span>
+              <h4>Hands on labs</h4>
+              <p>Every course ends in work you can show: a site, a report, a design, or an app.</p>
             </li>
             <li>
-              <span class="fact-icon">☕</span>
-              <h4>Premium Amenities</h4>
-              <p>Unlimited specialty coffee, healthy snacks, and weekly catered lunches.</p>
+              <span class="fact-icon">📜</span>
+              <h4>Certificate</h4>
+              <p>Finish the coursework and the final project to earn a Lip Academy certificate.</p>
             </li>
           </ul>
           
@@ -209,27 +189,27 @@
             <span class="stop-label">The Community</span>
           </div>
           <h2 class="stop-title reveal-mask">Your network<br>is your <em class="shine">net worth here.</em></h2>
-          <p class="stop-text">Skills get you in the room. Community is what gets you through it. This is where cohorts lean on each other, share what's working, and catch the ideas they'd have missed working alone — because no builder scales faster than the community around them.</p>
+          <p class="stop-text">Skills get you in the room. Community is what gets you through it. Cohorts share what is working, review each other's projects, and keep building together.</p>
           
           <blockquote class="lounge-testimonial">
-            <p class="quote-text">A space to learn, build, and grow together. Connect with like-minded people, turn ideas into real projects, and keep building instead of building alone. Here, we grow together, thrive together, and make progress as a community.</p>
+            <p class="quote-text">A space to learn, build, and grow together. Connect with people on the same path, turn ideas into real projects, and keep building with your cohort.</p>
           </blockquote>
 
           <ul class="stop-facts community-events">
             <li>
               <span class="fact-icon">🎤</span>
               <h4>Friday Demo Nights</h4>
-              <p>Informal, low-stakes presentations of weekly progress with pizza and drinks.</p>
+              <p>Informal presentations of weekly progress with the cohort.</p>
             </li>
             <li>
               <span class="fact-icon">🔥</span>
               <h4>Founder Fireside Chats</h4>
-              <p>Candid, off-record conversations with founders who have been in your exact shoes.</p>
+              <p>Candid conversations with founders who have done the work you are learning.</p>
             </li>
             <li>
               <span class="fact-icon">🤝</span>
               <h4>Peer Accountability</h4>
-              <p>Spontaneous mastermind groups that form over late-night coding sessions.</p>
+              <p>Study groups that form while students work through the same project.</p>
             </li>
           </ul>
         </div>
@@ -240,10 +220,10 @@
         <div class="stop-inner">
           <div class="stop-kicker">
             <span class="stop-num">04</span>
-            <span class="stop-label">LIP learning intelligenc platform</span>
+            <span class="stop-label">Lip Academy</span>
           </div>
-          <h2 class="stop-title reveal-mask">LIP learning intelligenc platform</h2>
-          <p class="stop-text">Leap bridges the gap between learning in-demand skills and real-world opportunities, connecting you with the knowledge, internships, and career pathways that top companies seek.</p>
+          <h2 class="stop-title reveal-mask">Lip Learning Intelligence Platform</h2>
+          <p class="stop-text">Lip Academy turns course work into proof. Students learn a skill, build a project, and step toward internships and paid work.</p>
           
           <ul class="stop-facts hub-features-list">
             <li>
@@ -259,7 +239,7 @@
             <li>
               <span class="fact-icon">🌍</span>
               <h4>Global Network</h4>
-              <p>Tap into a growing diaspora of DTECH alumni working at top tech companies worldwide.</p>
+              <p>Stay connected with Lip students and graduates who are building, securing, and shipping work.</p>
             </li>
           </ul>
 
@@ -280,17 +260,17 @@
       <section class="cta-section" id="apply" data-stop="5">
         <div class="cta-glow"></div>
         <div class="cta-eyebrow">Ready when you are</div>
-        <h2 class="cta-title reveal-mask">Your seat on the floor<br>is <em class="shine">still open.</em></h2>
+        <h2 class="cta-title reveal-mask">Choose a course<br>and <em class="shine">register.</em></h2>
         
         <div class="cta-trust-badges">
-          <span class="trust-badge">✓ Free to apply</span>
-          <span class="trust-badge">✓ 6-month intensive</span>
-          <span class="trust-badge">✓ 7 career tracks</span>
+          <span class="trust-badge">Registration {{ formatNaira(registrationFee) }}</span>
+          <span class="trust-badge">Physical or online</span>
+          <span class="trust-badge">{{ catalog.length }} courses</span>
         </div>
 
         <div class="cta-buttons">
           <router-link :to="APPLY_URL" class="btn btn-solid">
-            Apply for scholarship
+            Register now
             <span class="btn-arrow">→</span>
           </router-link>
           <router-link :to="LOGIN_URL" class="btn btn-ghost">Login to Dashboard</router-link>
@@ -303,7 +283,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import * as THREE from 'three'
 import gsap from 'gsap'
@@ -311,6 +291,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AcademyNav from '../components/AcademyNav.vue'
 import { APPLY_URL, LOGIN_URL, AI_AUTOMATION_REGISTRATION_URL } from '../constants/academy'
 import { OFFER_COURSE_NAME, OFFER_DISMISS_KEY } from '../constants/offer'
+import { COURSE_CATALOG, REGISTRATION_FEE_NAIRA, formatNaira } from '../constants/courseCatalog'
 
 const IMAGES = {
   'layer-welcome':    '/academy/boardroom.png',
@@ -327,11 +308,8 @@ gsap.registerPlugin(ScrollTrigger)
 // as an alias (not inlined) so it stays in lockstep if APPLY_URL ever moves.
 const WORKSPACE_URL = APPLY_URL
 
-const PROGRAMS = [
-  'Frontend Development', 'Backend Engineering', 'Data Analysis',
-  'Product Design', 'AI Engineering', 'Mobile Development', 'Cybersecurity'
-]
-const marqueePrograms = computed(() => [...PROGRAMS, ...PROGRAMS])
+const catalog = COURSE_CATALOG
+const registrationFee = REGISTRATION_FEE_NAIRA
 
 const panel = (from, to, angle) =>
   'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -541,10 +519,8 @@ onMounted(() => {
         { clipPath: 'inset(0 0 0% 0)', y: 0, duration: isMobile ? 0.85 : 1.05, ease: 'power4.out', delay: 0.28 }
       )
       gsap.from('.hero-sub', { opacity: 0, y: 22, duration: 0.9, ease: 'power2.out', delay: 0.6 })
-      gsap.from('.hero-stats', { opacity: 0, y: 24, duration: 0.9, ease: 'power2.out', delay: 0.8 })
-      gsap.from('.hero-stat', { opacity: 0, y: 16, duration: 0.7, stagger: 0.1, ease: 'power2.out', delay: 0.9 })
-      gsap.from('.hero-scroll-cue', { opacity: 0, duration: 0.8, ease: 'power1.out', delay: 0.95 })
-      gsap.from('.programs-strip', { opacity: 0, duration: 0.9, ease: 'power1.out', delay: 1.05 })
+      gsap.from('.hero-arm', { opacity: 0, y: 24, duration: 0.8, stagger: 0.1, ease: 'power2.out', delay: 0.75 })
+      gsap.from('.hero-actions', { opacity: 0, y: 16, duration: 0.7, ease: 'power2.out', delay: 1 })
     } else {
       gsap.set('.hero-title', { clipPath: 'inset(0 0 0% 0)' })
     }
@@ -706,6 +682,7 @@ onBeforeUnmount(() => {
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   position: relative;
   min-height: 100vh;
+  overflow-x: clip;
   background: var(--ink);
   color: var(--paper);
   font-family: 'Inter', sans-serif;
@@ -1023,12 +1000,9 @@ onBeforeUnmount(() => {
 /* HERO */
 .hero {
   position: relative;
-  min-height: 100vh; min-height: 100dvh;
+  min-height: auto;
   display: flex; flex-direction: column;
-  /* Vertical padding only: the top gap keeps the copy clear of the fixed nav
-     when the hero is too short to centre; the sides are padded on .hero-main
-     instead, so the marquee below can run edge-to-edge. */
-  padding: 80px 0 40px;
+  padding: 108px 0 48px;
 }
 /* The copy, centred in the free space above .hero-foot. Equal auto top/bottom
    margins split that space, so the block sits centred while the foot stays
@@ -1062,8 +1036,8 @@ onBeforeUnmount(() => {
 .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
 .hero-title {
   font-family: 'Space Grotesk', sans-serif; font-weight: 500;
-  font-size: clamp(26px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -0.02em;
-  max-width: 22ch; text-wrap: balance;
+  font-size: clamp(28px, 4.2vw, 52px); line-height: 1.12; letter-spacing: -0.02em;
+  max-width: 18ch; text-wrap: balance;
   animation: titleGlowFloat 4.8s ease-in-out infinite;
   text-shadow: 0 0 18px rgba(240, 212, 136, 0.28), 0 0 36px rgba(210, 166, 59, 0.16);
 }
@@ -1077,8 +1051,160 @@ onBeforeUnmount(() => {
 }
 @keyframes heroGlow { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.08); } }
 .hero-sub {
-  margin-top: 32px; max-width: 50ch; font-size: clamp(16px, 1.5vw, 19px);
+  margin-top: 24px; max-width: 62ch; font-size: clamp(16px, 1.5vw, 19px);
   color: var(--paper-dim); line-height: 1.66; font-weight: 300; text-wrap: pretty;
+}
+.hero-arms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.hero-arm {
+  padding: 18px 16px 16px;
+  border-radius: 16px;
+  background: rgba(7, 20, 13, 0.72);
+  border: 1px solid rgba(210, 166, 59, 0.28);
+}
+.hero-arm-kicker {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-arm h2 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--paper);
+  font-weight: 600;
+}
+.hero-arm p:last-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--paper-dim);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.courses-section {
+  position: relative;
+  padding: 72px clamp(16px, 5vw, 72px) 88px;
+}
+.courses-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,20,13,0.55), rgba(7,20,13,0.88));
+}
+.courses-wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; }
+.courses-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+.courses-lead {
+  max-width: 68ch;
+  margin: 0 0 28px;
+  color: var(--paper-dim);
+  line-height: 1.65;
+  font-size: 16px;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background: rgba(8, 22, 14, 0.88);
+  border: 1px solid rgba(210, 166, 59, 0.28);
+  min-height: 100%;
+}
+.course-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.course-emoji { font-size: 22px; }
+.course-level {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.course-name {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--paper);
+}
+.course-meta {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--gold-bright);
+}
+.course-summary {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--paper-dim);
+  flex: 1;
+}
+.course-price {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+.course-price-note {
+  margin: 4px 0 14px;
+  font-size: 12px;
+  color: var(--paper-dim);
+}
+.course-card-actions {
+  display: flex;
+  gap: 8px;
+}
+.course-link, .course-enroll {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.course-link {
+  border: 1px solid rgba(246,244,236,0.35);
+  color: var(--paper);
+}
+.course-enroll {
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .hero-stats {
@@ -1167,6 +1293,10 @@ onBeforeUnmount(() => {
   transform: translateY(-2px);
 }
 
+@media (min-width: 781px) and (max-width: 1100px) {
+  .hero-arms, .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Mobile Adjustments.
    Breakpoint is 780px to match AcademyNav: at exactly this width the top links
    collapse into the floating bottom bar, so the page must reflow in step with
@@ -1186,21 +1316,21 @@ onBeforeUnmount(() => {
   .stop-text { font-size: 15.5px; line-height: 1.66; max-width: none; }
   .stop-facts { gap: 16px; margin-top: 28px; }
   .stop-cta { margin-top: 26px; padding: 13px 22px; font-size: 11px; }
-  .hero-title { letter-spacing: -0.02em; font-size: clamp(24px, 7vw, 34px); line-height: 1.15; }
-  .hero-sub { margin-top: 26px; }
+  .hero-title { letter-spacing: -0.02em; font-size: clamp(21px, 6vw, 28px); line-height: 1.12; }
+  .hero-sub { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+  .hero-arms { margin-top: 12px; gap: 8px; }
+  .hero-arm { padding: 10px 12px 10px; }
+  .hero-arm h2 { font-size: 16px; margin-bottom: 4px; }
+  .hero-arm p:last-child { font-size: 13px; line-height: 1.4; }
+  .hero-actions { margin-top: 14px; }
   /* Extra bottom padding clears the floating mobile nav so the programs strip
      (now in normal flow, below) is never tucked under it when scrolled to the
      hero's end. */
-  .hero { padding-top: 100px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-  /* The "scroll to explore" cue is desktop-only decoration. On a phone the hero
-     content already overflows the viewport, so the page obviously scrolls — and
-     the cue's resting spot lands behind the translucent bottom bar. Drop it. */
-  .hero-scroll-cue { display: none; }
-  /* The marquee already flows (it lives in .hero-foot); just give it a little
-     air below the stacked stats. */
-  .programs-strip { margin-top: 22px; }
-  .hero-stats { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .stat-divider { width: 40px; height: 1px; }
+  .hero { padding-top: 76px; padding-bottom: 16px; }
+  .hero-title { max-width: none; }
+  .hero-arms { grid-template-columns: 1fr; }
+  .course-grid { grid-template-columns: 1fr; }
+  .courses-section { padding: 48px 16px calc(96px + env(safe-area-inset-bottom)); }
   .stop-label::before {
     background: linear-gradient(90deg, rgba(210,166,59,0.85), rgba(210,166,59,0.15));
     width: 30px;

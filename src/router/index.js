@@ -7,6 +7,7 @@ import ReportView from "../views/ReportView.vue";
 import InteractionView from "../views/InteractionView.vue";
 import BoiRsuPage from "../views/BoiRsuPage.vue";
 import BoiAcademy from "../views/BoiAcademy.vue";
+import CourseDetail from "../views/CourseDetail.vue";
 import Classroom from "../views/Classroom.vue";
 import Workspace from "../views/Workspace.vue";
 import JobOffer from "../views/JobOffer.vue";
@@ -34,6 +35,21 @@ const routes = [
     // how AcademyNav knows "you are already on the tour" no matter which URL
     // you arrived by. TOUR_URL in constants/academy.js points at /academy.
     alias: ["/academy", "/BoiAcademy", "/boiacademy", "/boi-academy"],
+    meta: {
+      title: "Lip Academy | Protect, Build, and Train",
+      description:
+        "Lip Academy protects businesses with cybersecurity, builds digital products in 24 hours, and trains tech talent. See every course, description, and Naira tuition.",
+    },
+  },
+  {
+    path: "/courses/:slug",
+    name: "CourseDetail",
+    component: CourseDetail,
+    meta: {
+      title: "Lip Academy Course",
+      description:
+        "Course overview, weekly curriculum, duration, mode, tools, outcomes, certificate, and Naira tuition at Lip Academy.",
+    },
   },
   {
     path: "/process/:projectId",
