@@ -9,6 +9,8 @@ import { AI_AUTOMATION_COURSE, AI_AUTOMATION_COURSE_NAME } from './offer.js'
 import { AI_AUTOMATION_REGISTRATION_URL } from './academy.js'
 
 export const REGISTRATION_FEE_NAIRA = 5000
+export const STANDARD_TUITION_NAIRA = 150000
+export const STANDARD_COURSE_WEEKS = 12
 
 export const COURSE_MODE =
   'Physical classes at RSU Tech Hub, Port Harcourt, or live online.'
@@ -18,6 +20,11 @@ export const COURSE_CERTIFICATE =
 
 export function formatNaira(amount) {
   return '₦' + Number(amount || 0).toLocaleString('en-NG')
+}
+
+export function formatCoursePrice(course) {
+  if (!course || course.price === 0) return 'Free'
+  return formatNaira(course.price)
 }
 
 export function slugifyCourse(name) {
@@ -36,16 +43,14 @@ function weeks(rows) {
   }))
 }
 
-/* Suggested tuition in Naira. These are starting prices for the owner to
-   confirm. They sit above short Gombe academy fees and below typical Port
-   Harcourt hub fees, scaled to Lip course length. */
+/* Paid courses are 3 months and ₦150,000. AI Automation is free. */
 const DETAILS = {
   'Frontend Web Development': {
-    price: 100000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Build responsive websites with HTML, CSS, and JavaScript. You finish with live pages you can show a client or employer.',
     overview:
-      'This course takes you from a blank page to a working website. You learn page structure, layout, and browser behaviour, then ship a portfolio site and a small web app. Classes are practical: every week ends with something that runs in the browser.',
+      'This 3 month course takes you from a blank page to a working website. You learn page structure, layout, and browser behaviour, then ship a portfolio site and a small web app. Classes are practical: every week ends with something that runs in the browser.',
     audience:
       'Beginners who can use a computer and want a first job or freelance path in web development. No prior coding is required.',
     tools: ['HTML', 'CSS', 'JavaScript', 'Git', 'VS Code', 'Chrome DevTools'],
@@ -55,30 +60,26 @@ const DETAILS = {
       'Publish a portfolio site with Git and a live host.',
     ],
     curriculum: weeks([
-      ['How the web works', 'Browsers, files, URLs, and your first HTML page.'],
-      ['HTML structure', 'Headings, lists, links, images, forms, and semantic tags.'],
+      ['How the web works', 'Browsers, files, URLs, HTML structure, and your first page.'],
       ['CSS foundations', 'Selectors, colour, type, spacing, and the box model.'],
-      ['Layout', 'Flexbox, Grid, and pages that hold up on a phone.'],
-      ['Responsive design', 'Breakpoints, fluid type, and mobile first screens.'],
-      ['JavaScript basics', 'Variables, functions, conditions, and loops.'],
-      ['The DOM', 'Select elements, change content, and respond to events.'],
-      ['Forms and validation', 'Collect input, check it, and show clear errors.'],
+      ['Layout and responsive design', 'Flexbox, Grid, breakpoints, and phone first screens.'],
+      ['JavaScript basics', 'Variables, functions, conditions, loops, and clean scripts.'],
+      ['The DOM and forms', 'Events, form checks, and clear error messages.'],
       ['Fetch and APIs', 'Load public data and render it on the page.'],
       ['Git and teamwork', 'Commits, branches, and a clean project history.'],
-      ['Portfolio project', 'Plan, build, and review a complete marketing site.'],
+      ['Portfolio site', 'Plan, build, and review a complete marketing site.'],
       ['Web app project', 'A small interactive app with saved state.'],
       ['Accessibility and performance', 'Readable pages, alt text, and faster loads.'],
-      ['Deploy', 'Host the site and check it on a real phone.'],
-      ['Portfolio review', 'Tighten the work and write a short case study.'],
+      ['Deploy and review', 'Host the site, check it on a phone, and write a short case study.'],
       ['Demo day', 'Present the live projects and receive mentor feedback.'],
     ]),
   },
   'Backend & APIs': {
-    price: 125000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Build servers, databases, and APIs with Node.js and Python. You learn how apps store data and talk to the frontend.',
     overview:
-      'Backend work is the logic and data behind every serious product. You design databases, write APIs, handle login, and deploy a service that another app can call. The course assumes you already know basic programming.',
+      'Backend work is the logic and data behind every serious product. In 3 months you design databases, write APIs, handle login, and deploy a service that another app can call. The course assumes you already know basic programming.',
     audience:
       'Learners with some coding experience who want to build the server side of websites and apps.',
     tools: ['Node.js', 'Python', 'Express', 'PostgreSQL', 'Postman', 'Git'],
@@ -88,36 +89,28 @@ const DETAILS = {
       'Deploy a backend and document how to call it.',
     ],
     curriculum: weeks([
-      ['Backend map', 'Clients, servers, HTTP, and where data lives.'],
-      ['Node and Python setup', 'Runtimes, packages, and project structure.'],
-      ['HTTP and REST', 'Routes, status codes, JSON, and Postman.'],
-      ['Express or FastAPI', 'Build a first API with clear endpoints.'],
-      ['SQL foundations', 'Tables, keys, inserts, and queries.'],
-      ['PostgreSQL in practice', 'Schema design for users, orders, or courses.'],
+      ['Backend map and setup', 'Clients, servers, HTTP, runtimes, and project structure.'],
+      ['HTTP and REST', 'Routes, status codes, JSON, Postman, and a first API.'],
+      ['SQL and PostgreSQL', 'Tables, keys, queries, and a schema for a real product.'],
       ['CRUD APIs', 'Create, read, update, and delete records safely.'],
       ['Validation and errors', 'Reject bad input and return useful messages.'],
       ['Authentication', 'Passwords, sessions or tokens, and protected routes.'],
       ['Authorisation', 'Roles, ownership checks, and least privilege.'],
-      ['File uploads', 'Store files and keep public URLs under control.'],
-      ['Testing APIs', 'Automated checks for happy paths and failures.'],
-      ['Security basics', 'Injection, secrets, and environment variables.'],
-      ['Performance', 'Indexes, pagination, and slow query checks.'],
-      ['Deploy', 'Ship the API and connect it to a simple frontend.'],
-      ['Docs', 'Write endpoint notes another developer can follow.'],
-      ['Capstone build', 'A complete API for a Lip style product.'],
-      ['Capstone harden', 'Auth, tests, and error handling on the capstone.'],
-      ['Capstone deploy', 'Live URL, seed data, and a demo script.'],
+      ['Uploads, tests, and security', 'Files, automated checks, secrets, and injection risks.'],
+      ['Performance and deploy', 'Indexes, pagination, a live API, and a simple frontend.'],
+      ['Docs and capstone build', 'Endpoint notes and a complete Lip style API.'],
+      ['Capstone harden and deploy', 'Auth, tests, seed data, and a live URL.'],
       ['Demo day', 'Walk through the API and the design choices.'],
     ]),
   },
   'Full-Stack Web Development': {
-    price: 180000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Learn frontend and backend in one track. You build complete web apps, from the screen a user sees to the database behind it.',
     overview:
-      'Full stack is the longest Lip web track because it covers both sides of a product. You start with pages and JavaScript, then add servers, databases, login, and deployment. The finish line is a working app with a public URL.',
+      'Full stack covers both sides of a product in 3 months. You start with pages and JavaScript, then add servers, databases, login, and deployment. The finish line is a working app with a public URL.',
     audience:
-      'Beginners who want one complete path into web development, and career switchers who can commit to a longer programme.',
+      'Beginners who want one complete path into web development, and career switchers who can commit to a 3 month programme.',
     tools: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'PostgreSQL', 'Git', 'VS Code'],
     outcomes: [
       'Build a responsive frontend and connect it to your own API.',
@@ -125,42 +118,26 @@ const DETAILS = {
       'Deploy a full product and explain how each layer works.',
     ],
     curriculum: weeks([
-      ['Web foundations', 'How browsers, servers, and files work together.'],
-      ['HTML', 'Structure pages, forms, and accessible content.'],
-      ['CSS', 'Layout, type, and a consistent visual system.'],
-      ['Responsive UI', 'Phone, tablet, and desktop layouts.'],
-      ['JavaScript basics', 'Logic, functions, and clean scripts.'],
-      ['DOM and events', 'Interactive pages without a framework yet.'],
-      ['Frontend project', 'A complete marketing site, reviewed in class.'],
-      ['Git', 'Version control for solo and pair work.'],
-      ['Modern JavaScript', 'Modules, async code, and fetch.'],
-      ['Frontend framework intro', 'Components, state, and routing.'],
-      ['App UI', 'Build the screens for your product.'],
-      ['Node servers', 'HTTP, routes, and JSON APIs.'],
-      ['SQL and PostgreSQL', 'Tables, relations, and queries.'],
-      ['CRUD', 'Connect the UI to create and list records.'],
-      ['Auth', 'Register, log in, and protect private pages.'],
-      ['Uploads and media', 'Images and files in the product.'],
-      ['Validation', 'Client and server checks that agree.'],
-      ['Security pass', 'Secrets, injection, and safe defaults.'],
-      ['Testing', 'API checks and a short UI test plan.'],
-      ['Admin tools', 'A simple staff view for the product data.'],
-      ['Payments overview', 'How checkout fits a Nigerian product.'],
-      ['Deploy frontend', 'Host the UI and set environment values.'],
-      ['Deploy backend', 'Host the API and database.'],
-      ['Performance', 'Images, queries, and load time.'],
-      ['Capstone plan', 'Scope a product you can finish.'],
-      ['Capstone build', 'Ship the core user journey.'],
-      ['Capstone polish', 'Fix bugs, write a README, and record a demo.'],
-      ['Demo day', 'Present the live full stack product.'],
+      ['Web foundations', 'Browsers, servers, HTML, and accessible page structure.'],
+      ['CSS and responsive UI', 'Layout, type, and phone, tablet, and desktop screens.'],
+      ['JavaScript and the DOM', 'Logic, events, forms, and interactive pages.'],
+      ['Git and modern JavaScript', 'Version control, modules, async code, and fetch.'],
+      ['Frontend framework and app UI', 'Components, state, routing, and product screens.'],
+      ['Node servers and SQL', 'HTTP APIs, PostgreSQL tables, and queries.'],
+      ['CRUD and auth', 'Connect the UI, register, log in, and protect private pages.'],
+      ['Uploads, validation, and security', 'Files, matching client and server checks, and safe defaults.'],
+      ['Testing and admin tools', 'API checks, a short UI test plan, and a staff view.'],
+      ['Deploy and performance', 'Host the UI, API, and database, then check load time.'],
+      ['Capstone build', 'Scope a product and ship the core user journey.'],
+      ['Demo day', 'Fix remaining bugs, write a README, and present the live product.'],
     ]),
   },
   'Mobile App Development': {
-    price: 130000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Build Android and iOS apps with Flutter. You ship screens, data, and a installable demo that works on a real phone.',
     overview:
-      'Mobile apps need layout, navigation, device testing, and a backend. This course uses Flutter so one codebase can target Android and iOS. You finish with an app a reviewer can install or open.',
+      'Mobile apps need layout, navigation, device testing, and a backend. This 3 month course uses Flutter so one codebase can target Android and iOS. You finish with an app a reviewer can install or open.',
     audience:
       'Learners with some coding experience who want to build phone apps for Nigerian users.',
     tools: ['Flutter', 'Dart', 'Android Studio', 'Firebase', 'Git', 'Figma'],
@@ -170,34 +147,26 @@ const DETAILS = {
       'Test on a device and prepare a release build.',
     ],
     curriculum: weeks([
-      ['Mobile product basics', 'App types, stores, and device constraints.'],
-      ['Dart foundations', 'Types, functions, and collections.'],
-      ['Flutter setup', 'Widgets, hot reload, and project structure.'],
-      ['Layout', 'Rows, columns, lists, and phone safe areas.'],
-      ['Navigation', 'Routes, tabs, and passing data between screens.'],
-      ['Forms', 'Input, validation, and keyboard behaviour.'],
-      ['State', 'Keep UI in sync as the user acts.'],
-      ['Lists and detail', 'Feeds, cards, and empty states.'],
-      ['Local storage', 'Save settings and drafts on the device.'],
-      ['HTTP', 'Call an API and show loading and error states.'],
-      ['Auth screens', 'Login, register, and session handling.'],
-      ['Firebase or backend', 'Users, records, and simple rules.'],
-      ['Media', 'Camera, gallery, and image display.'],
-      ['Maps or location', 'A practical location feature if the product needs it.'],
-      ['Notifications', 'When to alert the user, and when not to.'],
-      ['Testing on device', 'Android phones, slow networks, and small screens.'],
-      ['UI polish', 'Theme, type, and consistent spacing.'],
-      ['Capstone plan', 'Choose an app with a clear user job.'],
+      ['Mobile basics and Dart', 'App types, device limits, types, functions, and collections.'],
+      ['Flutter setup and layout', 'Widgets, hot reload, rows, columns, lists, and safe areas.'],
+      ['Navigation and forms', 'Routes, tabs, input, validation, and keyboard behaviour.'],
+      ['State, lists, and detail', 'Keep the UI in sync, then build feeds, cards, and empty states.'],
+      ['Local storage and HTTP', 'Save drafts on the device and call an API with loading states.'],
+      ['Auth and backend', 'Login screens, users, records, and simple rules.'],
+      ['Media and device features', 'Camera, gallery, location, and when to send a notification.'],
+      ['Device testing and UI polish', 'Real phones, slow networks, theme, type, and spacing.'],
+      ['Capstone plan', 'Choose an app with a clear user job and map the screens.'],
       ['Capstone build', 'Core flows working end to end.'],
-      ['Release and demo', 'Build, install, and present the app.'],
+      ['Release prep', 'Fix device bugs and prepare an installable build.'],
+      ['Demo day', 'Install the app and present the finished flows.'],
     ]),
   },
   'UI/UX Product Design': {
-    price: 80000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Design apps and websites people can use. You research users, sketch flows, and build clickable Figma prototypes.',
     overview:
-      'Product design is research, structure, and interface craft. You learn to interview users, map a flow, and design screens that work on a phone. The course ends with a case study and a prototype.',
+      'Product design is research, structure, and interface craft. Over 3 months you learn to interview users, map a flow, and design screens that work on a phone. The course ends with a case study and a prototype.',
     audience:
       'Beginners who like visual problem solving. No coding is required.',
     tools: ['Figma', 'FigJam', 'Google Forms', 'Notion'],
@@ -222,11 +191,11 @@ const DETAILS = {
     ]),
   },
   'Graphic Design & Branding': {
-    price: 60000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Create logos, posters, and brand systems with Canva and Adobe tools. You leave with a small brand kit for a real brief.',
     overview:
-      'This course teaches visual communication for businesses. You study type, colour, and layout, then design a logo, social posts, and a simple brand guide.',
+      'This 3 month course teaches visual communication for businesses. You study type, colour, and layout, then design a logo, social posts, and a simple brand guide.',
     audience:
       'Beginners who want design skills for business, church, campus, or freelance work.',
     tools: ['Canva', 'Adobe Photoshop', 'Adobe Illustrator', 'Figma'],
@@ -245,15 +214,17 @@ const DETAILS = {
       ['Logo process', 'Brief, sketches, and a final mark.'],
       ['Brand kit', 'Logo, colour, type, and usage rules.'],
       ['Campaign set', 'Poster, flyer, and three social posts.'],
+      ['Print and digital export', 'Correct sizes, colour modes, and file types.'],
+      ['Portfolio build', 'Collect the brand kit and campaign into one case.'],
       ['Portfolio and demo', 'Present the brand kit and take feedback.'],
     ]),
   },
   'Data Analysis': {
-    price: 90000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Turn spreadsheets and databases into decisions. You clean data in Excel, query it with SQL, and present it in Power BI.',
     overview:
-      'Data analysis is a practical business skill. You learn to collect, clean, and question data, then show a clear chart a manager can act on. The final project uses a Nigerian business dataset.',
+      'Data analysis is a practical business skill. In 3 months you learn to collect, clean, and question data, then show a clear chart a manager can act on. The final project uses a Nigerian business dataset.',
     audience:
       'Beginners, students, and office workers who want analyst skills. No coding background is required.',
     tools: ['Microsoft Excel', 'SQL', 'Power BI', 'Google Sheets'],
@@ -266,25 +237,23 @@ const DETAILS = {
       ['Analyst role', 'Questions, metrics, and what a good answer looks like.'],
       ['Excel foundations', 'Tables, formulas, and clean sheets.'],
       ['Excel analysis', 'Lookups, pivots, and conditional logic.'],
-      ['Data cleaning', 'Duplicates, missing values, and consistent labels.'],
-      ['Charts', 'Pick the chart that matches the question.'],
+      ['Data cleaning and charts', 'Duplicates, missing values, labels, and the right chart.'],
       ['SQL setup', 'Tables, SELECT, WHERE, and ORDER BY.'],
-      ['SQL joins', 'Combine tables without losing rows you need.'],
-      ['SQL aggregates', 'GROUP BY, counts, sums, and averages.'],
-      ['Power BI import', 'Load data and fix types.'],
-      ['Power BI model', 'Relationships and simple measures.'],
+      ['SQL joins and aggregates', 'Combine tables, then count, sum, and average.'],
+      ['Power BI import and model', 'Load data, fix types, and set relationships.'],
       ['Dashboards', 'Filters, cards, and a one page story.'],
       ['Business project', 'Analyse a sales, school, or operations dataset.'],
       ['Insight writing', 'State the finding, the limit, and the next action.'],
+      ['Project review', 'Check the numbers and tighten the dashboard.'],
       ['Demo day', 'Present the dashboard and defend the numbers.'],
     ]),
   },
   'Data Science & AI': {
-    price: 135000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Use Python to analyse data, train simple models, and ship an AI project. The work is practical, with notebooks you can show.',
     overview:
-      'This track moves from Python basics into data science and applied AI. You clean data, explore it, train a model, and explain the result in plain language. Some coding comfort helps, and the first weeks rebuild the basics.',
+      'This 3 month track moves from Python basics into data science and applied AI. You clean data, explore it, train a model, and explain the result in plain language. Some coding comfort helps, and the first weeks rebuild the basics.',
     audience:
       'Learners with some coding or strong spreadsheet skill who want Python, machine learning, and AI project work.',
     tools: ['Python', 'Jupyter', 'Pandas', 'scikit-learn', 'Matplotlib', 'Git'],
@@ -294,34 +263,26 @@ const DETAILS = {
       'Present an AI project with the data, method, and limits.',
     ],
     curriculum: weeks([
-      ['Python setup', 'Notebooks, variables, and running code.'],
-      ['Python logic', 'Conditions, loops, and functions.'],
-      ['Data structures', 'Lists, dictionaries, and files.'],
-      ['NumPy', 'Arrays and numeric work.'],
-      ['Pandas', 'Load, filter, and reshape tables.'],
-      ['Cleaning', 'Missing data, types, and outliers.'],
-      ['Visualisation', 'Charts that support a claim.'],
-      ['Statistics for decisions', 'Averages, spread, and correlation.'],
-      ['SQL for data science', 'Pull the table you need.'],
-      ['Machine learning map', 'Supervised tasks and train test splits.'],
-      ['Regression', 'Predict a number and read the error.'],
-      ['Classification', 'Predict a category and read a confusion matrix.'],
-      ['Feature work', 'Encode categories and scale values.'],
-      ['Model comparison', 'Baseline first, then a better model.'],
-      ['Intro to neural nets', 'What a network is, without hype.'],
-      ['Applied AI tools', 'Use an API model inside a small script.'],
-      ['Ethics and bias', 'Check who the model fails.'],
-      ['Capstone plan', 'Pick a dataset and a question.'],
+      ['Python setup and logic', 'Notebooks, variables, conditions, loops, and functions.'],
+      ['Data structures and NumPy', 'Lists, dictionaries, files, arrays, and numeric work.'],
+      ['Pandas and cleaning', 'Load, filter, reshape, and fix missing data and outliers.'],
+      ['Visualisation and statistics', 'Charts, averages, spread, and correlation.'],
+      ['SQL for data science', 'Pull the table you need for the question.'],
+      ['Machine learning map', 'Supervised tasks, train test splits, and a baseline.'],
+      ['Regression and classification', 'Predict a number or a category and read the error.'],
+      ['Features and model comparison', 'Encode categories, scale values, and compare models.'],
+      ['Neural nets and applied AI', 'What a network is, and how to call an API model from a script.'],
+      ['Ethics and capstone plan', 'Check who the model fails, then pick a dataset and a question.'],
       ['Capstone build', 'Notebook, model, and charts.'],
       ['Demo day', 'Explain the result to a non technical listener.'],
     ]),
   },
   'Cloud Computing & DevOps': {
-    price: 120000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Deploy and run software on AWS or Azure with Docker and CI. You learn how teams ship updates without breaking production.',
     overview:
-      'Cloud and DevOps sit between code and a live product. You learn Linux, containers, cloud accounts, and a simple pipeline that tests and deploys. The course is for people who already write some code.',
+      'Cloud and DevOps sit between code and a live product. In 3 months you learn Linux, containers, cloud accounts, and a simple pipeline that tests and deploys. The course is for people who already write some code.',
     audience:
       'Developers and IT learners who want to host, monitor, and ship applications.',
     tools: ['Linux', 'Git', 'Docker', 'GitHub Actions', 'AWS', 'Nginx'],
@@ -331,32 +292,26 @@ const DETAILS = {
       'Set a CI pipeline that tests and deploys on push.',
     ],
     curriculum: weeks([
-      ['Cloud map', 'Servers, regions, and what you pay for.'],
-      ['Linux', 'Shell, files, users, and permissions.'],
-      ['Networking', 'Ports, DNS, HTTP, and SSH.'],
-      ['Git for ops', 'Branches, tags, and release notes.'],
-      ['A first server', 'Deploy a static site and a small API.'],
-      ['Nginx', 'Reverse proxy, HTTPS, and logs.'],
-      ['Docker images', 'Dockerfile, build, and run.'],
-      ['Compose', 'App plus database on one machine.'],
-      ['AWS or Azure core', 'Compute, storage, and identity.'],
-      ['Managed databases', 'Backups, access, and connection strings.'],
-      ['CI basics', 'Run tests automatically on GitHub Actions.'],
-      ['CD basics', 'Deploy after tests pass.'],
-      ['Secrets', 'Environment values that never enter Git.'],
-      ['Monitoring', 'Logs, uptime, and a simple alert.'],
+      ['Cloud map and Linux', 'Servers, regions, shell, files, users, and permissions.'],
+      ['Networking and Git', 'Ports, DNS, HTTP, SSH, branches, and release notes.'],
+      ['A first server and Nginx', 'Deploy a site and API, then add HTTPS and logs.'],
+      ['Docker images and Compose', 'Build a container and run the app with its database.'],
+      ['AWS or Azure core', 'Compute, storage, identity, and a managed database.'],
+      ['CI and CD', 'Run tests on push, then deploy after they pass.'],
+      ['Secrets and monitoring', 'Environment values, logs, uptime, and a simple alert.'],
       ['Security pass', 'Open ports, updates, and least privilege.'],
       ['Kubernetes intro', 'Pods, services, and when you need them.'],
-      ['Capstone pipeline', 'Container, cloud host, and CI.'],
+      ['Capstone pipeline', 'Container, cloud host, and CI for one product.'],
+      ['Capstone review', 'Break the pipeline on purpose, then fix and document it.'],
       ['Demo day', 'Show a push that reaches production.'],
     ]),
   },
   Cybersecurity: {
-    price: 120000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Learn to protect systems, networks, and data. You practise defence, authorised testing, and clear reporting for a business.',
     overview:
-      'Cybersecurity at Lip is practical and lawful. You study how attacks work, harden Linux and web apps, and write a report a business owner can use. All testing stays inside labs and written permission.',
+      'Cybersecurity at Lip is practical and lawful. Over 3 months you study how attacks work, harden Linux and web apps, and write a report a business owner can use. All testing stays inside labs and written permission.',
     audience:
       'Learners with some computer skill who want a security analyst or junior defence path. An ethical mindset is required.',
     tools: ['Linux', 'Wireshark', 'Nmap', 'Burp Suite', 'OWASP ZAP', 'VirtualBox'],
@@ -366,20 +321,14 @@ const DETAILS = {
       'Write an incident note and a short assessment report.',
     ],
     curriculum: weeks([
-      ['Security foundations', 'CIA triad, risk, and why businesses get attacked.'],
-      ['Threats', 'Phishing, malware, social engineering, and insider risk.'],
-      ['Networking for security', 'TCP IP, DNS, ports, and packet capture.'],
-      ['Linux hardening', 'Users, SSH keys, firewalls, and updates.'],
-      ['Identity', 'Passwords, MFA, and access control.'],
-      ['Cryptography basics', 'Hashing, encryption, and TLS.'],
+      ['Security foundations and threats', 'CIA triad, risk, phishing, malware, and insider risk.'],
+      ['Networking and Linux hardening', 'Packets, ports, SSH keys, firewalls, and updates.'],
+      ['Identity and cryptography', 'Passwords, MFA, access control, hashing, and TLS.'],
       ['Web security', 'OWASP Top 10 with lab examples.'],
       ['Authorised testing', 'Scope, permission, and safe lab rules.'],
-      ['Recon in the lab', 'Nmap and service notes on machines you own.'],
-      ['Web testing tools', 'Burp Suite or ZAP on a training target.'],
-      ['Logs and monitoring', 'What to collect and how to spot a spike.'],
-      ['Incident response', 'Contain, record, recover, and brief a manager.'],
-      ['NDPA awareness', 'Nigeria Data Protection Act duties for a small firm.'],
-      ['Cloud security basics', 'Shared responsibility and public buckets.'],
+      ['Lab recon and web tools', 'Nmap notes, then Burp Suite or ZAP on a training target.'],
+      ['Logs, monitoring, and incidents', 'What to collect, how to spot a spike, and how to brief a manager.'],
+      ['NDPA and cloud basics', 'Data protection duties, shared responsibility, and public buckets.'],
       ['Wireless and endpoint', 'Wi Fi hygiene and device controls.'],
       ['Report writing', 'Findings, impact, and a fix the owner can do.'],
       ['Capstone assessment', 'Lab review under a written scope.'],
@@ -387,11 +336,11 @@ const DETAILS = {
     ]),
   },
   'Blockchain & Web3': {
-    price: 110000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Learn how blockchains work, write Solidity contracts, and build a small dApp. The focus is understanding, not hype.',
     overview:
-      'This course explains wallets, transactions, smart contracts, and the risks around them. You deploy a contract to a test network and connect a simple frontend.',
+      'This 3 month course explains wallets, transactions, smart contracts, and the risks around them. You deploy a contract to a test network and connect a simple frontend.',
     audience:
       'Learners with some coding experience who want a clear, practical view of Web3.',
     tools: ['Solidity', 'Remix', 'Hardhat', 'MetaMask', 'JavaScript', 'Git'],
@@ -401,30 +350,26 @@ const DETAILS = {
       'Connect a simple page that reads and writes contract data.',
     ],
     curriculum: weeks([
-      ['Why blockchains exist', 'Ledgers, trust, and the limits of the model.'],
-      ['Wallets and keys', 'Addresses, signatures, and seed phrase safety.'],
-      ['Transactions', 'Gas, confirmation, and failed calls.'],
-      ['Ethereum model', 'Accounts, contracts, and test networks.'],
-      ['Solidity basics', 'Types, functions, and state.'],
-      ['Contract design', 'Ownership, events, and access control.'],
+      ['Why blockchains exist', 'Ledgers, trust, wallets, keys, and seed phrase safety.'],
+      ['Transactions and the Ethereum model', 'Gas, confirmation, accounts, contracts, and test networks.'],
+      ['Solidity basics', 'Types, functions, state, ownership, and events.'],
       ['Remix practice', 'Deploy and call a first contract.'],
       ['Testing', 'Hardhat tests for the happy path and failures.'],
-      ['Tokens', 'ERC 20 ideas and common mistakes.'],
-      ['NFTs overview', 'What a token ID represents.'],
-      ['Frontend connect', 'MetaMask and reading chain data.'],
-      ['Write from the UI', 'Send a transaction and wait for confirmation.'],
+      ['Tokens and NFTs', 'ERC 20 ideas, token IDs, and common mistakes.'],
+      ['Frontend connect', 'MetaMask, reading chain data, and sending a transaction.'],
       ['Security', 'Reentrancy, overflow history, and audit habits.'],
       ['Product sense', 'When a chain is the wrong tool.'],
-      ['Capstone', 'A small dApp with tests and a README.'],
+      ['Capstone build', 'A small dApp with tests and a README.'],
+      ['Capstone review', 'Fix contract and UI issues found in class.'],
       ['Demo day', 'Show the contract, the UI, and the risks.'],
     ]),
   },
   'Digital Marketing': {
-    price: 65000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Plan and run digital campaigns with SEO, content, social media, and paid ads. You measure results, not just posts.',
     overview:
-      'Digital marketing is how a business gets found and chosen online. You set a goal, pick channels, write offers, and read the numbers after a campaign.',
+      'Digital marketing is how a business gets found and chosen online. In 3 months you set a goal, pick channels, write offers, and read the numbers after a campaign.',
     audience:
       'Beginners, business owners, and graduates who want marketing skills for a job or their own brand.',
     tools: ['Google Analytics', 'Meta Ads Manager', 'Google Ads', 'Canva', 'Mailchimp'],
@@ -443,15 +388,17 @@ const DETAILS = {
       ['Paid ads intro', 'Meta and Google campaign structure.'],
       ['Landing pages', 'One offer, one action, and a clear form.'],
       ['Analytics', 'Traffic, conversion, and cost per result.'],
-      ['Campaign project', 'Run or simulate a campaign and present the numbers.'],
+      ['Campaign build', 'Prepare the offer, creative, and tracking.'],
+      ['Campaign project', 'Run or simulate a campaign and collect the numbers.'],
+      ['Results review', 'Present what worked and what to change next.'],
     ]),
   },
   'Video Editing & Content Creation': {
-    price: 50000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Shoot and edit video for YouTube, TikTok, and business pages. You learn story, pacing, captions, and export settings.',
     overview:
-      'This short course is for people who want to make useful video, not just filters. You plan a clip, edit in CapCut or Premiere, add captions, and publish a small portfolio.',
+      'This 3 month course is for people who want to make useful video, not just filters. You plan a clip, edit in CapCut or Premiere, add captions, and publish a small portfolio.',
     audience:
       'Beginners, creators, and business staff who need clean video for social platforms.',
     tools: ['CapCut', 'Adobe Premiere Pro', 'Canva', 'A smartphone camera'],
@@ -467,16 +414,20 @@ const DETAILS = {
       ['Premiere basics', 'Timeline, audio, and colour correction.'],
       ['Captions and branding', 'Readable text and a consistent end card.'],
       ['Thumbnails and titles', 'Packaging that earns the click.'],
+      ['Short form series', 'Plan and edit a set of vertical clips.'],
+      ['Longer YouTube cut', 'Structure a longer video with chapters and pacing.'],
+      ['Sound and colour polish', 'Clean dialogue, music levels, and a consistent look.'],
       ['Content project', 'Produce three finished videos for one brand.'],
-      ['Review and publish', 'Export, upload checklist, and portfolio page.'],
+      ['Review and revise', 'Tighten the edits from mentor notes.'],
+      ['Publish and portfolio', 'Export, upload checklist, and portfolio page.'],
     ]),
   },
   'Motion Graphics & Animation': {
-    price: 75000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Animate titles, logos, and short explainers in After Effects. You learn timing, easing, and export for social and web.',
     overview:
-      'Motion graphics make a brand feel finished. You animate type, shapes, and logos, then deliver files a video editor or website can use.',
+      'Motion graphics make a brand feel finished. In 3 months you animate type, shapes, and logos, then deliver files a video editor or website can use.',
     audience:
       'Learners with some design sense who want animation skills. Prior graphic design helps.',
     tools: ['Adobe After Effects', 'Adobe Illustrator', 'Lottie', 'Premiere Pro'],
@@ -501,11 +452,11 @@ const DETAILS = {
     ]),
   },
   'Game Development': {
-    price: 125000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Build 2D and 3D games with Unity or Godot. You learn scenes, input, physics, and a playable demo.',
     overview:
-      'Game development combines code, art, and player feel. You start with a small 2D game, then add levels, UI, and a simple 3D scene. The finish is a playable build.',
+      'Game development combines code, art, and player feel. In 3 months you start with a small 2D game, then add levels, UI, and a simple 3D scene. The finish is a playable build.',
     audience:
       'Learners with some coding experience who want to make games or interactive experiences.',
     tools: ['Unity', 'Godot', 'C#', 'GDScript', 'Blender', 'Git'],
@@ -515,34 +466,26 @@ const DETAILS = {
       'Export a playable build and write a short design note.',
     ],
     curriculum: weeks([
-      ['Game loop', 'Input, update, draw, and player goals.'],
-      ['Engine setup', 'Unity or Godot project structure.'],
-      ['Sprites and scenes', 'Import art and place objects.'],
-      ['Movement', 'Keyboard, touch, and camera follow.'],
-      ['Physics', 'Collision, gravity, and triggers.'],
-      ['Game rules', 'Score, lives, and restart.'],
-      ['UI', 'Menus, HUD, and pause.'],
-      ['Audio', 'Effects and music that do not fight the play.'],
-      ['2D project', 'A complete small game.'],
-      ['Level design', 'Difficulty, teaching, and pacing.'],
-      ['3D intro', 'Scenes, lighting, and a simple controller.'],
-      ['3D interaction', 'Pickups, doors, and a goal.'],
-      ['Save and load', 'Keep progress between sessions.'],
-      ['Polish', 'Juice, feedback, and bug passes.'],
-      ['Performance', 'Frame rate on a modest laptop.'],
-      ['Export', 'Desktop or web build.'],
-      ['Playtest', 'Watch someone else play and take notes.'],
-      ['Capstone plan', 'Scope a game you can finish.'],
+      ['Game loop and engine setup', 'Input, update, draw, and Unity or Godot project structure.'],
+      ['Sprites, scenes, and movement', 'Import art, place objects, and follow the player with the camera.'],
+      ['Physics and game rules', 'Collision, gravity, score, lives, and restart.'],
+      ['UI and audio', 'Menus, HUD, pause, effects, and music.'],
+      ['2D project and level design', 'A complete small game with teaching and pacing.'],
+      ['3D intro and interaction', 'Scenes, lighting, a controller, pickups, and a goal.'],
+      ['Save, polish, and performance', 'Keep progress, add feedback, and hold frame rate on a modest laptop.'],
+      ['Export and playtest', 'A desktop or web build, then notes from someone else playing.'],
+      ['Capstone plan', 'Scope a game you can finish in the remaining weeks.'],
       ['Capstone build', 'Core loop complete.'],
+      ['Capstone polish', 'Fix playtest bugs and tighten the first level.'],
       ['Demo day', 'Play the build and explain the design.'],
     ]),
   },
   'Product Management': {
-    price: 85000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Learn how product teams choose what to build. You write problem statements, roadmaps, and user stories without needing to code.',
     overview:
-      'Product management is judgement, writing, and coordination. You practise discovery, prioritisation, and working with design and engineering. No coding is required.',
+      'Product management is judgement, writing, and coordination. Over 3 months you practise discovery, prioritisation, and working with design and engineering. No coding is required.',
     audience:
       'Graduates, founders, and career switchers who want to own a product roadmap.',
     tools: ['Notion', 'Jira', 'Figma', 'Google Sheets', 'Miro'],
@@ -567,11 +510,11 @@ const DETAILS = {
     ]),
   },
   'AI Prompt Engineering': {
-    price: 40000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Write prompts that get reliable work from ChatGPT, Claude, and similar tools. You build reusable prompt systems for study and business.',
     overview:
-      'Prompt engineering is a short, practical skill. You learn how models behave, how to brief them, and how to check the output. The course ends with a small toolkit you can reuse.',
+      'Prompt engineering is a practical skill taught over 3 months. You learn how models behave, how to brief them, and how to check the output. The course ends with a toolkit you can reuse.',
     audience:
       'Beginners, students, and professionals who already use AI chat tools and want better results.',
     tools: ['ChatGPT', 'Claude', 'Google Gemini', 'Notion', 'Google Docs'],
@@ -586,15 +529,21 @@ const DETAILS = {
       ['Iteration', 'Critique the output and tighten the brief.'],
       ['Work tasks', 'Emails, summaries, lesson plans, and research notes.'],
       ['Business tasks', 'Offers, FAQs, and first draft pages.'],
+      ['Research prompts', 'Ask for sources, limits, and a checkable answer.'],
+      ['Editing with AI', 'Rewrite for clarity without losing the facts.'],
+      ['Workflow packs', 'Chain prompts for a repeated weekly task.'],
       ['Safety', 'Private data, citations, and when not to trust the model.'],
+      ['Team use', 'Shared prompt notes a colleague can run.'],
+      ['Toolkit project', 'Build a reusable prompt pack for one real job.'],
+      ['Demo day', 'Show the pack, the outputs, and the checks you run.'],
     ]),
   },
   'No-Code / Low-Code Apps': {
-    price: 70000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Build working apps and sites with Bubble, Webflow, and FlutterFlow. You ship a product without writing a full codebase.',
     overview:
-      'No code tools let a founder or operator launch faster. You design the data, screens, and workflows, then publish a live app.',
+      'No code tools let a founder or operator launch faster. In 3 months you design the data, screens, and workflows, then publish a live app.',
     audience:
       'Beginners, founders, and operators who want to build without a long coding path.',
     tools: ['Bubble', 'Webflow', 'FlutterFlow', 'Airtable', 'Zapier'],
@@ -613,15 +562,17 @@ const DETAILS = {
       ['Integrations', 'Zapier or Make for email and sheets.'],
       ['Payments overview', 'A checkout step and a success page.'],
       ['Testing', 'Happy path, empty states, and phone checks.'],
-      ['Launch', 'Domain, live URL, and a short handover note.'],
+      ['Product build', 'Join the site, data, and one working user flow.'],
+      ['Launch prep', 'Fix phone issues and write a short handover note.'],
+      ['Launch', 'Domain, live URL, and a class demo.'],
     ]),
   },
   'Software Testing / QA': {
-    price: 80000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Test software by hand and with scripts. You write test cases, use Postman and Selenium, and report bugs a developer can fix.',
     overview:
-      'QA protects users from broken releases. You learn test design, bug reports, API checks, and a first automation script.',
+      'QA protects users from broken releases. In 3 months you learn test design, bug reports, API checks, and a first automation script.',
     audience:
       'Beginners and junior developers who want a testing career or stronger release habits.',
     tools: ['Chrome DevTools', 'Postman', 'Selenium', 'Jira', 'Git'],
@@ -646,11 +597,11 @@ const DETAILS = {
     ]),
   },
   'SEO & Content Writing': {
-    price: 55000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Write pages that rank and convert. You research keywords, draft useful articles, and fix on page SEO.',
     overview:
-      'SEO and content writing help a business get found. You learn search intent, outlines, editing, and how to measure whether a page is working.',
+      'SEO and content writing help a business get found. In 3 months you learn search intent, outlines, editing, and how to measure whether a page is working.',
     audience:
       'Beginners, writers, and marketers who want search traffic and paid writing skill.',
     tools: ['Google Search Console', 'Google Docs', 'Surfer or similar', 'WordPress'],
@@ -669,15 +620,17 @@ const DETAILS = {
       ['WordPress publish', 'A live page with clean structure.'],
       ['Internal links', 'Connect related pages without spam.'],
       ['Measurement', 'Impressions, clicks, and what to rewrite.'],
-      ['Portfolio', 'Three published pieces and a short case note.'],
+      ['Content set', 'Write and publish the next two pieces in the map.'],
+      ['Refresh and portfolio', 'Update one page from the numbers and collect the work.'],
+      ['Portfolio review', 'Present three published pieces and a short case note.'],
     ]),
   },
   'Virtual Assistant & Tech Admin': {
-    price: 45000,
+    price: STANDARD_TUITION_NAIRA,
     summary:
       'Run remote admin work for clients. You practise inbox, calendar, docs, research, and simple tech support habits.',
     overview:
-      'Virtual assistant work is organised remote support. You learn the tools clients already use, how to take a brief, and how to report work done.',
+      'Virtual assistant work is organised remote support. In 3 months you learn the tools clients already use, how to take a brief, and how to report work done.',
     audience:
       'Beginners who want remote admin work. Strong written English and reliability matter more than coding.',
     tools: ['Google Workspace', 'Microsoft 365', 'Slack', 'Trello', 'Zoom', 'Canva'],
@@ -694,14 +647,18 @@ const DETAILS = {
       ['Meetings', 'Agendas, notes, and follow up tasks.'],
       ['Task boards', 'Trello or similar, with owners and dates.'],
       ['Client communication', 'Updates, questions, and boundaries.'],
-      ['Portfolio week', 'Run a simulated client and present the handover pack.'],
+      ['Simple tech support', 'Accounts, shared drives, and clear troubleshooting notes.'],
+      ['Reporting', 'A weekly status a client can read in two minutes.'],
+      ['Simulated client week', 'Run inbox, calendar, and tasks for a sample brief.'],
+      ['Handover pack', 'Files, passwords process, and open tasks.'],
+      ['Portfolio week', 'Present the simulated client handover pack.'],
     ]),
   },
   [AI_AUTOMATION_COURSE_NAME]: {
-    price: 10000,
-    priceNote: 'Early bird Grok Bot class fee. Regular fee is ₦50,000.',
+    price: 0,
+    priceNote: 'This class is free.',
     summary:
-      'A 4 week AI Automation class. You build YouTube, email, trading, and client workflows with Grok Bot.',
+      'A free 4 week AI Automation class. You build YouTube, email, trading, and client workflows with Grok Bot.',
     overview:
       'AI Automation is a short Lip class for people who want working automations, not theory. You set up Grok Bot, connect everyday tools, and leave with workflows that can save time or support income work.',
     audience:
@@ -727,16 +684,23 @@ function catalogEntry(base) {
     throw new Error('Missing Lip course details for ' + base.name)
   }
   const slug = slugifyCourse(base.name)
-  const weeksCount = Number(String(base.wks).replace(/[^0-9]/g, '')) || extra.curriculum.length
+  const isAi = base.name === AI_AUTOMATION_COURSE_NAME
+  const weeksCount = isAi
+    ? extra.curriculum.length
+    : STANDARD_COURSE_WEEKS
+  if (!isAi && extra.curriculum.length !== STANDARD_COURSE_WEEKS) {
+    throw new Error(base.name + ' must have a 12 week curriculum')
+  }
   return {
     slug,
     name: base.name,
     emoji: base.em,
     level: base.lvl,
     weeks: weeksCount,
-    durationLabel: weeksCount + (weeksCount === 1 ? ' week' : ' weeks'),
+    durationLabel: isAi ? '4 weeks' : '3 months (12 weeks)',
     price: extra.price,
-    priceNote: extra.priceNote || '',
+    priceLabel: extra.price === 0 ? 'Free' : formatNaira(extra.price),
+    priceNote: extra.priceNote || (extra.price === 0 ? 'This class is free.' : 'Tuition for the 3 month course.'),
     summary: extra.summary,
     overview: extra.overview,
     audience: extra.audience,
@@ -747,7 +711,7 @@ function catalogEntry(base) {
     certificate: COURSE_CERTIFICATE,
     registrationFee: REGISTRATION_FEE_NAIRA,
     enrollTo:
-      base.name === AI_AUTOMATION_COURSE_NAME
+      isAi
         ? AI_AUTOMATION_REGISTRATION_URL
         : { path: '/registration', query: { course: slug } },
     detailTo: '/courses/' + slug,

@@ -13,11 +13,8 @@
         <p class="detail-summary">{{ course.summary }}</p>
         <div class="detail-price-row">
           <div>
-            <p class="detail-price">{{ formatNaira(course.price) }}</p>
-            <p class="detail-price-note">
-              Suggested tuition
-              <span v-if="course.priceNote">. {{ course.priceNote }}</span>
-            </p>
+            <p class="detail-price">{{ course.priceLabel }}</p>
+            <p class="detail-price-note">{{ course.priceNote }}</p>
             <p class="detail-fee">Registration fee {{ formatNaira(course.registrationFee) }}, paid separately.</p>
           </div>
           <router-link :to="course.enrollTo" class="detail-enroll">Enroll</router-link>

@@ -119,7 +119,7 @@
             <span class="stop-label">Courses</span>
           </div>
           <h2 class="courses-title">Every Lip Academy course, with tuition in Naira</h2>
-          <p class="courses-lead">Each card shows what the course teaches, how long it runs, and the suggested tuition. Open a course for the weekly curriculum, tools, outcomes, and certificate. Enrolment still starts with the {{ formatNaira(registrationFee) }} registration fee.</p>
+          <p class="courses-lead">Each paid course runs for 3 months and costs {{ formatNaira(standardTuition) }}. AI Automation is free. Open a course for the weekly curriculum, tools, outcomes, and certificate. The {{ formatNaira(registrationFee) }} registration fee is separate.</p>
 
           <div class="course-grid">
             <article v-for="course in catalog" :key="course.slug" class="course-card">
@@ -130,8 +130,8 @@
               <h3 class="course-name">{{ course.name }}</h3>
               <p class="course-meta">{{ course.durationLabel }} · {{ course.mode }}</p>
               <p class="course-summary">{{ course.summary }}</p>
-              <p class="course-price">{{ formatNaira(course.price) }}</p>
-              <p class="course-price-note">Suggested tuition<span v-if="course.priceNote">. {{ course.priceNote }}</span></p>
+              <p class="course-price">{{ course.priceLabel }}</p>
+              <p class="course-price-note">{{ course.priceNote }}</p>
               <div class="course-card-actions">
                 <router-link :to="course.detailTo" class="course-link">View details</router-link>
                 <router-link :to="course.enrollTo" class="course-enroll">Enroll</router-link>
@@ -291,7 +291,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AcademyNav from '../components/AcademyNav.vue'
 import { APPLY_URL, LOGIN_URL, AI_AUTOMATION_REGISTRATION_URL } from '../constants/academy'
 import { OFFER_COURSE_NAME, OFFER_DISMISS_KEY } from '../constants/offer'
-import { COURSE_CATALOG, REGISTRATION_FEE_NAIRA, formatNaira } from '../constants/courseCatalog'
+import { COURSE_CATALOG, REGISTRATION_FEE_NAIRA, STANDARD_TUITION_NAIRA, formatNaira } from '../constants/courseCatalog'
 
 const IMAGES = {
   'layer-welcome':    '/academy/boardroom.png',
@@ -310,6 +310,7 @@ const WORKSPACE_URL = APPLY_URL
 
 const catalog = COURSE_CATALOG
 const registrationFee = REGISTRATION_FEE_NAIRA
+const standardTuition = STANDARD_TUITION_NAIRA
 
 const panel = (from, to, angle) =>
   'data:image/svg+xml;utf8,' + encodeURIComponent(
