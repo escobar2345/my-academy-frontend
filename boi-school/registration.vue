@@ -772,6 +772,7 @@ import * as api from './aiClient.js'
 import AcademyNav from '../src/components/AcademyNav.vue'
 import { pgSelect, pgUpsert } from '../src/lib/pgdb.js'
 import { COURSES as catalogCourses } from '../src/constants/courses.js'
+import { findCourseByQuery } from '../src/constants/courseCatalog.js'
 import { AI_AUTOMATION_COURSE, AI_AUTOMATION_COURSE_NAME, GROKBOT_FALLBACK } from '../src/constants/offer.js'
 
 const route = useRoute()
@@ -1112,6 +1113,10 @@ function applyRegistrationMode() {
     loadGrokBotPrice()
   } else {
     if (form.course === REGISTRATION_COURSE_NAME) form.course = ''
+    const fromQuery = findCourseByQuery(route.query?.course)
+    if (fromQuery && fromQuery.name !== REGISTRATION_COURSE_NAME) {
+      form.course = fromQuery.name
+    }
     courseFee.value = 5000
     feeSource.value = 'standard'
     sponsorDiscount.value = false

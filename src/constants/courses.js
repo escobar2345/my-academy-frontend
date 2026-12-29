@@ -13,27 +13,27 @@
    courseWeeks() parses it for anything that needs the number. */
 
 export const COURSES = [
-  { name: 'Frontend Web Development', em: '🧩', desc: 'Build beautiful websites with HTML, CSS & JavaScript.', wks: '16 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Backend & APIs', em: '⚙️', desc: 'Servers, databases and the logic behind apps (Node, Python).', wks: '20 WKS', lvl: 'SOME CODING' },
-  { name: 'Full-Stack Web Development', em: '🚀', desc: 'The complete journey — frontend through backend.', wks: '28 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Mobile App Development', em: '📱', desc: 'Build Android & iOS apps with Flutter or React Native.', wks: '20 WKS', lvl: 'SOME CODING' },
+  { name: 'Frontend Web Development', em: '🧩', desc: 'Build beautiful websites with HTML, CSS & JavaScript.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Backend & APIs', em: '⚙️', desc: 'Servers, databases and the logic behind apps (Node, Python).', wks: '12 WKS', lvl: 'SOME CODING' },
+  { name: 'Full-Stack Web Development', em: '🚀', desc: 'The complete journey — frontend through backend.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Mobile App Development', em: '📱', desc: 'Build Android & iOS apps with Flutter or React Native.', wks: '12 WKS', lvl: 'SOME CODING' },
   { name: 'UI/UX Product Design', em: '🎨', desc: 'Design apps people love — Figma, research & prototyping.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Graphic Design & Branding', em: '🖌️', desc: 'Logos, posters, brand systems — Adobe & Canva.', wks: '10 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Data Analysis', em: '📊', desc: 'Excel, SQL & Power BI — turn data into decisions.', wks: '14 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Data Science & AI', em: '🤖', desc: 'Python, machine learning and real AI projects.', wks: '20 WKS', lvl: 'SOME CODING' },
-  { name: 'Cloud Computing & DevOps', em: '☁️', desc: 'AWS, Azure, Docker & Kubernetes — ship like a pro.', wks: '18 WKS', lvl: 'SOME CODING' },
-  { name: 'Cybersecurity', em: '🛡️', desc: 'Protect systems, networks and data. Ethical hacking.', wks: '18 WKS', lvl: 'SOME CODING' },
-  { name: 'Blockchain & Web3', em: '⛓️', desc: 'Smart contracts, Solidity, DeFi and dApps.', wks: '16 WKS', lvl: 'SOME CODING' },
-  { name: 'Digital Marketing', em: '📣', desc: 'SEO, paid ads, content & social media growth.', wks: '10 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Video Editing & Content Creation', em: '🎬', desc: 'CapCut, Premiere, storytelling for YouTube & TikTok.', wks: '8 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Graphic Design & Branding', em: '🖌️', desc: 'Logos, posters, brand systems — Adobe & Canva.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Data Analysis', em: '📊', desc: 'Excel, SQL & Power BI — turn data into decisions.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Data Science & AI', em: '🤖', desc: 'Python, machine learning and real AI projects.', wks: '12 WKS', lvl: 'SOME CODING' },
+  { name: 'Cloud Computing & DevOps', em: '☁️', desc: 'AWS, Azure, Docker & Kubernetes — ship like a pro.', wks: '12 WKS', lvl: 'SOME CODING' },
+  { name: 'Cybersecurity', em: '🛡️', desc: 'Protect systems, networks and data. Ethical hacking.', wks: '12 WKS', lvl: 'SOME CODING' },
+  { name: 'Blockchain & Web3', em: '⛓️', desc: 'Smart contracts, Solidity, DeFi and dApps.', wks: '12 WKS', lvl: 'SOME CODING' },
+  { name: 'Digital Marketing', em: '📣', desc: 'SEO, paid ads, content & social media growth.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Video Editing & Content Creation', em: '🎬', desc: 'CapCut, Premiere, storytelling for YouTube & TikTok.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
   { name: 'Motion Graphics & Animation', em: '🌀', desc: 'After Effects, Lottie & cinematic motion.', wks: '12 WKS', lvl: 'SOME DESIGN' },
-  { name: 'Game Development', em: '🎮', desc: 'Unity & Godot — 2D and 3D games from scratch.', wks: '20 WKS', lvl: 'SOME CODING' },
+  { name: 'Game Development', em: '🎮', desc: 'Unity & Godot — 2D and 3D games from scratch.', wks: '12 WKS', lvl: 'SOME CODING' },
   { name: 'Product Management', em: '📋', desc: 'Own the roadmap — roadmap, users & agile teams.', wks: '12 WKS', lvl: 'NO CODING NEEDED' },
-  { name: 'AI Prompt Engineering', em: '💬', desc: 'Master ChatGPT, Claude & build AI-powered tools.', wks: '6 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'No-Code / Low-Code Apps', em: '🧱', desc: 'Build apps with Bubble, Webflow & FlutterFlow — no coding.', wks: '10 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'AI Prompt Engineering', em: '💬', desc: 'Master ChatGPT, Claude & build AI-powered tools.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'No-Code / Low-Code Apps', em: '🧱', desc: 'Build apps with Bubble, Webflow & FlutterFlow — no coding.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
   { name: 'Software Testing / QA', em: '🔍', desc: 'Manual & automated testing, Selenium, Postman.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'SEO & Content Writing', em: '✍️', desc: 'Rank pages, write blogs that convert, earn in USD.', wks: '10 WKS', lvl: 'BEGINNER FRIENDLY' },
-  { name: 'Virtual Assistant & Tech Admin', em: '💼', desc: 'Remote admin, tools & client management.', wks: '8 WKS', lvl: 'BEGINNER FRIENDLY' }
+  { name: 'SEO & Content Writing', em: '✍️', desc: 'Rank pages, write blogs that convert, earn in USD.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' },
+  { name: 'Virtual Assistant & Tech Admin', em: '💼', desc: 'Remote admin, tools & client management.', wks: '12 WKS', lvl: 'BEGINNER FRIENDLY' }
 ]
 
 // How many weeks a course runs, looked up by name. Matching is loose (case- and
